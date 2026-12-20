@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מגיע לי</title>
+<meta name="claude:search" content="אב-טיפוס של מילי, סוכנת AI אישית למשרתי מילואים בדמות דסקית: מעלים טופס 3010, מילי קוראת את הימים, מחשבת לפי מנוע חוקים מה מגיע, מנסחת מייל לגורם הנכון ומזכירה מועדים. ירוק וכתום, עברית מימין לשמאל.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--g:#3B4524;--g2:#2A3318;--deep:#2A3318;--mint:#EEE7D4;--mint2:#F6F1E4;--ink:#232A14;--mute:#5E5C42;--line:#DDD3B8;--o:#5B2E91;--od:#5B2E91;--v2:#7448B0;--lilac:#EFE6FB;--paper:#FBF8F0;--ease:cubic-bezier(.32,.72,0,1)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(160deg,#eef4df,#d9e7c2);color:var(--ink);font:16px/1.55 'Rubik',system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit}
+.app{max-width:1180px;margin:0 auto;padding:16px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:20px;min-height:100dvh}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr);padding:10px;gap:10px}}
+
+/* stage: big Mili that changes pose */
+.stage{position:sticky;top:16px;align-self:start;background:#fff;border-radius:28px;padding:22px 20px 18px;box-shadow:0 20px 50px #26401a22;text-align:center;overflow:hidden}
+.stage::before{content:"";position:absolute;inset:auto -40px -60px -40px;height:180px;background:radial-gradient(closest-side,#dfeac8,transparent);z-index:0}
+.stage>*{position:relative;z-index:1}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.brand b{font:700 34px/1 'Rubik';color:var(--g2)}
+.brand span{font:700 12px 'Rubik';color:var(--mute);background:var(--mint);border-radius:999px;padding:4px 10px}
+.pose{width:min(100%,300px);aspect-ratio:1;margin:4px auto 0;display:grid;place-items:center}
+.pose img{max-width:100%;max-height:100%;filter:drop-shadow(0 14px 18px #26401a33);transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.pose img.swap{transform:scale(.85) translateY(8px);opacity:.3}
+.pose img.bob{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.say{background:var(--g);color:#fff;border-radius:18px;padding:10px 14px;font-weight:700;font-size:15px;margin-top:6px;min-height:46px;display:grid;place-items:center}
+.who{margin-top:12px;font:800 15px 'Rubik';color:var(--g2)}
+.who small{display:block;font-weight:500;color:var(--mute)}
+.conn{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.conn span{font:700 12px 'Rubik';border-radius:999px;padding:4px 10px;background:var(--mint2);border:1px solid var(--line);color:var(--mute)}
+.conn span.on{background:#e3f2d5;border-color:#8fb36b;color:var(--g2)}
+.dashBtn{margin-top:12px;width:100%;min-height:44px;border-radius:999px;border:2px solid var(--g);background:#fff;color:var(--g2);font-weight:800;cursor:pointer}
+.dashBtn:hover{background:var(--mint)}
+@media(max-width:860px){.stage{position:sticky;top:0;z-index:5;box-shadow:0 8px 24px #26401a26;display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;text-align:start;padding:12px;border-radius:20px}.stage::before{display:none}.pose{width:110px;margin:0;grid-row:span 3}.brand{grid-column:2}.say{grid-column:2;font-size:14px;margin:0}.who,.conn,.dashBtn{display:none}}
+
+/* chat */
+.chat{background:#ffffffcc;backdrop-filter:blur(6px);border-radius:28px;box-shadow:0 20px 50px #26401a1a;display:flex;flex-direction:column;min-height:calc(100dvh - 32px);overflow:hidden}
+@media(max-width:860px){.chat{min-height:70dvh;border-radius:20px}}
+.top{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);background:#fff}
+.top img{width:40px;height:40px;border-radius:50%}
+.top b{display:block;font-weight:800}.top small{color:var(--g);font-weight:700}
+.top .demo{margin-inline-start:auto;font:700 12px 'Rubik';color:var(--od);background:#fff1e8;border-radius:999px;padding:4px 10px}
+.log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.m{display:flex;gap:10px;align-items:flex-end;max-width:88%;animation:in .35s ease-out both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.m>img{width:38px;height:38px;border-radius:50%;flex:none}
+.m .b{background:var(--mint);border-radius:18px 18px 18px 6px;padding:10px 14px}
+.m.me{align-self:flex-end}
+.m.me .b{background:var(--g);color:#fff;border-radius:18px 18px 6px 18px;font-weight:700}
+.m .b p{margin:0}.m .b p+p{margin-top:6px}
+.typing span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mute);margin:0 2px;animation:dot 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{opacity:.25;transform:translateY(-3px)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding-inline-start:48px;animation:in .35s ease-out both}
+.chips button{min-height:42px;border-radius:999px;border:2px solid var(--g);background:#fff;color:var(--g2);font-weight:800;padding:6px 16px;cursor:pointer}
+.chips button.p{background:var(--o);border-color:var(--o);color:#fff}
+.chips button:hover{filter:brightness(.96)}
+.chips button:focus-visible,.dashBtn:focus-visible,.send:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+
+/* result card */
+.res{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:8px;color:var(--ink)}
+.res .big{font:700 52px/1 'Rubik';color:var(--g2)}
+.res .split{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.res .split div{background:var(--mint2);border-radius:12px;padding:8px 10px;font-size:13px;color:var(--mute)}
+.res .split b{display:block;font:700 26px/1.1 'Rubik';color:var(--g2)}
+.res .split .act{background:#fff1e8}.res .split .act b{color:var(--od)}
+.next{margin-top:10px;font-size:14px;background:#e3f2d5;border-radius:12px;padding:8px 10px}
+.items{display:grid;gap:8px;margin-top:8px}
+.it{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.it h4{margin:0;font-size:15px}.it .amt{font:700 24px/1 'Rubik';color:var(--g2)}
+.it p{margin:0;grid-column:1/-1;font-size:13px;color:var(--mute)}
+.it .row{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.tag{font:800 11px 'Rubik';border-radius:999px;padding:3px 9px;background:var(--mint);color:var(--g2)}
+.tag.act{background:#fff1e8;color:var(--od)}
+.it a{font-size:12px;color:var(--mute)}
+.it button{min-height:36px;border-radius:999px;border:0;background:var(--o);color:#fff;font-weight:800;padding:4px 14px;cursor:pointer}
+
+/* email draft */
+.mail{background:#fff;border:1px solid var(--line);border-radius:16px;margin-top:8px;overflow:hidden;color:var(--ink)}
+.mail .h{padding:8px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute);display:grid;gap:2px}
+.mail .h b{color:var(--ink)}
+.mail pre{margin:0;padding:12px;white-space:pre-wrap;font:15px/1.6 'Rubik';min-height:80px;outline:none}
+.mail pre[contenteditable=true]{background:#fffbe8}
+.mail .acts{display:flex;gap:8px;flex-wrap:wrap;padding:10px 12px;border-top:1px solid var(--line);background:var(--mint2)}
+.mail .acts button{min-height:40px;border-radius:999px;font-weight:800;padding:4px 14px;cursor:pointer;border:2px solid var(--g);background:#fff;color:var(--g2)}
+.mail .acts button.p{background:var(--o);border-color:var(--o);color:#fff}
+.mail .acts button:disabled{opacity:.5;cursor:default}
+
+/* composer */
+.composer{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fff;align-items:center}
+.composer input[type=text]{flex:1;min-height:46px;border-radius:999px;border:2px solid var(--line);padding:6px 16px;background:var(--mint2)}
+.composer input[type=text]:focus{outline:none;border-color:var(--g)}
+.clip{width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;font-size:20px;flex:none}
+.send{min-height:46px;border-radius:999px;border:0;background:var(--g);color:#fff;font-weight:800;padding:6px 20px;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* drawer */
+dialog{border:0;border-radius:24px;padding:0;width:min(560px,94vw);max-height:88dvh;box-shadow:0 30px 80px #0005}
+dialog::backdrop{background:#26401a66}
+.dw{padding:18px;overflow:auto;max-height:88dvh}
+.dw header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.dw header img{width:64px}
+.dw h2{font:700 36px/1 'Rubik';margin:0;color:var(--g2)}
+.dw .x{margin-inline-start:auto;min-height:40px;border-radius:999px;border:2px solid var(--g);background:#fff;font-weight:800;padding:4px 14px;cursor:pointer}
+.ev{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.ev small{display:block;color:var(--mute)}
+.foot{font-size:12px;color:var(--mute);padding:8px 18px 12px;background:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== khaki + deep violet ===== */
+body{background:#E6DEC6;font-family:'Rubik',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.stage,.chat{background:var(--paper);box-shadow:0 0 0 1px #2A331812,0 0 0 8px #FBF8F055,0 40px 70px -40px #2A331877}
+.chat{backdrop-filter:none}
+.stage::before{inset:auto;width:300px;height:300px;border-radius:50%;left:50%;top:70px;transform:translateX(-50%);background:#DCCBF0}
+.brand b{font:900 30px/1 'Rubik';color:var(--g2);letter-spacing:-.01em}
+.brand span,.conn span{font-weight:600;background:var(--lilac);border-color:#5B2E9122;color:var(--o)}
+.conn span:not(.on){background:#F1ECDD;color:var(--mute);border-color:var(--line)}
+.conn span.on{background:var(--lilac);border-color:#5B2E9144;color:var(--o)}
+.pose img{filter:drop-shadow(0 16px 18px #2B174733);transition:transform .5s var(--ease),opacity .25s var(--ease)}
+.say{background:var(--o);font-weight:500;border-radius:20px}
+.who{font-family:'Rubik';font-weight:700;font-size:18px}
+.dashBtn,.chips button,.mail .acts button,.dw .x{border:1px solid #2A331833;font-weight:600;transition:transform .4s var(--ease),background-color .3s var(--ease)}
+.dashBtn:active,.chips button:active,.mail .acts button:active,.send:active,.it button:active{transform:scale(.97)}
+.chips button.p,.mail .acts button.p{background:var(--o);border-color:var(--o);color:#fff;box-shadow:0 12px 24px -14px #5B2E91aa}
+.chips button.p:hover,.mail .acts button.p:hover,.it button:hover,.send:hover{background:var(--v2);filter:none}
+.top{background:var(--paper)}.top b{font-family:'Rubik';font-weight:700;font-size:18px}.top small{color:var(--o);font-weight:600}
+.top .demo{background:var(--lilac);color:var(--o);font-weight:600}
+.m .b{background:#F1ECDD}
+.m.me .b{background:var(--o);font-weight:500}
+.res,.it,.mail{background:var(--paper);border:0;box-shadow:0 0 0 1px #2A331814,0 18px 34px -26px #2A331866}
+.res .big{font:700 44px/1 'Rubik';color:var(--g2)}
+.res .split b,.it .amt{font-family:'Rubik';font-weight:700}
+.res .split b{font-size:22px}.it .amt{font-size:20px}
+.res .split .act,.tag.act{background:var(--lilac)}.res .split .act b,.tag.act{color:var(--o)}
+.next{background:#EDE6D3}
+.tag{font-weight:600;background:#EDE6D3}
+.it button{background:var(--o);font-weight:600;transition:transform .4s var(--ease),background-color .3s var(--ease)}
+.mail pre{font-family:'Rubik'}
+.mail pre[contenteditable=true]{background:#F8F2FF}
+.composer{background:var(--paper)}
+.composer input[type=text]{background:#F6F1E4;border:1px solid var(--line)}
+.composer input[type=text]:focus{border-color:var(--o);box-shadow:0 0 0 4px #5B2E9118}
+.clip{border:1px solid var(--line);background:var(--paper)}
+.send{background:var(--o);font-weight:600}
+.chips button:focus-visible,.dashBtn:focus-visible,.send:focus-visible{outline-color:var(--o)}
+dialog{background:var(--paper);border-radius:28px}
+dialog::backdrop{background:#2B174766}
+.dw h2{font:700 30px/1 'Rubik'}
+.foot{background:var(--paper)}
+@media(max-width:860px){.stage::before{display:none}}
+
+/* the hidden Mili: מ-י-ל-י inside מגיע לי */
+.ml{white-space:nowrap;font-family:'Fredoka','Rubik',sans-serif;font-weight:600;letter-spacing:-.01em}
+.ml span{display:inline-block}.ml .sp{width:.5em}
+.ml span,.hero h1 .ml span{color:#5B2E91}.end .ml span{color:#CDB4F2}
+.ml .o{animation:hide 3.6s ease-in-out 1.2s infinite}
+@keyframes hide{0%,58%,100%{opacity:1;filter:blur(0)}68%,82%{opacity:.22;filter:blur(4px)}}
+.hint{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font:500 14px 'Rubik';color:var(--mute)}
+.hint b{color:#5B2E91;font-weight:600}
+@media(prefers-reduced-motion:reduce){.ml .o{animation:none}}
+
+/* readability: no hairline text */
+body{font-family:'Rubik',system-ui,sans-serif;font-weight:400}
+h1,h2,h3,.disp{font-family:'Rubik',sans-serif;font-weight:700;letter-spacing:-.015em}
+:root{--mute:#4A4831}
+.mute,.note,.foot,small,.scr .t,.tile small,.stats small,.stats span,.waste span,.do p,.ev small,.it p,.mail .h,.res .split div{font-weight:500}
+.foot,.note,.stats small,.ev small,.tile em{font-size:13px}
+</style>
+</head>
+<body>
+<div class="app">
+
+<aside class="stage" aria-label="מילי">
+<div class="brand"><b><span class="ml" aria-label="מגיע לי"><span class="v" aria-hidden="true">מ</span><span class="o" aria-hidden="true">ג</span><span class="v" aria-hidden="true">י</span><span class="o" aria-hidden="true">ע</span><span class="sp" aria-hidden="true"></span><span class="v" aria-hidden="true">ל</span><span class="v" aria-hidden="true">י</span></span></b><span>אב-טיפוס</span></div>
+<div class="pose"><img id="pose" class="bob" src="mili/wave.webp" alt="מילי מנופפת לשלום"></div>
+<div class="say" id="say" aria-live="polite">היי, אני מילי!</div>
+<div class="who">מילי<small>קצינת הת״ש האישית שלך</small></div>
+<div class="conn"><span id="cMail">✉️ מייל: לא מחובר</span><span id="cCal">📅 יומן: לא מחובר</span><span class="on">✅ שום דבר לא נשלח בלי אישור</span></div>
+<button class="dashBtn" id="openDash" type="button">הלוח שלי: מה מגיע לי</button>
+</aside>
+
+<main class="chat">
+<div class="top"><img src="mili/avatar.png" alt=""><div><b>מילי</b><small>מחוברת ומוכנה</small></div><span class="demo">הדגמה · נתונים בדויים</span></div>
+<div class="log" id="log" aria-live="polite"></div>
+<form class="composer" id="ask">
+<label class="clip" title="להעלות טופס 3010">📎<input class="sr" type="file" id="file" accept="image/*" aria-label="להעלות צילום של טופס 3010"></label>
+<input type="text" id="q" placeholder="לכתוב למילי…" autocomplete="off" aria-label="הודעה למילי">
+<button class="send" type="submit">שליחה</button>
+</form>
+<div class="foot">מילי מחשבת לפי כללים קבועים ומקורות פומביים, והסכומים הם הערכה שדורשת אימות מול אתר המילואים. זה לא ייעוץ משפטי.</div>
+</main>
+</div>
+
+<dialog id="dash"><div class="dw">
+<header><img src="mili/cal.webp" alt=""><h2>הלוח שלי</h2><button class="x" id="closeDash" type="button">סגירה</button></header>
+<div id="dashBody"></div>
+</div></dialog>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ils = n => '₪' + Math.round(n).toLocaleString('he-IL');
+const wait = ms => new Promise(r=>setTimeout(r, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : ms));
+
+// ---------- rules engine (deterministic; the AI never invents amounts) ----------
+const SRC = {
+  biz: 'https://www.bizportal.co.il/guides/news/article/20039051',
+  stud: 'https://stud-net.com/money/reservist-student-benefits',
+  bemil: 'https://bemil.co.il/benefits'
+};
+const SPECIAL61 = {'a+':133,'a':113,'b':86,'c':60,'d':40,'e':30};
+const PERSONAL = {'a+':46,'a':39,'b':31,'c':31,'d':18,'e':11};
+const FAMILY = {'a+':83,'a':71,'b':60,'c':60,'d':33,'e':21};
+const POINT = 2904;
+function annual(d){ return d>=37?5808:d>=20?4356:d>=15?2904:d>=10?1452:0; }
+function points(d){ if(d<30) return 0; if(d<40) return .5; if(d<50) return .75; return Math.min(4, 1 + .5*Math.floor((d-50)/10)); }
+function rights(p){
+  const d = p.days, out = [];
+  if(annual(d)) out.push({id:'annual', t:'תגמול שנתי', amt:annual(d), auto:true, why:`על ${d} ימים בשנה. פטור ממס.`, how:'מועבר אוטומטית עד תחילת מאי בשנה שאחרי.', src:SRC.biz});
+  if(d>=32){ const a = 133.33*(Math.min(d,60)-31) + (d>60 ? SPECIAL61[p.tier]*(d-60) : 0);
+    out.push({id:'special', t:'תגמול מיוחד', amt:a, auto:true, why:'133.33 ₪ על כל יום בין היום ה-32 ל-60, ומהיום ה-61 לפי מדרג היחידה.', how:'משולם במאי בשנה שאחרי.', src:SRC.biz}); }
+  if(d>=40) out.push({id:'personal', t:'מענק הוצאות אישיות', amt:PERSONAL[p.tier]*(d-40), auto:true, why:'מהיום ה-41 לפי מדרג היחידה.', how:'לבדוק באתר המילואים. המקורות חלוקים, וההערכה שמרנית.', src:SRC.biz});
+  if(d>=40 && p.parent) out.push({id:'family', t:'מענק משפחה מוגדל', amt:FAMILY[p.tier]*(d-40), auto:true, why:'להורה לילד עד גיל 14, מהיום ה-41 לפי מדרג.', how:'לבדוק באתר המילואים שפרטי הילדים מעודכנים.', src:SRC.biz});
+  if(d>=20 || (p.combat && d>=15)) out.push({id:'house', t:'מענק כלכלת בית', amt:1250, auto:true, why:'20 ימי שירות ב-3 שנים, או 15 ימים במערך הלוחם.', how:'לבדוק באתר המילואים.', src:SRC.biz});
+  if(p.combat && points(d)) out.push({id:'tax', t:`נקודות זיכוי במס (${points(d)})`, amt:points(d)*POINT, auto:false, why:`ללוחמים ותומכי לחימה. כל נקודה שווה כ-${ils(POINT)} בשנה.`, how:'לוודא שהנקודות מופיעות בתלוש. אם חסרות, פונים למחלקת השכר.', src:SRC.biz, to:'מחלקת השכר אצל המעסיק', toMail:'payroll@company.example'});
+  if(p.student && d>=10) out.push({id:'credits', t:'2 נקודות זכות בתואר', amt:0, auto:false, label:'2 נ״ז', why:'לסטודנטים לתואר ראשון עם 10 ימי מילואים לפחות בשנת הלימודים.', how:'פונים לרכזת המילואים במוסד ומצרפים את אישור ימי המילואים.', src:SRC.stud, to:'רכזת המילואים במוסד הלימודים', toMail:'miluim@university.example'});
+  if(p.student && d>0) out.push({id:'study', t:'התאמות בלימודים', amt:0, auto:false, label:'התאמות', why:'מועד מיוחד, דחיית עבודות והשלמת חומר. אין סף ימים.', how:'פונים לדיקנט הסטודנטים.', src:SRC.stud, to:'דיקנט הסטודנטים', toMail:'dikanat@university.example'});
+  if(d>0) out.push({id:'arnona', t:'הנחה בארנונה', amt:0, auto:false, label:'לפי עירייה', why:'רשויות רבות נותנות הנחה למשרתי מילואים. הגובה תלוי בעירייה.', how:'פונים לאגף הגבייה בעירייה עם אישור ימי המילואים.', src:SRC.bemil, to:'אגף הגבייה בעירייה', toMail:'arnona@city.example'});
+  return out;
+}
+const sumOf = l => l.reduce((s,r)=>s+r.amt,0);
+const MILESTONES = [{d:10,t:'תגמול שנתי ראשון'},{d:15,t:'תגמול שנתי גבוה יותר'},{d:20,t:'מענק כלכלת בית'},{d:30,t:'נקודות זיכוי במס',c:true},{d:32,t:'תגמול מיוחד על כל יום'},{d:37,t:'תגמול שנתי מקסימלי'},{d:40,t:'מענקי הוצאות אישיות ומשפחה'},{d:50,t:'נקודת זיכוי מלאה',c:true},{d:60,t:'תגמול לפי מדרג היחידה'}];
+
+// ---------- Mili ----------
+const POSES = {wave:'מנופפת לשלום', think:'חושבת', party:'חוגגת', form:'קוראת טופס', mail:'מחזיקה מעטפה', cal:'מחזיקה לוח שנה', peek:'מציצה ומצביעה'};
+function pose(name, line){
+  const img = $('pose');
+  if(!img.src.endsWith(name+'.webp')){
+    img.classList.add('swap');
+    setTimeout(()=>{ img.src='mili/'+name+'.webp'; img.alt='מילי '+POSES[name]; img.classList.remove('swap'); }, 160);
+  }
+  if(line) $('say').textContent = line;
+}
+const log = $('log');
+const scroll = () => { log.scrollTop = log.scrollHeight; };
+function bubble(html, who='mili'){
+  const d = document.createElement('div'); d.className = 'm' + (who==='me'?' me':'');
+  d.innerHTML = (who==='me' ? '' : '<img src="mili/avatar.png" alt="">') + `<div class="b">${html}</div>`;
+  log.appendChild(d); scroll(); return d.querySelector('.b');
+}
+async function mili(html, ms=650){
+  const b = bubble('<span class="typing"><span></span><span></span><span></span></span>');
+  await wait(ms); b.innerHTML = html; scroll(); return b;
+}
+const me = t => bubble(esc(t), 'me');
+function chips(list){
+  log.querySelectorAll('.chips').forEach(c=>c.remove());
+  const d = document.createElement('div'); d.className='chips';
+  list.forEach(([label, fn, primary])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=label; if(primary) b.className='p';
+    b.onclick=()=>{ d.remove(); me(label); fn(); }; d.appendChild(b); });
+  log.appendChild(d); scroll();
+}
+
+let profile = {days:0, tier:'b', combat:false, student:false, parent:false};
+let done = new Set(), sent = [];
+let mailOn = false, calOn = false;
+
+// ---------- AI (Claude via the artifact's sample capability) ----------
+let sample = null;
+const S = window.claude?.use ? claude.use('sample') : Promise.resolve(null);
+S.then(s=>{ sample = s; }).catch(()=>{});
+const getSample = async () => sample || (sample = await S);
+
+// ---------- the conversation ----------
+async function start(){
+  pose('wave', 'היי, אני מילי!');
+  await mili('<p>היי, אני <b>מילי</b>, קצינת הת״ש האישית שלך 🪖</p><p>אני בודקת מה מגיע לך מהמילואים, מנסחת בשבילך את הפניות, ומזכירה לך מועדים. כדי להתחיל אני צריכה את טופס ה-3010 שלך.</p>', 400);
+  chips([['✉️ חפשי לי במייל', findInMail, true], ['📎 אני אעלה תמונה', ()=>{ mili('<p>מעולה. לוחצים על 📎 למטה ומעלים צילום או צילום מסך של הטופס.</p>'); pose('form','מחכה לטופס שלך'); }], ['🧪 טופס לדוגמה', useSample]]);
+}
+
+async function findInMail(){
+  pose('peek', 'רק באישור שלך');
+  await mili('<p>כדי לחפש במייל אני צריכה שתחבר/י אותו. אני אחפש <b>רק</b> מיילים עם טופס 3010, ולא אשלח כלום בלי שתאשר/י.</p>');
+  chips([['לחבר את המייל (הדגמה)', async ()=>{
+    mailOn = true; $('cMail').textContent='✉️ מייל: מחובר'; $('cMail').classList.add('on');
+    pose('think', 'מחפשת במייל שלך…');
+    await mili('<p>מחפשת…</p>', 1100);
+    await mili('<p>מצאתי! מייל מ<b>מערך המילואים</b> מ-11/2026 עם טופס 3010 מצורף. קוראת אותו…</p>', 900);
+    pose('form', 'קוראת את הטופס');
+    await wait(900);
+    gotDays(47, 3, true);
+  }, true], ['לא עכשיו', start]]);
+}
+
+function useSample(){
+  pose('form', 'קוראת את הטופס');
+  mili('<p>קוראת את הטופס לדוגמה…</p>', 900).then(()=>gotDays(47, 3, true));
+}
+
+async function gotDays(days, periods, demo){
+  profile.days = days;
+  pose('think', `${days} ימים. בודקת…`);
+  await mili(`<p>בטופס יש <b>${periods} תקופות שירות</b>, <b>${days} ימים ב-2026</b>${demo?' (נתונים בדויים להדגמה)':''}.</p><p>שלוש שאלות קצרות כדי שאדייק:</p>`);
+  askCombat();
+}
+function yesNo(q, key, next){
+  mili(`<p>${q}</p>`, 450).then(()=>chips([['כן', ()=>{ profile[key]=true; next(); }, true], ['לא', ()=>{ profile[key]=false; next(); }]]));
+}
+const askCombat = () => yesNo('שירתת כלוחם/ת או בתומכי לחימה?', 'combat', askStudent);
+const askStudent = () => yesNo('לומד/ת לתואר ראשון?', 'student', askParent);
+const askParent = () => yesNo('הורה לילד עד גיל 14?', 'parent', showResult);
+
+async function showResult(){
+  pose('think', 'מחשבת לפי הכללים…');
+  await mili('<p>מחשבת לפי הכללים הרשמיים…</p>', 900);
+  const list = rights(profile), auto = list.filter(r=>r.auto), act = list.filter(r=>!r.auto);
+  const total = sumOf(list);
+  pose('party', 'מצאתי לך כסף!');
+  const ms = MILESTONES.filter(m=>(!m.c || profile.combat) && m.d>profile.days)[0];
+  const b = await mili(`<p>הנה מה שמצאתי 🎉</p>
+  <div class="res"><div style="font-size:13px;color:var(--mute)">עשוי להגיע לך על 2026</div><div class="big" id="cnt">₪0</div>
+  <div class="split"><div>מגיע לך לבד<b>${ils(sumOf(auto))}</b></div><div class="act">תלוי בך<b>${ils(sumOf(act))}</b>${act.length} פעולות</div></div>
+  ${ms?`<div class="next">📈 עוד <b>${ms.d-profile.days} ימים</b> ונפתח לך: ${esc(ms.t)}</div>`:''}</div>`, 500);
+  count(b.querySelector('#cnt'), total);
+  await wait(700);
+  pose('peek', 'הנה מה שתלוי בך');
+  await mili(`<p>את ה-${ils(sumOf(auto))} תקבל/י לבד, אני רק אבדוק שהכסף נכנס. ויש ${act.length} דברים שתלויים בך. אני יכולה להכין את כולם:</p>${items(act)}`);
+  bindItems();
+  chips([['מה מגיע לי לבד?', ()=>showAuto(auto)], ['לפתוח את הלוח שלי', openDash]]);
+}
+function count(el, target){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ el.textContent='כ-'+ils(target); return; }
+  const t0=performance.now(), dur=1400;
+  const tick=now=>{ const p=Math.min(1,(now-t0)/dur), e=1-(1-p)**3; el.textContent=(p<1?'':'כ-')+ils(target*e); if(p<1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+function items(list){
+  return `<div class="items">${list.map(r=>`<div class="it"><h4>${esc(r.t)}</h4><span class="amt">${r.amt?ils(r.amt):esc(r.label||'')}</span><p>${esc(r.why)}</p>
+  <div class="row"><span class="tag ${r.auto?'':'act'}">${r.auto?'אוטומטי':'תלוי בך'}</span>${r.to&&!done.has(r.id)?`<button type="button" data-draft="${r.id}">מילי, תכיני לי</button>`:''}${done.has(r.id)?'<span class="tag">✓ נשלח</span>':''}<a href="${r.src}" target="_blank" rel="noopener">מקור</a></div></div>`).join('')}</div>`;
+}
+function bindItems(){ log.querySelectorAll('[data-draft]').forEach(b=>{ if(!b.dataset.bound){ b.dataset.bound=1; b.onclick=()=>{ const r=rights(profile).find(x=>x.id===b.dataset.draft); me('מילי, תכיני לי: '+r.t); draft(r); }; } }); }
+async function showAuto(auto){
+  pose('form', 'זה יגיע אלייך לבד');
+  await mili(`<p>אלה מגיעים בלי שתעשה/י כלום. אני אזכיר לך לבדוק במאי שהכסף נכנס:</p>${items(auto)}`);
+  chips([['לפתוח את הלוח שלי', openDash]]);
+}
+
+async function draft(r){
+  pose('mail', 'מנסחת לך מייל…');
+  const b = await mili(`<p>מנסחת מייל ל<b>${esc(r.to)}</b>, עם כל הפרטים ורשימת המסמכים לצרף:</p>
+  <div class="mail"><div class="h"><span>אל: <b>${esc(r.to)}</b> &lt;${esc(r.toMail)}&gt;</span><span>מאת: המייל שלך</span></div>
+  <pre class="body">כותבת…</pre>
+  <div class="acts"><button class="p" type="button" data-a="send" disabled>אשר/י ושלח/י</button><button type="button" data-a="edit" disabled>לערוך</button><button type="button" data-a="copy" disabled>להעתיק</button></div></div>`, 500);
+  const pre = b.querySelector('.body'), btns = b.querySelectorAll('.acts button');
+  const fallback = `נושא: בקשה למימוש ${r.t}\n\nשלום רב,\n\nאני משרת/ת מילואים, ושירתתי ${profile.days} ימי שמ״פ בשנת 2026${profile.combat?' כלוחם/ת':''}${profile.student?', ואני סטודנט/ית לתואר ראשון':''}.\nאבקש לממש את הזכות: ${r.t}. ${r.why}\n\nאשמח לדעת אם נדרש ממני דבר נוסף.\n\nתודה,\n[שם מלא]\n[טלפון]\n\nמצורפים:\n- אישור ימי שירות (טופס 3010)`;
+  const s = await getSample();
+  if(s){
+    try{
+      await s(`כתוב בעברית הודעת מייל קצרה, מנומסת ומקצועית מאת משרת/ת מילואים אל: ${r.to}.
+מטרה: לממש את הזכות "${r.t}". פרטי הזכות: ${r.why} ${r.how}
+נתוני השירות: ${profile.days} ימי שמ"פ ב-2026${profile.combat?', לוחם/תומך לחימה':''}${profile.student?', סטודנט/ית לתואר ראשון':''}.
+אל תמציא פרטים אישיים: השתמש במקומות ריקים בסוגריים מרובעים, כמו [שם מלא], [תעודת זהות], [מספר סטודנט].
+מבנה: שורת "נושא:", גוף ההודעה, ובסוף "מצורפים:" עם רשימת המסמכים לצרף. בלי הקדמה ובלי הסברים מחוץ להודעה.`,
+        {modelTier:'default', onText:({text})=>{ pre.textContent = text; scroll(); }});
+    }catch(e){ pre.textContent = fallback; }
+  } else { await wait(500); pre.textContent = fallback; }
+  btns.forEach(x=>x.disabled=false); scroll();
+  pose('mail', 'המייל מוכן. לשלוח?');
+  b.querySelector('[data-a=edit]').onclick = e => { const on = pre.contentEditable!=='true'; pre.contentEditable = on; e.target.textContent = on?'סיימתי לערוך':'לערוך'; if(on) pre.focus(); };
+  b.querySelector('[data-a=copy]').onclick = async e => { try{ await navigator.clipboard.writeText(pre.textContent); e.target.textContent='הועתק ✓'; }catch{ e.target.textContent='סמנו והעתיקו ידנית'; } };
+  b.querySelector('[data-a=send]').onclick = async () => {
+    btns.forEach(x=>x.disabled=true); pre.contentEditable=false;
+    me('מאשר/ת, לשלוח');
+    done.add(r.id); sent.push({t:r.t, to:r.to, d:new Date()});
+    log.querySelectorAll(`[data-draft="${r.id}"]`).forEach(x=>x.replaceWith(Object.assign(document.createElement('span'),{className:'tag',textContent:'✓ נשלח'})));
+    pose('party', 'נשלח!');
+    await mili(`<p>נשלח ל${esc(r.to)} ✓ <span style="color:var(--mute);font-size:13px">(בהדגמה לא נשלח באמת)</span></p>`);
+    if(!calOn){
+      pose('cal', 'רוצה תזכורת?');
+      await mili('<p>רוצה שאחבר את היומן? אוסיף לך תזכורת לבדוק אם ענו, ואזכיר לך מועדים לפני שהם עוברים.</p>');
+      chips([['לחבר את היומן (הדגמה)', async ()=>{ calOn=true; $('cCal').textContent='📅 יומן: מחובר'; $('cCal').classList.add('on'); await remind(r); }, true], ['לא תודה', afterSend]]);
+    } else await remind(r);
+  };
+}
+async function remind(r){
+  pose('cal', 'הוספתי ליומן');
+  const d = new Date(Date.now()+14*864e5).toLocaleDateString('he-IL');
+  await mili(`<p>הוספתי ליומן: <b>${d}</b>, "לבדוק תשובה על ${esc(r.t)}". אני אזכיר לך 🔔</p>`);
+  afterSend();
+}
+function afterSend(){
+  const left = rights(profile).filter(r=>!r.auto && r.to && !done.has(r.id));
+  pose('wave', left.length ? `נשארו עוד ${left.length}` : 'סיימנו הכול!');
+  if(left.length) mili(`<p>נשארו עוד ${left.length} פניות. להמשיך?</p>${items(left)}`).then(()=>{ bindItems(); chips([['לפתוח את הלוח שלי', openDash]]); });
+  else mili('<p>סיימנו את כל הפניות 💪 אני ממשיכה לעקוב בשבילך, ואעדכן כשיהיה מתווה חדש שמתאים לך.</p>').then(()=>chips([['לפתוח את הלוח שלי', openDash]]));
+}
+
+// ---------- upload: real reading of the form ----------
+async function extract(file){
+  me('📎 העליתי את טופס ה-3010');
+  pose('form', 'קוראת את הטופס…');
+  const s = await getSample();
+  if(!s){ await mili('<p>קריאת טופס לא זמינה כאן. אפשר לנסות את הטופס לדוגמה.</p>'); chips([['🧪 טופס לדוגמה', useSample, true]]); return; }
+  const b = await mili('<p>קוראת… אני מוציאה רק תאריכים וימים, בלי שם, ת״ז או מספר אישי.</p>', 300);
+  try{
+    const r = await s.json(`This image should be an Israeli IDF reserve-duty confirmation (טופס 3010 / אישור ימי שירות מילואים / שמ"פ).
+Extract ONLY service periods and day counts. Never output names, ID numbers, personal numbers (מספר אישי), unit names, addresses or any other identifier, even if visible.
+Return JSON only: {"ok":true|false,"reason":"short Hebrew reason if not ok","periods":[{"from":"YYYY-MM-DD","to":"YYYY-MM-DD","days":number}],"days_by_year":{"2026":number}}.
+If the image is not such a form, return ok:false.`, {images:[file], modelTier:'default'});
+    if(!r || !r.ok){ pose('peek','לא הצלחתי לקרוא'); await mili(`<p>${esc((r&&r.reason)||'לא הצלחתי לזהות טופס 3010.')} אפשר לנסות צילום ישר וברור, או את הטופס לדוגמה.</p>`); chips([['🧪 טופס לדוגמה', useSample, true]]); return; }
+    const by = r.days_by_year || {};
+    const days = Math.round(by['2026'] ?? (r.periods||[]).filter(x=>String(x.from).startsWith('2026')).reduce((a,x)=>a+(+x.days||0),0)) || 0;
+    if(!days){ pose('peek','לא מצאתי ימים ב-2026'); await mili('<p>לא מצאתי בטופס ימים ב-2026. אם יש טופס אחר, אפשר להעלות אותו.</p>'); return; }
+    gotDays(days, (r.periods||[]).length, false);
+  }catch(e){ pose('peek','משהו השתבש'); await mili(`<p>${e&&e.code==='rate_limited'?'יותר מדי בקשות. נסו שוב בעוד רגע.':'קריאת הטופס נכשלה.'} אפשר לנסות שוב, או את הטופס לדוגמה.</p>`); chips([['🧪 טופס לדוגמה', useSample, true]]); }
+}
+$('file').addEventListener('change', e=>{ const f=e.target.files[0]; if(f) extract(f); e.target.value=''; });
+
+// ---------- free questions, answered only from the rules results ----------
+const history = [];
+$('ask').addEventListener('submit', async e=>{
+  e.preventDefault(); const q=$('q').value.trim(); if(!q) return; $('q').value='';
+  log.querySelectorAll('.chips').forEach(c=>c.remove());
+  me(q); pose('think', 'חושבת…');
+  const out = bubble('<span class="typing"><span></span><span></span><span></span></span>');
+  const s = await getSample();
+  if(!s){ out.textContent='הצ׳אט לא זמין כאן.'; pose('peek'); return; }
+  const kb = rights(profile).map(r=>({זכות:r.t, סכום_משוער:r.amt?ils(r.amt):r.label, אוטומטי:r.auto, למה:r.why, איך:r.how, מקור:r.src, נשלח:done.has(r.id)}));
+  const sys = `את "מילי", קצינת הת״ש האישית של משרת/ת מילואים, בתוך המוצר "מגיע לי". דברי בגוף ראשון נקבה, חם, בטוח וקצר (עד 4 משפטים), בעברית, ובלי לנחש את מגדר המשתמש.
+ענו רק על סמך המידע כאן. פרופיל: ${JSON.stringify(profile)}. הזכויות שחושבו (מנוע כללים): ${JSON.stringify(kb)}.
+אם עוד אין ימים בפרופיל, הציעי להעלות את טופס 3010. אם התשובה לא במידע, אמרי שאינך יודעת בוודאות והפני לאתר המילואים miluim.idf.il. אל תמציאי סכומים ואל תבקשי פרטים מזהים.`;
+  history.push({role:'user', content:q});
+  try{
+    const msgs = [{role:'user', content:sys+'\n\nשאלה: '+history[0].content}, ...history.slice(1)];
+    const r = await s(msgs, {modelTier:'default', cache:false, onText:({text})=>{ out.textContent=text; scroll(); }});
+    history.push({role:'assistant', content:r.text}); pose('wave', 'עוד שאלה?');
+  }catch(err){ history.pop(); out.textContent = err&&err.code==='rate_limited'?'יותר מדי בקשות. נסו שוב בעוד רגע.':'לא הצלחתי לענות. נסו שוב.'; pose('peek'); }
+});
+
+// ---------- the dashboard, through Mili ----------
+function openDash(){
+  const list = rights(profile), auto=list.filter(r=>r.auto), act=list.filter(r=>!r.auto);
+  $('dashBody').innerHTML = !profile.days ? '<p>עוד אין לי את הימים שלך. כשנעבור על טופס 3010, כאן יופיע כל מה שמגיע לך.</p>' : `
+  <div class="res" style="margin:0"><div style="font-size:13px;color:var(--mute)">עשוי להגיע לך על 2026 · ${profile.days} ימים</div><div class="big">כ-${ils(sumOf(list))}</div>
+  <div class="split"><div>מגיע לבד<b>${ils(sumOf(auto))}</b></div><div class="act">תלוי בך<b>${act.filter(r=>!done.has(r.id)).length}</b>פעולות פתוחות</div></div></div>
+  <h3 style="margin:16px 0 4px">ממילי</h3>
+  ${sent.map(x=>`<div class="ev"><span>✓</span><div>שלחת בקשה ל${esc(x.to)}: ${esc(x.t)}<small>היום · אזכיר לך לבדוק בעוד שבועיים</small></div></div>`).join('')}
+  ${act.filter(r=>!done.has(r.id)).map(r=>`<div class="ev"><span>⏳</span><div>${esc(r.t)} עוד לא מומש<small>${esc(r.how)}</small></div></div>`).join('')}
+  <div class="ev"><span>🔔</span><div>במאי 2027 אבדוק איתך שהתגמול השנתי והתגמול המיוחד נכנסו<small>תזכורת אוטומטית</small></div></div>
+  <div class="ev"><span>!</span><div>אני עוקבת אחרי אתר המילואים, ביטוח לאומי ורשות המסים, ואעדכן אם ייפתח משהו חדש<small>כל יום</small></div></div>`;
+  $('dash').showModal(); pose('cal', 'הנה הלוח שלך');
+}
+$('openDash').onclick = openDash;
+$('closeDash').onclick = () => $('dash').close();
+
+start();
+}
+</script>
+</body>
+</html>
