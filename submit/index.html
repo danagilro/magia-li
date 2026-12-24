@@ -193,12 +193,14 @@ function pick(){
   show(el('h2', {textContent:'על מה הבקשה?'}), DB.groups.map(([g, t]) => el('div', {className:'grp'}, el('h3', {textContent:t}), el('div', {className:'opts'}, DB.topics.filter(x => x.g === g).map(x => btn(x.t, 'pill', () => prep(x)))))),
     el('p', {className:'why', style:'margin-top:26px'}, 'לא יודעים מה לבקש? ', el('a', {href:'../missed/', textContent:'מה פספסתי מאז 2023?'})));
 }
+const FIND = {babysitter_lion:'babysitter', spouse_idle:'spouse_loss', maternity:'spouse_loss', idle:'spouse_loss', abroad:'spouse_loss'};
+const lost = t => btn('חסר לי מסמך, איפה מחפשים?', 'link', () => { try{ sessionStorage.setItem('magia-find', FIND[t.id] || t.id); }catch{} location.href = '../find/'; });
 function prep(t){
   if(V.topic !== t.id) V = {topic:t.id, role:V.role, sf:V.sf, st:V.st}; // פרטים של נושא אחד לא עוברים לנושא אחר
   mili('think', 'רגע לפני שמתחילים.');
   const ext = t.ext, L1 = DB.letters.find(l => l.id === t.letter);
   show(crumb('להגיש בקשה', pick), el('h2', {textContent:t.t}), el('h3', {textContent:ext ? 'חשוב לדעת' : 'למי זה מתאים'}), ul([...t.who, ...(ext ? [t.how] : [])]),
-    t.docs.length ? [el('h3', {textContent:'מה לצרף'}), t.docs.map(d => el('label', {className:'chk'}, el('input', {type:'checkbox'}), el('span', {textContent:d})))] : null,
+    t.docs.length ? [el('h3', {textContent:'מה לצרף'}), t.docs.map(d => el('label', {className:'chk'}, el('input', {type:'checkbox'}), el('span', {textContent:d}))), lost(t)] : null,
     t.ready ? [el('h3', {textContent:'כדאי שיהיה לידך'}), ul(t.ready)] : null,
     el('div', {className:'acts'}, ext ? out('לפתוח את הטופס הרשמי', 'btn', DB[ext]) : btn('יש לי הכול, להמשיך', 'btn', () => details(t)), L1 && btn('להכין מכתב: ' + L1.t, 'link', () => { go('letters', true); letter(L1, () => { go('file', true); prep(t); }); })),
     ext && t.docs.length ? el('section', {className:'step'}, el('h2', {textContent:'לבדוק את הקבצים'}), fileCheck()) : null);
@@ -282,9 +284,11 @@ function go(m, quiet){ mode = m; for(const b of $('tabs').children) b.setAttribu
 $('tabs').onclick = e => { const m = e.target.dataset.m; if(m) go(m); };
 addEventListener('hashchange', () => { const h = location.hash.slice(1); if(START[h] && h !== mode) go(h); });
 // הגעה מבדיקת הקבלות: הנושא, הסכום והתאריך נשמרים בלשונית הזאת בלבד, ונמחקים אחרי הקריאה
-let from = null; try{ from = JSON.parse(sessionStorage.getItem('magia-file')); sessionStorage.removeItem('magia-file'); }catch{}
+let from = null, lid = null; try{ lid = sessionStorage.getItem('magia-letter'); sessionStorage.removeItem('magia-letter'); }catch{}
+const L0 = lid && DB.letters.find(l => l.id === lid);
+try{ from = JSON.parse(sessionStorage.getItem('magia-file')); sessionStorage.removeItem('magia-file'); }catch{}
 const T0 = from && DB.topics.find(t => t.id === from.topic);
-if(T0){ go('file', true); V.topic = T0.id; if(!isNaN(S.amount(from.amount))) V.amount = String(from.amount); if(S.isDate(from.date)) V.date = from.date; prep(T0); } else go(START[location.hash.slice(1)] ? location.hash.slice(1) : 'file');
+if(T0){ go('file', true); V.topic = T0.id; if(!isNaN(S.amount(from.amount))) V.amount = String(from.amount); if(S.isDate(from.date)) V.date = from.date; prep(T0); } else if(L0){ go('letters', true); letter(L0); } else go(START[location.hash.slice(1)] ? location.hash.slice(1) : 'file');
 }
 </script>
 </body>

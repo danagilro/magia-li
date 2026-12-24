@@ -97,7 +97,7 @@
       const idf = Math.log(1 + docs.length / df); m.forEach((v, i) => { score[i] += v * idf; if (v === 4 && !WEAK.has(stem(fin(w)))) strong[i] = true; });
     }
     const full = ' ' + norm(question).split(' ').map(fin).join(' ') + ' ';
-    idx.forEach((i, k) => { const t = norm(i.d.title.replace(/^החזר: /, '')).split(' ').map(fin).join(' '); if (t.length > 4 && full.includes(t)) { score[k] += 12; strong[k] = true; } });
+    idx.forEach((i, k) => { const t = norm(i.d.title.replace(/^החזר: /, '')).split(' ').map(fin).join(' '); if ((t.length > 4 && full.includes(t)) || (i.d.also || []).some(a => full.includes(' ' + norm(a).split(' ').map(fin).join(' ') + ' '))) { score[k] += 12; strong[k] = true; } });
     const r = idx.map((i, k) => ({ doc: i.d, score: score[k], strong: strong[k] })).filter(x => x.score > 0 && x.strong).sort((a, b) => b.score - a.score);
     return r.filter(x => x.score >= r[0].score * 0.45).slice(0, max).map(x => x.doc);
   }

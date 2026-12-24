@@ -1,6 +1,6 @@
 // הרצה: node chat/test.js
 const assert = require('node:assert'), K = require('./knowledge.js'); require('../data/benefits.js');
-const src = { rules: require('../data/rules-2026.js'), refunds: require('../data/refunds-2026.js'), benefits: globalThis.BENEFITS_DB, calc: require('../calculator/engine.js'), extra: [...require('../data/reichman-2027.js').facts, ...require('../data/submit-2026.js').facts, ...require('../data/missed-2026.js').facts] };
+const src = { rules: require('../data/rules-2026.js'), refunds: require('../data/refunds-2026.js'), benefits: globalThis.BENEFITS_DB, calc: require('../calculator/engine.js'), extra: [...require('../data/reichman-2027.js').facts, ...require('../data/submit-2026.js').facts, ...require('../data/missed-2026.js').facts, ...require('../data/find-2026.js').facts] };
 const docs = K.build(src, null, '2026-12-24'), me = K.build(src, { days: 47, tier: 'a', combat: true, childrenAges: [3] }, '2026-12-24');
 let n = 0; const t = (name, f) => { f(); n++; console.log('✓ ' + name); }, top = q => (K.find(q, null, docs)[0] || {}).id;
 t('שאלות נפוצות מגיעות לעובדה הנכונה', () => {
@@ -11,6 +11,7 @@ t('שאלות נפוצות מגיעות לעובדה הנכונה', () => {
 t('שאלות של סטודנטים ברייכמן', () => { for (const [q, id] of Object.entries({ 'פספסתי מבחן בגלל המילואים': 'exam', 'מגיע לי מועד מיוחד?': 'exam', 'אפשר להמיר ציון לעובר?': 'pass', 'לא הספקתי להגיש מטלה': 'work', 'באיזו קבוצת זכאות אני ברייכמן': 'groups', 'פטור מנקודות זכות': 'exempt' })) assert.strictEqual(top(q), 'runi-' + id, q + ' → ' + top(q)); });
 t('הגשה, ערעור ומכתבים', () => { for (const [q, id] of Object.entries({ 'דחו לי את הבקשה לקרן הסיוע': 'appeal', 'איך מערערים על דחייה?': 'appeal', 'איך מגישים בקשה': 'how', 'איך מגישים בקשה לקרן הסיוע?': 'how', 'כמה קבצים אפשר לצרף לטופס': 'files', 'מתי עונים לי על הבקשה': 'wait', 'אפשר לכתוב באיזו יחידה שירתתי?': 'text', 'צריך מכתב מהמפקד': 'letters' })) assert.strictEqual(top(q), 'submit-' + id, q + ' → ' + top(q)); });
 t('מה פספסתי', () => { for (const q of ['מה פספסתי מאז 2023?', 'שכחתי לבקש החזרים על המלחמה']) assert.strictEqual(top(q), 'missed', q + ' → ' + top(q)); assert.strictEqual(top('עד מתי מגישים קבלות מ-2023'), 'deadlines'); });
+t('קבלות שאבדו', () => { for (const q of ['איבדתי את הקבלה', 'איך מוצאים קבלות ישנות?', 'אין לי קבלה', 'אין לי קבלות, מה עושים?', 'לא שמרתי את הקבלות']) assert.strictEqual(top(q), 'find', q + ' → ' + top(q)); });
 t('מה שלא במאגר: מילי אומרת שאינה יודעת', () => { for (const q of ['מה מזג האוויר', 'ספר לי בדיחה', 'יש הנחה לסלולר?', 'מי ראש הממשלה', '???']) assert.strictEqual(K.direct(q, K.find(q, null, docs), false).code, 'unknown', q); });
 t('"כמה מגיע לי": בלי ימים מבקשים ימים, ועם ימים מחזירים את החישוב', () => {
   assert.strictEqual(K.direct('כמה מגיע לי?', K.find('כמה מגיע לי?', null, docs), false).code, 'need_days');

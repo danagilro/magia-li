@@ -1,0 +1,10 @@
+// הרצה: node calculator/find.test.js
+const assert = require('node:assert'), F = require('./find.js'), DB = require('../data/find-2026.js'), S = require('../data/submit-2026.js'), M = require('../data/missed-2026.js');
+let n = 0; const t = (name, f) => { f(); n++; console.log('✓ ' + name); }, I = id => DB.items.find(i => i.id === id);
+t('חיפוש מוכן: סוג מסמך, נושא ותאריכים', () => { assert.strictEqual(F.gmail(I('pets'), 'war', '', DB), '{קבלה חשבונית receipt invoice} {פנסיון כלב חתול כלבייה pet} after:2023/10/01 before:2026/03/01'); assert.strictEqual(F.gmail(I('pets'), 'y26', '', DB), '{קבלה חשבונית receipt invoice} {פנסיון כלב חתול כלבייה pet} after:2025/12/31'); });
+t('ביטוי של כמה מילים, או מילה עם גרשיים, נכנס למירכאות', () => { const x = F.gmail(I('tuition'), 'war', '', DB); assert(x.includes('"שכר לימוד"')); assert(F.gmail(I('car'), 'war', '', DB).includes('"פנצ׳ר"')); });
+t('שם עסק: מחפשים רק אותו, וסימנים לא שוברים את החיפוש', () => { assert.strictEqual(F.gmail(I('pets'), 'y26', ' הכלב {השמח} "בעמ": ', DB), '"הכלב השמח בעמ" after:2025/12/31'); assert.deepStrictEqual(F.simple(I('pets'), 'רקס'), ['רקס']); });
+t('סוגריים ומירכאות סגורים בכל החיפושים', () => { for (const i of DB.items) for (const p of ['war', 'y26']) { const x = F.gmail(i, p, '', DB); assert.strictEqual(x.split('{').length, x.split('}').length, x); assert.strictEqual(x.split('"').length % 2, 1, x); assert(!/undefined|null/.test(x)); } });
+t('כל נושא, מכתב וקישור קיימים', () => { for (const i of DB.items) { if (i.topic) assert(S.topics.some(x => x.id === i.topic), i.id); if (i.letter) assert(S.letters.some(x => x.id === i.letter), i.id); assert(i.words.length && i.places.length); for (const l of i.links || []) assert(/^https:/.test(l.u)); } assert.strictEqual(new Set(DB.items.map(i => i.id)).size, DB.items.length); });
+t('כל נושא בשאלון שצריך קבלה מופיע כאן', () => { for (const m of M.items.filter(i => !['damage', 'spouse_idle', 'spouse_self', 'maternity', 'idle', 'self', 'abroad', 'babysitter_lion'].includes(i.id))) assert(DB.items.some(i => i.topic === m.topic), m.id); });
+console.log(`\n${n} קבוצות בדיקה עברו`);
