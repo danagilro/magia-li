@@ -7,117 +7,17 @@
 <title>למצוא קבלות ישנות – מגיע לי</title>
 <meta name="description" content="מילות חיפוש מוכנות למייל ומקומות לחפש בהם קבלות ואישורים ישנים, כדי להגיש בקשה לקרן הסיוע.">
 <link rel="icon" href="../mili-avatar.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light;--sand:#E6DEC6;--sand2:#F1ECDD;--paper:#FBF8F0;--ink:#2A3318;--mute:#5E5C42;--violet:#5B2E91;--violet2:#7448B0;--lilac:#EFE6FB;--plum:#2B1747;--ease:cubic-bezier(.32,.72,0,1)}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-body{margin:0;background:var(--sand);color:var(--ink);font:17px/1.6 'Rubik',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3,p,ul{margin:0}
-button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
-:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.top .wrap{display:flex;align-items:center;gap:22px;padding-block:18px}
-.logo{text-decoration:none;font-size:31px;line-height:1;margin-inline-end:auto}
-.ml{white-space:nowrap;font-family:'Fredoka','Rubik',sans-serif;font-weight:600;letter-spacing:-.01em;color:var(--violet)}
-.ml span{display:inline-block}.ml .sp{width:.5em}
-.ml .o{animation:hide 3.6s ease-in-out 1.2s infinite}
-@keyframes hide{0%,58%,100%{opacity:1;filter:blur(0)}68%,82%{opacity:.22;filter:blur(4px)}}
-.top nav{display:flex;gap:20px;font-weight:600;font-size:16px}
-.top nav a{text-decoration:none;padding:8px 0}.top nav a:hover{color:var(--violet)}
-
-main .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:30px 60px;align-items:start;padding-block:30px 80px}
-.intro{position:sticky;top:24px}
-h1{font-weight:900;font-size:clamp(42px,5.6vw,74px);line-height:1.02;letter-spacing:-.02em}
-h1 span{color:var(--violet)}
-.lead{font-weight:500;font-size:clamp(18px,2vw,21px);line-height:1.5;margin-top:16px;max-width:27em}
-.mili{display:flex;align-items:center;gap:18px;margin-top:26px}
-.mili img{width:190px;height:190px;object-fit:contain;flex:none;filter:drop-shadow(0 16px 18px #2B174733)}
-.say{background:var(--violet);color:#fff;border-radius:20px 20px 20px 6px;padding:13px 18px;font-weight:600;line-height:1.45}
-.soon{margin-top:22px;border-inline-start:4px solid var(--violet);padding-inline-start:14px;font-weight:600;max-width:30em}
-
-/* the receipt */
-.slip{background:var(--paper);padding:30px 30px 46px;filter:drop-shadow(0 24px 26px #2A331833);
---z:12px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%}
-.shade{filter:drop-shadow(0 22px 24px #2A331838)}
-.slip h2{font-size:26px;line-height:1.2;font-weight:800}
-.cut{border:0;border-top:2px dashed #2A331840;margin:24px 0}
-form.pay{display:grid;gap:16px;margin-top:18px}
-.f{display:grid;gap:6px;font-weight:600}
-.f input{width:100%;min-height:52px;border:2px solid #2A331833;border-radius:14px;background:#fff;padding:0 14px;font-weight:600;font-size:18px}
-.f input[aria-invalid=true]{border-color:var(--violet)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.photo{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;margin-top:18px;border:2px dashed #5B2E9188;border-radius:16px;color:var(--violet);font-weight:700;cursor:pointer;text-align:center;padding:6px 14px;transition:background-color .25s var(--ease)}
-.photo:hover{background:var(--lilac)}.photo:focus-within{outline:3px solid var(--violet);outline-offset:3px}
-.photo svg{flex:none}
-.priv{font-size:15px;color:var(--mute);margin-top:8px}
-.stat{font-weight:600;color:var(--violet);margin-top:10px}
-.err{font-weight:600;color:var(--violet)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;border:0;border-radius:999px;background:var(--violet);color:#fff;font-weight:700;padding:8px 26px;text-decoration:none;text-align:center;transition:background-color .25s var(--ease),transform .4s var(--ease)}
-.btn:hover{background:var(--violet2)}.btn:active{transform:scale(.98)}
-.link{border:0;background:none;padding:10px 0;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-align:start}
-.opts{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
-.pill{min-height:50px;padding:6px 20px;border-radius:999px;border:2px solid #2A331833;background:#fff;font-weight:600;transition:border-color .25s var(--ease),background-color .25s var(--ease)}
-.pill:hover{border-color:var(--violet);background:var(--lilac)}
-.q h2:focus{outline:0}
-.help{color:var(--mute);font-size:15px;margin-top:8px}
-.num{display:flex;gap:10px;margin-top:16px}.num input{width:130px;min-height:52px;border:2px solid #2A331833;border-radius:14px;background:#fff;padding:0 14px;font-weight:700;font-size:20px}
-.crumb{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:space-between;align-items:center;font-size:15px;font-weight:600;color:var(--mute)}
-.verdict{font-weight:700;color:var(--violet);font-size:18px}
-.sum{font-weight:900;font-size:clamp(44px,8vw,62px);line-height:1.05;letter-spacing:-.02em}
-.why{margin-top:6px}
-.dead{background:var(--lilac);border-radius:16px;padding:13px 17px;margin-top:18px;font-weight:600;line-height:1.45}
-.slip h3{font-size:18px;font-weight:700;margin-top:22px}
-.slip ul{padding-inline-start:20px;margin-top:6px}.slip li{margin-top:4px}
-.acts{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:22px}
-.route{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;border-top:1px solid #2A331822}
-.route b:last-of-type{color:var(--violet)}.route span{grid-column:1/-1;font-size:15px;color:var(--mute)}
-.src{font-size:15px;color:var(--mute);margin-top:20px}
-.done{margin-top:34px;grid-column:2}
-.done h2{font-size:22px}.done li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid #2A331833}.done ul{list-style:none;padding:0;margin-top:8px}
-footer{padding:0 0 40px;font-size:15px;color:var(--mute)}
-@media(max-width:940px){main .wrap{grid-template-columns:minmax(0,1fr);gap:26px;padding-block:14px 50px}.intro{position:static}.done{grid-column:1;margin-top:10px}.mili img{width:110px;height:110px}.mili{margin-top:16px}}
-@media(max-width:640px){.top .wrap{gap:14px;padding-block:14px}.logo{font-size:25px}.top nav{gap:14px;font-size:15px}h1{font-size:43px}.slip{padding:24px 18px 42px}.acts .btn{width:100%}}
-@media(max-width:380px){.two{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
-main .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px 50px}
-textarea{display:block;width:100%;min-height:110px;border:1px solid #2A331833;border-radius:14px;background:#fff;padding:10px 14px;font:inherit;color:inherit;resize:vertical}
-.chk{display:flex;gap:10px;font-weight:500;cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--violet);flex:none}
-.ghost{min-height:52px;border-radius:999px;border:2px solid #2A331833;background:#fff;font-weight:600;padding:6px 22px}.ghost:hover{border-color:var(--violet)}
-main{min-height:80vh}#out{scroll-margin-top:16px}.slip{overflow-wrap:anywhere}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
-.tabs button{flex:1 1 auto;min-height:48px;border:2px solid #2A331833;border-radius:999px;background:#fff;font-weight:600;padding:6px 16px}
-.tabs button:hover{border-color:var(--violet)}.tabs [aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:#fff}
-.grp{margin-top:20px}.grp h3{margin:0}.grp .opts{margin-top:9px}
-.fields{display:grid;gap:16px;margin-top:18px}.f select{width:100%;min-height:52px;border:2px solid #2A331833;border-radius:14px;background:#fff;padding:0 12px;font:inherit;font-weight:600;color:inherit}.f select[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--violet)}
-.f textarea{border-width:2px;margin:0;min-height:90px}.f small{font-weight:400;color:var(--mute);font-size:15px}
-.chk{align-items:flex-start;padding:9px 0;border-top:1px solid #2A331822;line-height:1.45}.chk input{margin-top:2px}
-.copyrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:12px 0;border-top:1px solid #2A331822}
-.copyrow small{color:var(--mute);font-size:15px}.copyrow b{font-weight:700}.copyrow div{display:grid}
-.cp{min-height:44px;border:2px solid #5B2E9155;border-radius:999px;background:#fff;color:var(--violet);font-weight:600;padding:2px 18px;min-width:88px}.cp:hover{background:var(--lilac)}
-.text{min-height:190px;font-size:17px;line-height:1.6;border-width:2px;margin-top:10px}
-.step{margin-top:32px;padding-top:24px;border-top:2px dashed #2A331840}.step h2 b{color:var(--violet)}
-.msg{border-radius:16px;padding:12px 16px;margin-top:12px;font-weight:500;line-height:1.5;background:var(--lilac)}.msg.stop{background:var(--plum);color:#fff;font-weight:600}
-.msg.ok{background:#fff;box-shadow:inset 0 0 0 2px var(--violet);color:var(--violet);font-weight:600}
-.lt{display:grid;grid-template-columns:minmax(0,1fr);width:100%;text-align:start;border:0;border-top:1px solid #2A331822;background:none;padding:13px 0}.lt b{font-weight:700}.lt small{color:var(--mute);font-size:15px}.lt:hover b{color:var(--violet);text-decoration:underline;text-underline-offset:4px}
-.srch{direction:rtl;unicode-bidi:plaintext;background:#fff;border:2px solid #2A331833;border-radius:14px;padding:14px 16px;margin-top:12px;font-weight:500;line-height:1.7;user-select:all;overflow-wrap:anywhere}.seg{display:flex;gap:8px;margin-top:16px}.seg .pill{flex:1}.seg [aria-pressed=true]{border-color:var(--violet);background:var(--lilac);color:var(--violet)}.places li{margin-top:10px!important}
-#paper{display:none}
-@media(max-width:940px){main .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.tabs button{flex:1 1 40%;padding:6px 10px}.tabs{gap:6px}.acts .ghost{width:100%}.copyrow .cp{min-width:76px;padding:2px 12px}}
-@media print{body{background:#fff;font-size:14pt}body>*:not(#paper){display:none!important}#paper{display:block;white-space:pre-wrap;padding:2cm;line-height:1.8}}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../ui/app.css">
+<style>.seg{display:flex;flex-wrap:wrap;gap:8px}.seg .pill{min-height:54px;flex:1;font-size:18px}
+.srch{direction:ltr;text-align:left;background:var(--ink);color:#fff;border-radius:20px;padding:18px 20px;margin-top:10px;font:500 17px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.words{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}.mailgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}.mailgrid .f{font-size:16px}.mailgrid .f input{min-height:54px}
+.places{font-size:19px}.places li{margin-top:9px}@media(max-width:900px){.mailgrid{grid-template-columns:1fr}}</style>
 </head>
-<body>
-<div class="top"><div class="wrap">
-<a class="logo" href="../index.html" aria-label="מגיע לי, לדף הבית"><span class="ml" aria-hidden="true"><span>מ</span><span class="o">ג</span><span>י</span><span class="o">ע</span><span class="sp"></span><span>ל</span><span>י</span></span></a>
-<nav aria-label="ניווט"><a href="../benefits/index.html">הטבות</a><a href="../mvp/index.html">מילי</a></nav>
-</div></div>
-
+<body class="tool" data-area="back">
 <main id="main"><div class="wrap">
 <section class="intro">
-<h1>למצוא <span>קבלות ישנות</span></h1>
+<h1>למצוא קבלות ישנות</h1>
 <p class="lead">אני נותנת מילות חיפוש מוכנות ומראה איפה עוד לבדוק. אם אין קבלה, יש לי מכתב שמבקש העתק.</p>
 <div class="mili"><img id="pic" src="../mili/peek.webp" alt=""><p class="say" id="say" aria-live="polite">מה מחפשים?</p></div>
 </section>
@@ -127,6 +27,7 @@ main{min-height:80vh}#out{scroll-margin-top:16px}.slip{overflow-wrap:anywhere}
 <script src="../data/submit-2026.js"></script>
 <script src="../data/find-2026.js"></script>
 <script src="../calculator/find.js"></script>
+<script src="../ui/app.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id), DB = FIND_2026;
@@ -135,7 +36,8 @@ function el(tag, props = {}, ...kids){ const n = Object.assign(document.createEl
 const btn = (t, cls, fn) => el('button', {type:'button', className:cls, textContent:t, onclick:fn}), mili = (p, line) => { $('pic').src = `../mili/${p}.webp`; $('say').textContent = line; };
 $('gm').href = DB.gmail; $('chk').textContent = DB.checked_at.split('-').reverse().join('/');
 let seq = 0, per = 'war', biz = '';
-function show(...kids){ $('out').replaceChildren(...kids.flat(Infinity).filter(Boolean)); const h = $('out').querySelector('h2'); if(h && seq++){ h.tabIndex = -1; h.focus({preventScroll:true}); const r = $('out').getBoundingClientRect(); if(r.top < 0 || r.top > innerHeight * .5) $('out').scrollIntoView({block:'start', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); } }
+let bar = null;
+function show(...kids){ $('out').replaceChildren(...kids.flat(Infinity).filter(Boolean)); UI.enter($('out')); UI.progress(bar); bar = null; }
 async function copy(text, b){ let ok = true; try{ await navigator.clipboard.writeText(text); }catch{ const t = el('textarea', {value:text}); document.body.append(t); t.select(); ok = document.execCommand('copy'); t.remove(); } const was = b.dataset.t ||= b.textContent; b.textContent = ok ? 'הועתק' : 'לא הועתק'; clearTimeout(b.tm); b.tm = setTimeout(() => { b.textContent = was; }, 1800); }
 const send = (key, v, url) => { try{ sessionStorage.setItem(key, v); }catch{} location.href = url; };
 function pick(){ mili('peek', 'מה מחפשים?'); show(el('h2', {textContent:'איזה מסמך חסר?'}), el('div', {className:'opts'}, DB.items.map(i => btn(i.t, 'pill', () => { biz = ''; open(i); })))); }
@@ -143,14 +45,12 @@ function open(i){
   mili('think', 'בואו נמצא את זה.');
   const s = el('p', {className:'srch'}), w = el('div'), L = SUBMIT_2026.letters.find(l => l.id === i.letter);
   const draw = () => { s.textContent = Find.gmail(i, per, biz, DB); w.replaceChildren(...Find.simple(i, biz).map(x => btn(x, 'cp', e => copy(x, e.currentTarget)))); };
-  w.className = 'opts';
+  w.className = 'words';
   const seg = el('div', {className:'seg', role:'group'}, Object.entries(DB.periods).map(([k, p]) => { const b = btn(p.t, 'pill', () => { per = k; [...seg.children].forEach(c => c.setAttribute('aria-pressed', String(c === b))); draw(); }); b.setAttribute('aria-pressed', String(k === per)); return b; })); seg.setAttribute('aria-label', 'מאיזו תקופה?');
   draw();
-  show(el('p', {className:'crumb'}, 'למצוא קבלות ישנות', btn('חזרה', 'link', pick)), el('h2', {textContent:i.t}), seg,
-    el('div', {className:'fields'}, el('label', {className:'f'}, 'שם העסק, אם זוכרים', el('input', {type:'text', maxLength:60, autocomplete:'off', value:biz, oninput:e => { biz = e.target.value; draw(); }}), el('small', {textContent:'לא חובה. עם שם העסק החיפוש מדויק יותר.'}))),
-    el('section', {className:'step'}, el('h2', {textContent:'במייל'}), el('p', {className:'why', textContent:'ב-Gmail מדביקים את זה בתיבת החיפוש:'}), s, el('div', {className:'acts', style:'margin-top:12px'}, btn('העתקת החיפוש', 'btn', e => copy(s.textContent, e.currentTarget))), el('p', {className:'why', style:'margin-top:20px', textContent:'בתיבות מייל אחרות מחפשים מילה אחת בכל פעם. לחיצה מעתיקה:'}), w),
-    el('section', {className:'step'}, el('h2', {textContent:'איפה עוד לבדוק'}), el('ul', {className:'places'}, i.places.map(x => el('li', {textContent:x}))), i.links && el('div', {className:'acts'}, i.links.map(l => el('a', {className:'link', href:l.u, target:'_blank', rel:'noopener', textContent:l.t}))), el('h3', {textContent:'כדאי לזכור'}), el('ul', {}, DB.general.map(x => el('li', {textContent:x})))),
-    el('section', {className:'step'}, el('h2', {textContent:L ? 'מצאת? לא מצאת?' : 'מצאת?'}), el('div', {className:'acts', style:'margin-top:14px'}, i.topic && btn('מצאתי, להכין את הבקשה', 'btn', () => send('magia-file', JSON.stringify({topic:i.topic}), '../submit/')), L && btn((i.letterWhy ? i.letterWhy + ': ' : 'לא מצאתי, ') + 'מכתב: ' + L.t, 'ghost', () => send('magia-letter', L.id, '../submit/#letters')), !i.topic && el('a', {className:'btn', href:'../submit/', textContent:'להכין בקשה'}))));
+  show(el('p', {className:'crumb'}, 'למצוא קבלות ישנות', btn('חזרה', 'link', pick)), el('h2', {textContent:i.t}), UI.tabs([['במייל', [el('div', {className:'mailgrid'}, el('div', {}, el('p', {className:'help', style:'margin:0 0 8px', textContent:'מאיזו תקופה?'}), seg), el('label', {className:'f'}, 'שם העסק, אם זוכרים', el('input', {type:'text', maxLength:60, autocomplete:'off', value:biz, oninput:e => { biz = e.target.value; draw(); }}), )), el('p', {className:'why', style:'margin-top:18px', textContent:'ב-Gmail מדביקים את זה בתיבת החיפוש:'}), s, el('div', {className:'acts', style:'margin-top:12px'}, btn('העתקת החיפוש', 'btn', e => copy(s.textContent, e.currentTarget))), el('p', {className:'why', style:'margin-top:20px', textContent:'בתיבות מייל אחרות מחפשים מילה אחת בכל פעם. לחיצה מעתיקה:'}), w]],
+    ['איפה עוד', [el('ul', {className:'places'}, i.places.map(x => el('li', {textContent:x}))), i.links && el('div', {className:'acts'}, i.links.map(l => el('a', {className:'link', href:l.u, target:'_blank', rel:'noopener', textContent:l.t}))), el('h3', {textContent:'כדאי לזכור'}), el('ul', {}, DB.general.map(x => el('li', {textContent:x})))]],
+    [L ? 'מצאת? לא?' : 'מצאת?', el('div', {className:'acts', style:'margin-top:8px'}, i.topic && btn('מצאתי, להכין את הבקשה', 'btn', () => send('magia-file', JSON.stringify({topic:i.topic}), '../submit/')), L && btn((i.letterWhy ? i.letterWhy + ': ' : 'לא מצאתי, ') + 'מכתב: ' + L.t, 'ghost', () => send('magia-letter', L.id, '../submit/#letters')), !i.topic && el('a', {className:'btn', href:'../submit/', textContent:'להכין בקשה'}))]]));
 }
 let t = null; try{ t = sessionStorage.getItem('magia-find'); sessionStorage.removeItem('magia-find'); }catch{}
 const T = t && DB.items.find(i => i.topic === t); T ? open(T) : pick();

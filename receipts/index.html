@@ -7,91 +7,20 @@
 <title>שלחו למילי קבלה – מגיע לי</title>
 <meta name="description" content="שילמת על משהו בזמן המילואים? מילי בודקת אם אפשר לבקש החזר מקרן הסיוע.">
 <link rel="icon" href="../mili-avatar.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../ui/app.css">
 <style>
-:root{color-scheme:light;--sand:#E6DEC6;--sand2:#F1ECDD;--paper:#FBF8F0;--ink:#2A3318;--mute:#5E5C42;--violet:#5B2E91;--violet2:#7448B0;--lilac:#EFE6FB;--plum:#2B1747;--ease:cubic-bezier(.32,.72,0,1)}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-body{margin:0;background:var(--sand);color:var(--ink);font:17px/1.6 'Rubik',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3,p,ul{margin:0}
-button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
-:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.top .wrap{display:flex;align-items:center;gap:22px;padding-block:18px}
-.logo{text-decoration:none;font-size:31px;line-height:1;margin-inline-end:auto}
-.ml{white-space:nowrap;font-family:'Fredoka','Rubik',sans-serif;font-weight:600;letter-spacing:-.01em;color:var(--violet)}
-.ml span{display:inline-block}.ml .sp{width:.5em}
-.ml .o{animation:hide 3.6s ease-in-out 1.2s infinite}
-@keyframes hide{0%,58%,100%{opacity:1;filter:blur(0)}68%,82%{opacity:.22;filter:blur(4px)}}
-.top nav{display:flex;gap:20px;font-weight:600;font-size:16px}
-.top nav a{text-decoration:none;padding:8px 0}.top nav a:hover{color:var(--violet)}
-
-main .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:30px 60px;align-items:start;padding-block:30px 80px}
-.intro{position:sticky;top:24px}
-h1{font-weight:900;font-size:clamp(42px,5.6vw,74px);line-height:1.02;letter-spacing:-.02em}
-h1 span{color:var(--violet)}
-.lead{font-weight:500;font-size:clamp(18px,2vw,21px);line-height:1.5;margin-top:16px;max-width:27em}
-.mili{display:flex;align-items:center;gap:18px;margin-top:26px}
-.mili img{width:190px;height:190px;object-fit:contain;flex:none;filter:drop-shadow(0 16px 18px #2B174733)}
-.say{background:var(--violet);color:#fff;border-radius:20px 20px 20px 6px;padding:13px 18px;font-weight:600;line-height:1.45}
-.soon{margin-top:22px;border-inline-start:4px solid var(--violet);padding-inline-start:14px;font-weight:600;max-width:30em}
-
-/* the receipt */
-.slip{background:var(--paper);padding:30px 30px 46px;filter:drop-shadow(0 24px 26px #2A331833);
---z:12px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%}
-.shade{filter:drop-shadow(0 22px 24px #2A331838)}
-.slip h2{font-size:26px;line-height:1.2;font-weight:800}
-.cut{border:0;border-top:2px dashed #2A331840;margin:24px 0}
-form.pay{display:grid;gap:16px;margin-top:18px}
-.f{display:grid;gap:6px;font-weight:600}
-.f input{width:100%;min-height:52px;border:2px solid #2A331833;border-radius:14px;background:#fff;padding:0 14px;font-weight:600;font-size:18px}
-.f input[aria-invalid=true]{border-color:var(--violet)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.photo{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;margin-top:18px;border:2px dashed #5B2E9188;border-radius:16px;color:var(--violet);font-weight:700;cursor:pointer;text-align:center;padding:6px 14px;transition:background-color .25s var(--ease)}
-.photo:hover{background:var(--lilac)}.photo:focus-within{outline:3px solid var(--violet);outline-offset:3px}
-.photo svg{flex:none}
-.priv{font-size:15px;color:var(--mute);margin-top:8px}
-.stat{font-weight:600;color:var(--violet);margin-top:10px}
-.err{font-weight:600;color:var(--violet)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;border:0;border-radius:999px;background:var(--violet);color:#fff;font-weight:700;padding:8px 26px;text-decoration:none;text-align:center;transition:background-color .25s var(--ease),transform .4s var(--ease)}
-.btn:hover{background:var(--violet2)}.btn:active{transform:scale(.98)}
-.link{border:0;background:none;padding:10px 0;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-align:start}
-.opts{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
-.pill{min-height:50px;padding:6px 20px;border-radius:999px;border:2px solid #2A331833;background:#fff;font-weight:600;transition:border-color .25s var(--ease),background-color .25s var(--ease)}
-.pill:hover{border-color:var(--violet);background:var(--lilac)}
-.q h2:focus{outline:0}
-.help{color:var(--mute);font-size:15px;margin-top:8px}
-.num{display:flex;gap:10px;margin-top:16px}.num input{width:130px;min-height:52px;border:2px solid #2A331833;border-radius:14px;background:#fff;padding:0 14px;font-weight:700;font-size:20px}
-.crumb{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:space-between;align-items:center;font-size:15px;font-weight:600;color:var(--mute)}
-.verdict{font-weight:700;color:var(--violet);font-size:18px}
-.sum{font-weight:900;font-size:clamp(44px,8vw,62px);line-height:1.05;letter-spacing:-.02em}
-.why{margin-top:6px}
-.dead{background:var(--lilac);border-radius:16px;padding:13px 17px;margin-top:18px;font-weight:600;line-height:1.45}
-.slip h3{font-size:18px;font-weight:700;margin-top:22px}
-.slip ul{padding-inline-start:20px;margin-top:6px}.slip li{margin-top:4px}
-.acts{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:22px}
-.route{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;border-top:1px solid #2A331822}
-.route b:last-of-type{color:var(--violet)}.route span{grid-column:1/-1;font-size:15px;color:var(--mute)}
-.src{font-size:15px;color:var(--mute);margin-top:20px}
-.done{margin-top:34px;grid-column:2}
-.done h2{font-size:22px}.done li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid #2A331833}.done ul{list-style:none;padding:0;margin-top:8px}
-footer{padding:0 0 40px;font-size:15px;color:var(--mute)}
-@media(max-width:940px){main .wrap{grid-template-columns:minmax(0,1fr);gap:26px;padding-block:14px 50px}.intro{position:static}.done{grid-column:1;margin-top:10px}.mili img{width:110px;height:110px}.mili{margin-top:16px}}
-@media(max-width:640px){.top .wrap{gap:14px;padding-block:14px}.logo{font-size:25px}.top nav{gap:14px;font-size:15px}h1{font-size:43px}.slip{padding:24px 18px 42px}.acts .btn{width:100%}}
-@media(max-width:380px){.two{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+#ways{flex:1;display:flex;flex-direction:column}.start2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;margin-top:22px;align-items:stretch}.start2 .tile{min-height:250px}
+.start2 .opts{margin:0;grid-template-columns:1fr 1fr;gap:9px;align-content:start}.start2 .pill{min-height:54px;font-size:17px;padding:4px 8px}
+.free{display:flex;gap:10px;margin-top:20px}.free input{flex:1;min-height:62px;border:3px solid var(--t2);border-radius:20px;padding:0 18px;font-weight:600}.free .btn{padding:8px 24px}
+#conf .pay{max-width:560px}.log{margin-top:26px}.log ul{list-style:none;padding:0}.log li{display:flex;justify-content:space-between;gap:14px;padding:8px 0}.log b{color:var(--c)}
+.date input{min-height:76px;font-size:24px;max-width:320px}
+@media(max-width:900px){.start2{grid-template-columns:1fr}.start2 .tile{min-height:150px}.free{gap:8px}}</style>
 </head>
-<body>
-<div class="top"><div class="wrap">
-<a class="logo" href="../index.html" aria-label="מגיע לי, לדף הבית"><span class="ml" aria-hidden="true"><span>מ</span><span class="o">ג</span><span>י</span><span class="o">ע</span><span class="sp"></span><span>ל</span><span>י</span></span></a>
-<nav aria-label="ניווט"><a href="../benefits/index.html">הטבות</a><a href="../mvp/index.html">מילי</a></nav>
-</div></div>
-
+<body class="tool" data-area="back">
 <main><div class="wrap">
 <div class="intro">
-<h1>כבר שילמתי.<br><span>מגיע לי החזר?</span></h1>
+<h1>כבר שילמתי. מגיע לי החזר?</h1>
 <p class="lead">פנסיון לכלב, בייביסיטר, אינסטלטור, פסיכולוג. על הרבה הוצאות מהמילואים אפשר לבקש כסף בחזרה מקרן הסיוע.</p>
 <div class="mili"><img id="pic" src="../mili/peek.webp" alt="מילי, קצינת הת״ש האישית שלי"><p class="say" id="say" aria-live="polite">תראו לי על מה שילמתם, ואני אבדוק.</p></div>
 <p class="soon" id="soon" hidden></p>
@@ -99,9 +28,12 @@ footer{padding:0 0 40px;font-size:15px;color:var(--mute)}
 
 <div class="shade"><section class="slip" id="slip" aria-label="בדיקת קבלה">
 <div id="start">
-<h2>על מה שילמת?</h2>
-<label class="photo"><input class="sr" type="file" id="file" accept="image/*"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg><span>לצלם או להעלות קבלה</span></label>
-<p class="priv">הקבלה נקראת במכשיר שלך. התמונה לא נשלחת ולא נשמרת.</p>
+<div id="ways"><h2>על מה שילמת?</h2><div class="start2">
+<label class="tile" id="drop"><input class="sr" type="file" id="file" accept="image/*"><img src="../ui/icons/receipt.webp" alt="">לצלם או להעלות קבלה<small>נקראת במכשיר שלך. לא נשלחת ולא נשמרת.</small></label>
+<div class="opts" id="common"></div></div>
+<form class="free" id="free" novalidate><label class="sr" for="q0">על מה שילמת, במילים שלך</label><input id="q0" maxlength="120" placeholder="או במילים שלך: פנסיון לכלב" autocomplete="off"><button class="btn">המשך</button></form>
+</div>
+<div id="conf" hidden><h2>לבדוק שהכול נכון</h2><!--<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg>-->
 <p class="stat" id="stat" role="status" hidden></p>
 <form class="pay" id="pay" novalidate>
 <label class="f">מה זה היה?<input type="text" id="what" maxlength="120" placeholder="למשל: פנסיון לכלב" autocomplete="off"></label>
@@ -109,11 +41,11 @@ footer{padding:0 0 40px;font-size:15px;color:var(--mute)}
 <label class="f">מתי?<input type="date" id="date"></label></div>
 <p class="err" id="err" role="alert" hidden></p>
 <button class="btn" type="submit">מילי, תבדקי לי</button>
-</form>
+</form><button class="link" type="button" id="anew">להתחיל מחדש</button></div>
 </div>
 <div id="step" hidden></div>
+<details class="big log" id="done" hidden><summary>הקבלות שבדקתי</summary><ul id="list"></ul></details>
 </section></div>
-<section class="done" id="done" hidden><h2>הקבלות שבדקתי</h2><ul id="list"></ul></section>
 </div></main>
 
 <footer><div class="wrap">מילי בודקת לפי כללים קבועים מאתר המילואים ומתקנון קרן הסיוע 2026. ההחלטה והסכום הסופי הם של הקרן. התשובות נשארות בדף הזה ולא נשמרות.</div></footer>
@@ -121,6 +53,7 @@ footer{padding:0 0 40px;font-size:15px;color:var(--mute)}
 <script src="../data/refunds-2026.js"></script>
 <script src="../data/benefits.js"></script>
 <script src="../calculator/receipts.js"></script>
+<script src="../ui/app.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id), DB = REFUNDS_2026;
@@ -138,9 +71,26 @@ const left = Math.round((Date.parse(DB.war_deadline) - Date.parse(today)) / 864e
 if(left >= 0){ $('soon').hidden = false; $('soon').textContent = `יש לך קבלות מ-2023 עד 2025? על רובן אפשר להגיש רק עד ${day(DB.war_deadline)}. ${left === 0 ? 'זה היום האחרון.' : left === 1 ? 'נשאר יום אחד.' : `נשארו ${left} ימים.`}`; }
 $('date').max = today; $('date').min = DB.war_from;
 
-function show(node, first){ $('start').hidden = true; $('step').hidden = false; $('step').replaceChildren(node); const h = node.querySelector('h2'); if(h){ h.tabIndex = -1; h.focus({preventScroll:true}); } const r = $('slip').getBoundingClientRect(); if(r.top < 0 || r.top > innerHeight * .6) $('slip').scrollIntoView({block:'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }
-function restart(clear){ if(clear) A = {}; else for(const k in A) if(!KEEP.includes(k) || A[k] === null) delete A[k]; trail = []; topic = exp = null; $('pay').reset(); $('stat').hidden = $('err').hidden = true; $('step').hidden = true; $('start').hidden = false; mili('peek', 'יש עוד קבלה? אני כאן.'); $('what').focus(); }
-function edit(){ $('step').hidden = true; $('start').hidden = false; $('what').focus(); }
+let at = null, forced = null, viaPhoto = false;
+function show(node){ $('start').hidden = true; $('step').hidden = false; $('step').replaceChildren(...node.childNodes); UI.enter($('step')); UI.progress(at); at = null; }
+const ways = on => { $('step').hidden = true; $('start').hidden = false; $('ways').hidden = !on; $('conf').hidden = on; UI.progress(null); UI.enter($(on ? 'ways' : 'conf')); };
+// שאלה אחת בכל מסך: על מה, כמה, מתי
+function begin(what, id){ if(!what) return $('q0').focus(); $('what').value = what; forced = id || null; viaPhoto = false; askAmount(); }
+function askAmount(){
+  mili('think', 'וכמה זה עלה?'); at = .2; const i = el('input', {inputMode:'decimal', autocomplete:'off', value:$('amount').value}), er = el('p', {className:'err', hidden:true}), f = el('form', {className:'num', noValidate:true}, i, el('button', {className:'btn', textContent:'המשך'})); i.setAttribute('aria-label', 'כמה שילמת, בשקלים'); er.setAttribute('role', 'alert');
+  f.onsubmit = e => { e.preventDefault(); const raw = i.value.replace(/[₪,\s]/g, ''), n = /^\d+(\.\d{1,2})?$/.test(raw) ? +raw : NaN; if(!(n > 0 && n <= 1e6)){ er.hidden = false; er.textContent = 'צריך סכום במספרים, למשל 480.'; i.focus(); return; } $('amount').value = i.value; askDate(); };
+  show(el('div', {}, el('p', {className:'crumb'}, btn('חזרה', 'link', () => ways(true)), $('what').value), el('h2', {textContent:'כמה שילמת? (₪)'}), f, er)); i.focus({preventScroll:true});
+}
+function askDate(){
+  mili('cal', 'ומתי זה היה?'); at = .4; const i = el('input', {type:'date', min:$('date').min, max:today, value:$('date').value}), er = el('p', {className:'err', hidden:true}), f = el('form', {className:'fields one date', noValidate:true}, el('label', {className:'f'}, 'תאריך', i), er, el('div', {}, el('button', {className:'btn', textContent:'מילי, תבדקי לי'}))); er.setAttribute('role', 'alert');
+  f.onsubmit = e => { e.preventDefault(); const v = i.value, bad = !Receipts.isDate(v) || v > today ? 'צריך תאריך שכבר עבר.' : v < DB.war_from ? 'אפשר לבדוק הוצאות מ-7.10.2023 והלאה.' : null; if(bad){ er.hidden = false; er.textContent = bad; i.focus(); return; } $('date').value = v; $('pay').requestSubmit(); };
+  show(el('div', {}, el('p', {className:'crumb'}, btn('חזרה', 'link', askAmount), $('what').value), el('h2', {textContent:'מתי?'}), f));
+}
+$('common').append(...DB.topics.filter(t => !['couple','wellness'].includes(t.id)).map(t => btn(t.title, 'pill', () => begin(t.title, t.id))));
+$('free').onsubmit = e => { e.preventDefault(); begin($('q0').value.trim()); }; $('anew').onclick = () => restart();
+$('drop').ondragover = e => { e.preventDefault(); $('drop').classList.add('over'); }; $('drop').ondragleave = () => $('drop').classList.remove('over'); $('drop').ondrop = e => { e.preventDefault(); $('drop').classList.remove('over'); const f = e.dataTransfer.files[0]; if(f) read(f); };
+function restart(clear){ if(clear) A = {}; else for(const k in A) if(!KEEP.includes(k) || A[k] === null) delete A[k]; trail = []; topic = exp = null; $('pay').reset(); $('q0').value = ''; $('stat').hidden = $('err').hidden = true; mili('peek', 'יש עוד קבלה? אני כאן.'); ways(true); }
+function edit(){ viaPhoto ? ways(false) : askDate(); }
 
 $('pay').onsubmit = e => {
   e.preventDefault();
@@ -149,13 +99,13 @@ $('pay').onsubmit = e => {
   for(const k of ['what','amount','date']) $(k).setAttribute('aria-invalid', String(!!bad && bad[0] === k));
   $('err').hidden = !bad; if(bad){ $('err').textContent = bad[1]; $(bad[0]).focus(); return; }
   exp = {amount, date, what}; trail = []; for(const k in A) if(!KEEP.includes(k)) delete A[k];
-  const c = Receipts.classify(what, DB);
-  if(c.topics.length) setTopic(c.topics[0]); else if(c.offer && offers(c.offer).length) showOffers(c.offer); else choose();
+  const c = Receipts.classify(what, DB), id = forced; forced = null;
+  if(id) setTopic(id); else if(c.topics.length) setTopic(c.topics[0]); else if(c.offer && offers(c.offer).length) showOffers(c.offer); else choose();
 };
 const setTopic = id => { topic = DB.topics.find(t => t.id === id); next(); };
 function choose(){
   mili('think', 'לא בטוחה שהבנתי. עוזרים לי?');
-  show(el('div', {className:'q'}, el('h2', {textContent:'מה הכי דומה למה ששילמת עליו?'}), el('div', {className:'opts'}, ...DB.topics.map(t => btn(t.title, 'pill', () => setTopic(t.id))), btn('משהו אחר', 'pill', other)), btn('לתקן את הפרטים', 'link', edit)));
+  show(el('div', {className:'q'}, el('h2', {textContent:'מה הכי דומה למה ששילמת עליו?'}), el('div', {className:'opts'}, ...DB.topics.map(t => btn(t.title, 'pill', () => setTopic(t.id))), btn('משהו אחר', 'pill', other)), btn('לתקן את הפרטים', 'link', () => ways(false))));
 }
 function other(){
   mili('peek', 'על זה אין לי כלל רשמי.');
@@ -173,8 +123,8 @@ function next(){ const r = Receipts.check(topic.id, exp, A, DB, today); r.next ?
 function answer(k, v){ A[k] = v; trail.push(k); next(); }
 function back(){ if(trail.length){ delete A[trail.pop()]; next(); } else edit(); }
 function ask(k){
-  const Q = DB.questions[k]; mili('think', trail.length ? 'עוד רגע יש לי תשובה.' : `בודקת החזר על ${topic.title}.`);
-  const box = el('div', {className:'q'}, el('p', {className:'crumb'}, `${topic.title} · ${ils(exp.amount)} · ${day(exp.date)}`, btn('זה משהו אחר', 'link', choose)), el('hr', {className:'cut', style:'margin-top:6px'}), el('h2', {textContent:Q.text}));
+  const Q = DB.questions[k]; at = Math.min(.95, .55 + trail.length * .1); mili('think', trail.length ? 'עוד רגע יש לי תשובה.' : `בודקת החזר על ${topic.title}.`);
+  const box = el('div', {className:'q'}, el('p', {className:'crumb'}, `${topic.title} · ${ils(exp.amount)} · ${day(exp.date)}`, btn('זה משהו אחר', 'link', choose)), el('h2', {textContent:Q.text}));
   if(Q.help) box.append(el('p', {className:'help', textContent:Q.help}));
   const unknown = btn('לא יודע/ת', 'pill', () => answer(k, null));
   if(Q.type === 'number'){
@@ -189,17 +139,15 @@ function ask(k){
 
 function result(all){
   const ok = all.filter(r => r.verdict === 'apply' && r.amount > 0).sort((a, b) => a.verify - b.verify || b.amount - a.amount || b.deadline.localeCompare(a.deadline)), maybe = all.filter(r => r.verdict === 'unsure'), box = el('div');
-  const label = topic.title, foot = () => [el('div', {className:'acts'}, btn('לבדוק עוד קבלה', 'link', () => restart()), btn('חזרה', 'link', back))];
-  box.append(el('p', {className:'crumb', textContent:`${label} · ${ils(exp.amount)} · ${day(exp.date)}`}), el('hr', {className:'cut', style:'margin-top:12px'}));
+  const label = topic.title, foot = () => [el('div', {className:'acts'}, btn('לבדוק עוד קבלה', 'link', () => restart()))];
+  box.append(el('p', {className:'crumb'}, btn('חזרה', 'link', back), `${label} · ${ils(exp.amount)} · ${day(exp.date)}`));
   if(ok.length){
-    const b = ok[0], few = b.days_left <= 30; mili('party', few ? 'מצאתי! אבל צריך להזדרז.' : 'מצאתי! כדאי להגיש.');
-    box.append(el('h2', {className:'verdict', textContent:b.verify ? 'כדאי לוודא עם הקרן ולהגיש' : 'כדאי להגיש'}), el('p', {className:'sum', textContent:'עד ' + ils(b.amount)}), el('p', {className:'why', textContent:`${b.title}: ${b.why}.`}),
-      el('p', {className:'dead', textContent:`להגיש עד ${day(b.deadline)}. ${b.days_left === 0 ? 'זה היום האחרון.' : b.days_left === 1 ? 'נשאר יום אחד.' : `נשארו ${b.days_left} ימים.`}`}),
-      el('h3', {textContent:'מה לצרף'}), el('ul', {}, ...b.docs.map(d => el('li', {textContent:d}))));
+    const b = ok[0], big = el('p', {className:'sum'}), few = b.days_left <= 30; mili('party', few ? 'מצאתי! אבל צריך להזדרז.' : 'מצאתי! כדאי להגיש.');
+    box.append(el('h2', {className:'verdict', textContent:b.verify ? 'כדאי לוודא עם הקרן ולהגיש' : 'כדאי להגיש'}), big, el('p', {className:'dead', textContent:`להגיש עד ${day(b.deadline)}. ${b.days_left === 0 ? 'זה היום האחרון.' : b.days_left === 1 ? 'נשאר יום אחד.' : `נשארו ${b.days_left} ימים.`}`}));
     const n = [...b.notes, 'אם כבר קיבלת החזר על אותו נושא באותה שנה, הסכום יכול להיות קטן יותר.'];
-    box.append(el('h3', {textContent:'כדאי לדעת'}), el('ul', {}, ...n.map(d => el('li', {textContent:d}))));
-    if(ok.length > 1){ box.append(el('h3', {textContent:'מסלולים נוספים לאותה קבלה'}), el('p', {className:'help', textContent:'על אותה הוצאה אפשר לקבל החזר פעם אחת, אז בוחרים מסלול.'}), ...ok.slice(1).map(r => el('div', {className:'route'}, el('b', {textContent:r.title}), el('b', {textContent:'עד ' + ils(r.amount)}), el('span', {textContent:`${r.why}. להגיש עד ${day(r.deadline)}.${r.verify ? ' כדאי לוודא עם הקרן שטיפול מ-2026 מתאים.' : ''}`})))); }
-    box.append(el('div', {className:'acts'}, el('a', {className:'btn', href:b.submit, target:'_blank', rel:'noopener', textContent:'להגשה באתר המילואים'}), btn('מילי מגישה איתי', 'link', () => withMili(b)), btn('תזכורת ליומן', 'link', () => remind(b))));
+    box.append(el('div', {className:'acts'}, btn('מילי, תגישי איתי', 'btn', () => withMili(b)), el('a', {className:'ghost', href:b.submit, target:'_blank', rel:'noopener', textContent:'להגשה באתר המילואים'}), btn('תזכורת ליומן', 'link', () => remind(b))),
+      ...UI.tabs([['למה מגיע לי', el('p', {textContent:`${b.title}: ${b.why}.`})], ['מה לצרף', el('ul', {}, ...b.docs.map(d => el('li', {textContent:d})))], ['כדאי לדעת', el('ul', {}, ...n.map(d => el('li', {textContent:d})))], ok.length > 1 && ['עוד מסלולים', [el('p', {className:'help', textContent:'על אותה הוצאה אפשר לקבל החזר פעם אחת, אז בוחרים מסלול.'}), ...ok.slice(1).map(r => el('div', {className:'route'}, el('b', {textContent:r.title}), el('b', {textContent:'עד ' + ils(r.amount)}), el('span', {textContent:`${r.why}. להגיש עד ${day(r.deadline)}.${r.verify ? ' כדאי לוודא עם הקרן שטיפול מ-2026 מתאים.' : ''}`})))]]]));
+    UI.count(big, b.amount, n => 'עד ' + ils(n)); if(!exp.party){ exp.party = true; UI.confetti(); }
   } else if(maybe.length){
     mili('think', 'חסר לי פרט אחד כדי לדעת.');
     box.append(el('h2', {textContent:'אולי מגיע לך. חסר לי פרט'}), el('p', {className:'why', textContent:'כדאי לברר ולחזור אליי:'}), el('ul', {}, ...[...new Set(maybe.flatMap(r => r.unsure))].map(k => el('li', {textContent:DB.questions[k].text}))), el('p', {className:'dead', textContent:`המועד האחרון להגשה: ${day(maybe[0].deadline)}.`}));
@@ -230,8 +178,8 @@ let lib = null;
 const load = () => lib ||= new Promise((ok, no) => { const s = el('script', {src:LIB + 'tesseract.min.js', integrity:'sha384-2BQ3U3OdKOb0Uczxqr41I9UvZkzr4V9Hv8uSzMMZAlmhsFClvdZX5wi5fDCzG+tM', crossOrigin:'anonymous', onload:ok, onerror:() => { lib = null; s.remove(); no(new Error('load')); }}); document.head.append(s); });
 const stat = t => { $('stat').hidden = false; $('stat').textContent = t; };
 async function read(file){
-  if(!file.type.startsWith('image/')){ stat('אני יודעת לקרוא תמונות. אפשר לצלם מסך של הקבלה, או לכתוב את הפרטים כאן.'); return; }
-  mili('form', 'קוראת את הקבלה…'); stat('קוראת את הקבלה. בפעם הראשונה זה יכול לקחת כחצי דקה.'); let w;
+  if(!file.type.startsWith('image/')){ viaPhoto = true; ways(false); stat('אני יודעת לקרוא תמונות. אפשר לצלם מסך של הקבלה, או לכתוב את הפרטים כאן.'); return; }
+  viaPhoto = true; forced = null; ways(false); mili('form', 'קוראת את הקבלה…'); stat('קוראת את הקבלה. בפעם הראשונה זה יכול לקחת כחצי דקה.'); let w;
   const stop = new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 90000));
   try{
     const bmp = await createImageBitmap(file, {imageOrientation:'from-image'}), k = Math.min(2, 1900 / Math.max(bmp.width, bmp.height)), c = el('canvas', {width:Math.round(bmp.width * k), height:Math.round(bmp.height * k)}), g = c.getContext('2d');

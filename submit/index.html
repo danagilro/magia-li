@@ -7,116 +7,19 @@
 <title>מילי מגישה איתי – מגיע לי</title>
 <meta name="description" content="מילי עוברת איתך על הטופס של קרן הסיוע: באיזה נושא לבחור, מה לכתוב ומה לצרף. וגם ערעור על בקשה שנדחתה ומכתבים מוכנים.">
 <link rel="icon" href="../mili-avatar.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../ui/app.css">
 <style>
-:root{color-scheme:light;--sand:#E6DEC6;--sand2:#F1ECDD;--paper:#FBF8F0;--ink:#2A3318;--mute:#5E5C42;--violet:#5B2E91;--violet2:#7448B0;--lilac:#EFE6FB;--plum:#2B1747;--ease:cubic-bezier(.32,.72,0,1)}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-body{margin:0;background:var(--sand);color:var(--ink);font:17px/1.6 'Rubik',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3,p,ul{margin:0}
-button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
-:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.top .wrap{display:flex;align-items:center;gap:22px;padding-block:18px}
-.logo{text-decoration:none;font-size:31px;line-height:1;margin-inline-end:auto}
-.ml{white-space:nowrap;font-family:'Fredoka','Rubik',sans-serif;font-weight:600;letter-spacing:-.01em;color:var(--violet)}
-.ml span{display:inline-block}.ml .sp{width:.5em}
-.ml .o{animation:hide 3.6s ease-in-out 1.2s infinite}
-@keyframes hide{0%,58%,100%{opacity:1;filter:blur(0)}68%,82%{opacity:.22;filter:blur(4px)}}
-.top nav{display:flex;gap:20px;font-weight:600;font-size:16px}
-.top nav a{text-decoration:none;padding:8px 0}.top nav a:hover{color:var(--violet)}
-
-main .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:30px 60px;align-items:start;padding-block:30px 80px}
-.intro{position:sticky;top:24px}
-h1{font-weight:900;font-size:clamp(42px,5.6vw,74px);line-height:1.02;letter-spacing:-.02em}
-h1 span{color:var(--violet)}
-.lead{font-weight:500;font-size:clamp(18px,2vw,21px);line-height:1.5;margin-top:16px;max-width:27em}
-.mili{display:flex;align-items:center;gap:18px;margin-top:26px}
-.mili img{width:190px;height:190px;object-fit:contain;flex:none;filter:drop-shadow(0 16px 18px #2B174733)}
-.say{background:var(--violet);color:#fff;border-radius:20px 20px 20px 6px;padding:13px 18px;font-weight:600;line-height:1.45}
-.soon{margin-top:22px;border-inline-start:4px solid var(--violet);padding-inline-start:14px;font-weight:600;max-width:30em}
-
-/* the receipt */
-.slip{background:var(--paper);padding:30px 30px 46px;filter:drop-shadow(0 24px 26px #2A331833);
---z:12px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%}
-.shade{filter:drop-shadow(0 22px 24px #2A331838)}
-.slip h2{font-size:26px;line-height:1.2;font-weight:800}
-.cut{border:0;border-top:2px dashed #2A331840;margin:24px 0}
-form.pay{display:grid;gap:16px;margin-top:18px}
-.f{display:grid;gap:6px;font-weight:600}
-.f input{width:100%;min-height:52px;border:2px solid #2A331833;border-radius:14px;background:#fff;padding:0 14px;font-weight:600;font-size:18px}
-.f input[aria-invalid=true]{border-color:var(--violet)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.photo{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;margin-top:18px;border:2px dashed #5B2E9188;border-radius:16px;color:var(--violet);font-weight:700;cursor:pointer;text-align:center;padding:6px 14px;transition:background-color .25s var(--ease)}
-.photo:hover{background:var(--lilac)}.photo:focus-within{outline:3px solid var(--violet);outline-offset:3px}
-.photo svg{flex:none}
-.priv{font-size:15px;color:var(--mute);margin-top:8px}
-.stat{font-weight:600;color:var(--violet);margin-top:10px}
-.err{font-weight:600;color:var(--violet)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;border:0;border-radius:999px;background:var(--violet);color:#fff;font-weight:700;padding:8px 26px;text-decoration:none;text-align:center;transition:background-color .25s var(--ease),transform .4s var(--ease)}
-.btn:hover{background:var(--violet2)}.btn:active{transform:scale(.98)}
-.link{border:0;background:none;padding:10px 0;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-align:start}
-.opts{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
-.pill{min-height:50px;padding:6px 20px;border-radius:999px;border:2px solid #2A331833;background:#fff;font-weight:600;transition:border-color .25s var(--ease),background-color .25s var(--ease)}
-.pill:hover{border-color:var(--violet);background:var(--lilac)}
-.q h2:focus{outline:0}
-.help{color:var(--mute);font-size:15px;margin-top:8px}
-.num{display:flex;gap:10px;margin-top:16px}.num input{width:130px;min-height:52px;border:2px solid #2A331833;border-radius:14px;background:#fff;padding:0 14px;font-weight:700;font-size:20px}
-.crumb{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:space-between;align-items:center;font-size:15px;font-weight:600;color:var(--mute)}
-.verdict{font-weight:700;color:var(--violet);font-size:18px}
-.sum{font-weight:900;font-size:clamp(44px,8vw,62px);line-height:1.05;letter-spacing:-.02em}
-.why{margin-top:6px}
-.dead{background:var(--lilac);border-radius:16px;padding:13px 17px;margin-top:18px;font-weight:600;line-height:1.45}
-.slip h3{font-size:18px;font-weight:700;margin-top:22px}
-.slip ul{padding-inline-start:20px;margin-top:6px}.slip li{margin-top:4px}
-.acts{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:22px}
-.route{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;border-top:1px solid #2A331822}
-.route b:last-of-type{color:var(--violet)}.route span{grid-column:1/-1;font-size:15px;color:var(--mute)}
-.src{font-size:15px;color:var(--mute);margin-top:20px}
-.done{margin-top:34px;grid-column:2}
-.done h2{font-size:22px}.done li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid #2A331833}.done ul{list-style:none;padding:0;margin-top:8px}
-footer{padding:0 0 40px;font-size:15px;color:var(--mute)}
-@media(max-width:940px){main .wrap{grid-template-columns:minmax(0,1fr);gap:26px;padding-block:14px 50px}.intro{position:static}.done{grid-column:1;margin-top:10px}.mili img{width:110px;height:110px}.mili{margin-top:16px}}
-@media(max-width:640px){.top .wrap{gap:14px;padding-block:14px}.logo{font-size:25px}.top nav{gap:14px;font-size:15px}h1{font-size:43px}.slip{padding:24px 18px 42px}.acts .btn{width:100%}}
-@media(max-width:380px){.two{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
-main .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px 50px}
-textarea{display:block;width:100%;min-height:110px;border:1px solid #2A331833;border-radius:14px;background:#fff;padding:10px 14px;font:inherit;color:inherit;resize:vertical}
-.chk{display:flex;gap:10px;font-weight:500;cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--violet);flex:none}
-.ghost{min-height:52px;border-radius:999px;border:2px solid #2A331833;background:#fff;font-weight:600;padding:6px 22px}.ghost:hover{border-color:var(--violet)}
-main{min-height:80vh}#out{scroll-margin-top:16px}.slip{overflow-wrap:anywhere}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
-.tabs button{flex:1 1 auto;min-height:48px;border:2px solid #2A331833;border-radius:999px;background:#fff;font-weight:600;padding:6px 16px}
-.tabs button:hover{border-color:var(--violet)}.tabs [aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:#fff}
-.grp{margin-top:20px}.grp h3{margin:0}.grp .opts{margin-top:9px}
-.fields{display:grid;gap:16px;margin-top:18px}.f select{width:100%;min-height:52px;border:2px solid #2A331833;border-radius:14px;background:#fff;padding:0 12px;font:inherit;font-weight:600;color:inherit}.f select[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--violet)}
-.f textarea{border-width:2px;margin:0;min-height:90px}.f small{font-weight:400;color:var(--mute);font-size:15px}
-.chk{align-items:flex-start;padding:9px 0;border-top:1px solid #2A331822;line-height:1.45}.chk input{margin-top:2px}
-.copyrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:12px 0;border-top:1px solid #2A331822}
-.copyrow small{color:var(--mute);font-size:15px}.copyrow b{font-weight:700}.copyrow div{display:grid}
-.cp{min-height:44px;border:2px solid #5B2E9155;border-radius:999px;background:#fff;color:var(--violet);font-weight:600;padding:2px 18px;min-width:88px}.cp:hover{background:var(--lilac)}
-.text{min-height:190px;font-size:17px;line-height:1.6;border-width:2px;margin-top:10px}
-.step{margin-top:32px;padding-top:24px;border-top:2px dashed #2A331840}.step h2 b{color:var(--violet)}
-.msg{border-radius:16px;padding:12px 16px;margin-top:12px;font-weight:500;line-height:1.5;background:var(--lilac)}.msg.stop{background:var(--plum);color:#fff;font-weight:600}
-.msg.ok{background:#fff;box-shadow:inset 0 0 0 2px var(--violet);color:var(--violet);font-weight:600}
-.lt{display:grid;grid-template-columns:minmax(0,1fr);width:100%;text-align:start;border:0;border-top:1px solid #2A331822;background:none;padding:13px 0}.lt b{font-weight:700}.lt small{color:var(--mute);font-size:15px}.lt:hover b{color:var(--violet);text-decoration:underline;text-underline-offset:4px}
-#paper{display:none}
-@media(max-width:940px){main .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.tabs button{flex:1 1 40%;padding:6px 10px}.tabs{gap:6px}.acts .ghost{width:100%}.copyrow .cp{min-width:76px;padding:2px 12px}}
-@media print{body{background:#fff;font-size:14pt}body>*:not(#paper){display:none!important}#paper{display:block;white-space:pre-wrap;padding:2cm;line-height:1.8}}
-</style>
+.lts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:22px}.lt{min-height:92px;border:3px solid var(--t);border-radius:24px;background:var(--t);padding:12px 18px;text-align:start;transition:transform .25s var(--spring),background-color .2s}.lt:hover{transform:translateY(-4px);background:var(--t2);border-color:var(--v)}.lt b{display:block;font:600 19px/1.25 var(--h)}.lt small{color:var(--mute);font-size:15px}
+.ask1 .f{font-size:clamp(26px,2.9vw,38px);line-height:1.12;gap:14px}.ask1 .f small{font-size:16px}.ask1 .f input,.ask1 .f select{min-height:76px;font-size:24px;max-width:460px}.ask1 .opts{margin-top:6px}.ask1 .opts.many{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.ask1 .opts.many .pill{min-height:56px;font-size:17px}
+#out>h2:has(~form.ask1){font-size:18px;color:var(--mute);font-weight:600}#out:has(>form.ask1) form.ask1{max-width:none}
+.steps{flex:1;display:flex;flex-direction:column;margin-top:20px}.steps .nav{display:flex;gap:8px;margin-bottom:16px}.steps .nav button{flex:1;min-height:46px;border:0;border-radius:15px;background:var(--t);font:700 18px var(--h)}.steps .nav button:hover{background:var(--t2)}.steps .nav .was{background:var(--t2)}.steps .nav [aria-current]{background:var(--c);color:#fff}
+.steps h2{font-size:27px}</style>
 </head>
-<body>
-<div class="top"><div class="wrap">
-<a class="logo" href="../index.html" aria-label="מגיע לי, לדף הבית"><span class="ml" aria-hidden="true"><span>מ</span><span class="o">ג</span><span>י</span><span class="o">ע</span><span class="sp"></span><span>ל</span><span>י</span></span></a>
-<nav aria-label="ניווט"><a href="../benefits/index.html">הטבות</a><a href="../mvp/index.html">מילי</a></nav>
-</div></div>
-
+<body class="tool" data-area="back">
 <main id="main"><div class="wrap">
 <section class="intro">
-<h1>מילי <span>מגישה איתי</span></h1>
+<h1>מילי מגישה איתי</h1>
 <p class="lead">בקשה לקרן הסיוע, ערעור או מכתב: אני אומרת מה לבחור, מה לכתוב ומה לצרף. את ההגשה עושים באתר הרשמי.</p>
 <div class="mili"><img id="pic" src="../mili/form.webp" alt=""><p class="say" id="say" aria-live="polite">בואו נעשה את זה יחד.</p></div>
 <p class="soon" id="soon" hidden></p>
@@ -130,6 +33,7 @@ main{min-height:80vh}#out{scroll-margin-top:16px}.slip{overflow-wrap:anywhere}
 <div id="paper"></div>
 <script src="../data/submit-2026.js"></script>
 <script src="../calculator/submit.js"></script>
+<script src="../ui/app.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id), DB = SUBMIT_2026, S = Submit;
@@ -146,7 +50,8 @@ $('srcForm').href = DB.form; $('srcPol').href = DB.policy; $('chk').textContent 
 const left = S.diff(today, DB.war_deadline);
 if(left >= 0){ $('soon').hidden = false; $('soon').textContent = `על שירות מ-2023 עד 2025 אפשר להגיש רק עד ${S.day(DB.war_deadline)}. ${left === 0 ? 'זה היום האחרון.' : left === 1 ? 'נשאר יום אחד.' : `נשארו ${left} ימים.`}`; }
 
-function show(...kids){ $('out').replaceChildren(...kids.flat(Infinity).filter(Boolean)); const h = $('out').querySelector('h2'); if(h && seq++){ h.tabIndex = -1; h.focus({preventScroll:true}); const r = $('out').getBoundingClientRect(); if(r.top < 0 || r.top > innerHeight * .5) $('out').scrollIntoView({block:'start', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); } }
+let bar = null;
+function show(...kids){ $('out').replaceChildren(...kids.flat(Infinity).filter(Boolean)); UI.enter($('out')); UI.progress(bar); bar = null; }
 async function copy(text, b){
   let ok = true; try{ await navigator.clipboard.writeText(text); }catch{ const t = el('textarea', {value:text}); document.body.append(t); t.select(); ok = document.execCommand('copy'); t.remove(); }
   const was = b.dataset.t ||= b.textContent; b.textContent = ok ? 'הועתק' : 'לא הועתק'; clearTimeout(b.tm); b.tm = setTimeout(() => { b.textContent = was; }, 1800);
@@ -163,8 +68,20 @@ function field(o, k, label, type = 'text', x = {}){
   if(type === 'date') i.min = '2000-01-01'; i.dataset.k = k;
   return el('label', {className:'f'}, label, i, x.help && el('small', {textContent:x.help}));
 }
-// טופס קצר: בודק שדות חובה ותאריכים, ורק אז ממשיך
-function ask(o, defs, label, done, extra){
+// שאלה אחת בכל מסך, עם תשובות גדולות. אותן בדיקות כמו בטופס המלא
+const wrong = (d, val) => { const v = String(val ?? '').trim(); return !v ? (d.opt ? null : 'צריך למלא: ' + d.l.replace(/\?$/, '') + '.') : d.type === 'date' && !S.isDate(v) ? 'התאריך לא תקין.' : d.max && v > d.max ? 'התאריך עוד לא הגיע.' : d.sum && isNaN(S.amount(v)) ? 'צריך סכום במספרים, למשל 480.' : d.re && !d.re.test(v) ? d.err : null; };
+function ask(o, defs, label, done){
+  let i = 0; const f = el('form', {className:'fields ask1', noValidate:true});
+  const fwd = () => { const bad = wrong(defs[i], o[defs[i].k]); if(bad){ const e = f.querySelector('.err'); e.hidden = false; e.textContent = bad; const n = f.querySelector('[data-k]'); if(n){ n.setAttribute('aria-invalid', 'true'); n.focus(); } return; } if(++i < defs.length) return draw(true); i = defs.length - 1; done(); };
+  const draw = move => { const d = defs[i], er = el('p', {className:'err', hidden:true}), last = i === defs.length - 1; er.setAttribute('role', 'alert');
+    const q = d.type === 'pick' ? el('div', {className:'f', role:'group'}, d.l, el('div', {className:'opts' + (d.opts.length > 10 ? ' many' : '')}, d.opts.map(v => { const b = btn(v, 'pill', () => { o[d.k] = v; fwd(); }); b.setAttribute('aria-pressed', String(o[d.k] === v)); return b; }))) : field(o, d.k, d.l, d.type, d);
+    if(d.type === 'pick') q.setAttribute('aria-label', d.l);
+    f.replaceChildren(q, er, el('div', {className:'acts', style:'margin-top:4px'}, (d.type !== 'pick' || o[d.k]) && el('button', {className:'btn', textContent:last ? label : 'המשך'}), d.opt && !o[d.k] && !last && btn('לדלג', 'ghost', fwd), i > 0 && btn('לשאלה הקודמת', 'link', () => { i--; draw(true); })));
+    f.classList.remove('enter'); if(move){ void f.offsetWidth; f.classList.add('enter'); (f.querySelector('[data-k]') || f.querySelector('.pill')).focus({preventScroll:true}); }
+    queueMicrotask(() => { if(f.isConnected && defs.length > 1) UI.progress((i + .6) / defs.length); }); };
+  f.onsubmit = e => { e.preventDefault(); fwd(); }; draw(false); return f;
+}
+function askAll(o, defs, label, done, extra){
   const er = el('p', {className:'err', hidden:true}); er.setAttribute('role', 'alert');
   const f = el('form', {className:'fields', noValidate:true}, defs.map(d => field(o, d.k, d.l, d.type, d)), er, el('div', {className:'acts', style:'margin-top:4px'}, el('button', {className:'btn', textContent:label}), extra));
   f.onsubmit = e => { e.preventDefault(); let bad = null;
@@ -185,25 +102,34 @@ function fileCheck(){
     w.replaceChildren(...r.bad.map(x => msg(x, 'stop')), ...r.warn.map(x => msg(x)), ...(r.bad.length ? [] : [msg(`${L.length === 1 ? 'הקובץ מתאים' : `${L.length} הקבצים מתאימים`} לטופס. משקל כולל: ${(r.total / 1048576).toFixed(1)}MB.`, 'ok')])); };
   return el('div', {}, el('label', {className:'photo'}, 'לבדוק שהקבצים יתקבלו', i), el('p', {className:'priv', textContent:'הקבצים לא נשלחים. אני בודקת רק כמות, גודל, סוג וסיסמה. את התוכן כדאי לעבור לבד.'}), w);
 }
-const step = (n, t, ...k) => el('section', {className:'step'}, el('h2', {}, el('b', {textContent:n + '. '}), t), k);
+const step = (n, t, ...k) => ({n, t, k});
+// שלב אחד בכל פעם במקום רשימה ארוכה
+function stepper(list){
+  const box = el('div', {style:'flex:1'}), nav = el('div', {className:'nav'}), w = el('div', {className:'steps'}, nav, box), foot = el('div', {className:'acts'}); w.append(foot);
+  const go = (i, move) => { [...nav.children].forEach((b, k) => { b.className = k < i ? 'was' : ''; k === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); }); const h = el('h2', {textContent:list[i].t, tabIndex:-1}); box.replaceChildren(h, ...list[i].k.flat(Infinity).filter(Boolean)); box.classList.remove('enter'); if(move){ void box.offsetWidth; box.classList.add('enter'); h.focus({preventScroll:true}); }
+    foot.replaceChildren(...[i < list.length - 1 && btn('עשיתי, לשלב הבא', 'ghost', () => { mili('wave', ['מעולה, ממשיכים.', 'יופי. עוד קצת.', 'כמעט שם!'][i % 3]); go(i + 1, true); }), i > 0 && btn('לשלב הקודם', 'link', () => go(i - 1, true))].filter(Boolean)); if(i === list.length - 1 && move) UI.confetti(); };
+  nav.append(...list.map((s, i) => { const b = btn(String(i + 1), '', () => go(i, true)); b.setAttribute('aria-label', `שלב ${i + 1}: ${s.t}`); return b; })); go(0); return w;
+}
 
 /* ---- להגיש בקשה ---- */
 function pick(){
   mili('form', 'על מה הבקשה?');
-  show(el('h2', {textContent:'על מה הבקשה?'}), DB.groups.map(([g, t]) => el('div', {className:'grp'}, el('h3', {textContent:t}), el('div', {className:'opts'}, DB.topics.filter(x => x.g === g).map(x => btn(x.t, 'pill', () => prep(x)))))),
-    el('p', {className:'why', style:'margin-top:26px'}, 'לא יודעים מה לבקש? ', el('a', {href:'../missed/', textContent:'מה פספסתי מאז 2023?'})));
+  const IC = {home:'home', stuff:'bus', work:'case', more:'heart'};
+  show(el('h2', {textContent:'על מה הבקשה?'}), el('div', {className:'tiles'}, DB.groups.map(([g, t]) => el('button', {type:'button', className:'tile', onclick:() => pickTopic(g, t)}, UI.pic(IC[g] || 'submit'), t))),
+    el('p', {className:'why', style:'margin-top:22px'}, 'לא יודעים מה לבקש? ', el('a', {href:'../missed/', textContent:'מה פספסתי מאז 2023?'})));
 }
+function pickTopic(g, t){ mili('peek', 'ומה בדיוק?'); show(crumb('להגיש בקשה', pick), el('h2', {textContent:t}), el('div', {className:'opts'}, DB.topics.filter(x => x.g === g).map(x => btn(x.t, 'pill', () => prep(x))))); }
 const FIND = {babysitter_lion:'babysitter', spouse_idle:'spouse_loss', maternity:'spouse_loss', idle:'spouse_loss', abroad:'spouse_loss'};
 const lost = t => btn('חסר לי מסמך, איפה מחפשים?', 'link', () => { try{ sessionStorage.setItem('magia-find', FIND[t.id] || t.id); }catch{} location.href = '../find/'; });
 function prep(t){
   if(V.topic !== t.id) V = {topic:t.id, role:V.role, sf:V.sf, st:V.st}; // פרטים של נושא אחד לא עוברים לנושא אחר
   mili('think', 'רגע לפני שמתחילים.');
   const ext = t.ext, L1 = DB.letters.find(l => l.id === t.letter);
-  show(crumb('להגיש בקשה', pick), el('h2', {textContent:t.t}), el('h3', {textContent:ext ? 'חשוב לדעת' : 'למי זה מתאים'}), ul([...t.who, ...(ext ? [t.how] : [])]),
-    t.docs.length ? [el('h3', {textContent:'מה לצרף'}), t.docs.map(d => el('label', {className:'chk'}, el('input', {type:'checkbox'}), el('span', {textContent:d}))), lost(t)] : null,
-    t.ready ? [el('h3', {textContent:'כדאי שיהיה לידך'}), ul(t.ready)] : null,
-    el('div', {className:'acts'}, ext ? out('לפתוח את הטופס הרשמי', 'btn', DB[ext]) : btn('יש לי הכול, להמשיך', 'btn', () => details(t)), L1 && btn('להכין מכתב: ' + L1.t, 'link', () => { go('letters', true); letter(L1, () => { go('file', true); prep(t); }); })),
-    ext && t.docs.length ? el('section', {className:'step'}, el('h2', {textContent:'לבדוק את הקבצים'}), fileCheck()) : null);
+  show(crumb('להגיש בקשה', () => pickTopic(t.g, DB.groups.find(g => g[0] === t.g)[1])), el('h2', {textContent:t.t}), UI.tabs([[ext ? 'חשוב לדעת' : 'למי זה מתאים', ul([...t.who, ...(ext ? [t.how] : [])])],
+    t.docs.length ? ['מה לצרף', [t.docs.map(d => el('label', {className:'chk'}, el('input', {type:'checkbox'}), el('span', {textContent:d}))), lost(t)]] : null,
+    t.ready ? ['כדאי שיהיה לידך', ul(t.ready)] : null,
+    ext && t.docs.length ? ['לבדוק את הקבצים', fileCheck()] : null]),
+    el('div', {className:'acts'}, ext ? out('לפתוח את הטופס הרשמי', 'btn', DB[ext]) : btn('יש לי הכול, להמשיך', 'btn', () => details(t)), L1 && btn('להכין מכתב: ' + L1.t, 'link', () => { go('letters', true); letter(L1, () => { go('file', true); prep(t); }); })));
 }
 function details(t){
   mili('form', 'רק כמה פרטים.');
@@ -216,15 +142,15 @@ function ready(t){
   const v = {...V, amount:t.fixed || S.amount(V.amount)}; if(v.n) v.n = +v.n;
   const c = S.check(t, v, DB, today), b = S.build(t, v);
   if(c.bad.length){ mili('peek', 'עצרתי אותנו רגע.'); show(crumb(t.t, () => details(t)), el('h2', {textContent:'לפני שמגישים, יש משהו לתקן'}), c.bad.map(x => msg(x, 'stop')), el('div', {className:'acts'}, btn('לתקן את הפרטים', 'btn', () => details(t)), btn('לבחור נושא אחר', 'link', pick))); return; }
-  mili('party', 'מוכן! עכשיו רק להעתיק.');
+  mili('party', 'מוכן! עכשיו רק להעתיק.'); UI.confetti();
   const tb = textBox(b.text, 'טקסט חופשי'), num = {num:'', sent:today};
   show(crumb(t.t, () => details(t)), el('h2', {textContent:'הבקשה שלך מוכנה'}), c.deadline && el('p', {className:'dead', textContent:`המועד האחרון להגשה: ${S.day(c.deadline)}. ${c.left === 0 ? 'זה היום האחרון.' : c.left === 1 ? 'נשאר יום אחד.' : `נשארו ${c.left} ימים.`}`}), c.warn.map(x => msg(x)),
-    step(1, 'פותחים את הטופס', el('p', {className:'why', textContent:'הוא נפתח בלשונית נפרדת. חוזרים לכאן כדי להעתיק.'}), el('div', {className:'acts'}, out('לפתוח את הטופס הרשמי', 'btn', DB.open))),
+    stepper([step(1, 'פותחים את הטופס', el('p', {className:'why', textContent:'הוא נפתח בלשונית נפרדת. חוזרים לכאן כדי להעתיק.'}), el('div', {className:'acts'}, out('לפתוח את הטופס הרשמי', 'btn', DB.open))),
     step(2, 'בוחרים ומעתיקים', el('div', {style:'margin-top:12px'}, b.rows.map(row)), el('h3', {textContent:'טקסט חופשי'}), el('p', {className:'help', textContent:'אפשר לשנות. כדאי לוודא שכל מה שכתוב נכון.'}), tb.node),
     step(3, 'ממלאים לבד', el('p', {className:'why', textContent:'את הפרטים האלה אני לא מבקשת ממך:'}), ul([...(t.ready || []), ...DB.self])),
     step(4, 'מצרפים קבצים', ul(t.docs), fileCheck()),
     step(5, 'שולחים ושומרים את המספר', el('p', {className:'why', textContent:`התשובה מגיעה בדרך כלל תוך ${DB.reply_days} ימי עסקים. בנושאי שכר ובמקרים חריגים זה יכול לקחת יותר.`}),
-      ask(num, [{k:'num', l:'מספר הבקשה', opt:1, type:'text'}, {k:'sent', l:'מתי שלחת?', type:'date', max:today}], 'תזכורת ליומן', () => { const due = S.business(num.sent, DB.reply_days); save('לבדוק תשובה מקרן הסיוע: ' + t.t, due, `${num.num ? 'מספר בקשה: ' + num.num + '. ' : ''}אם אין תשובה, אפשר לשאול בוואטסאפ: ${DB.whatsapp}`, `התזכורת מוכנה ל-${S.day(due)}. פותחים את הקובץ והיא נכנסת ליומן.`); })),
+      askAll(num, [{k:'num', l:'מספר הבקשה', opt:1, type:'text'}, {k:'sent', l:'מתי שלחת?', type:'date', max:today}], 'תזכורת ליומן', () => { const due = S.business(num.sent, DB.reply_days); save('לבדוק תשובה מקרן הסיוע: ' + t.t, due, `${num.num ? 'מספר בקשה: ' + num.num + '. ' : ''}אם אין תשובה, אפשר לשאול בוואטסאפ: ${DB.whatsapp}`, `התזכורת מוכנה ל-${S.day(due)}. פותחים את הקובץ והיא נכנסת ליומן.`); }))]),
     el('div', {className:'acts'}, btn('להכין עוד בקשה', 'link', () => { V = {role:V.role, sf:V.sf, st:V.st}; pick(); })));
 }
 
@@ -256,17 +182,21 @@ function appealOut(){
   const tb = textBox(a.text, 'נוסח הערעור');
   show(head, el('h2', {textContent:'הערעור שלך מוכן'}), el('p', {className:'dead', textContent:`להגיש עד ${S.day(a.deadline)}. ${a.left === 0 ? 'זה היום האחרון.' : a.left === 1 ? 'נשאר יום אחד.' : `נשארו ${a.left} ימים.`} אפשר לערער פעם אחת בלבד.`}),
     a.partial && msg('בתקנון כתוב שאפשר לערער גם על אישור חלקי, אבל בטופס כתוב שהערעור מיועד רק לבקשות שנדחו. כדאי לשאול במוקד לפני ששולחים, בלי לפספס את המועד.'), a.hint && msg(a.hint),
-    step(1, 'פותחים את הטופס', el('div', {className:'acts'}, out('לפתוח את הטופס הרשמי', 'btn', DB.open), a.partial && wa)),
+    stepper([step(1, 'פותחים את הטופס', el('div', {className:'acts'}, out('לפתוח את הטופס הרשמי', 'btn', DB.open), a.partial && wa)),
     step(2, 'בוחרים ומעתיקים', el('div', {style:'margin-top:12px'}, a.rows.map(row)), el('h3', {textContent:'סיבת הערעור'}), el('p', {className:'help', textContent:'חשוב לוודא שכל מילה נכונה לגביך. מה שלא נכון, למחוק.'}), tb.node),
     step(3, 'מצרפים', ul([...a.docs, 'ההודעה שקיבלת מהקרן']), fileCheck()),
-    step(4, 'ממלאים לבד ושולחים', ul(DB.self)),
+    step(4, 'ממלאים לבד ושולחים', ul(DB.self))]),
     el('div', {className:'acts'}, btn('תזכורת למועד האחרון', 'link', () => { const at = a.left > 2 ? S.add(a.deadline, -2) : a.deadline; save('להגיש ערעור לקרן הסיוע', at, `המועד האחרון: ${S.day(a.deadline)}. מספר הבקשה: ${A.num}`, 'התזכורת מוכנה. פותחים את הקובץ והיא נכנסת ליומן.'); }), btn('להתחיל מחדש', 'link', () => { A = {}; appealStart(); })));
 }
 
 /* ---- מכתבים ---- */
 function letters(){
   mili('mail', 'איזה מכתב צריך?');
-  show(el('h2', {textContent:'איזה מכתב צריך?'}), DB.letterGroups.map(([g, t]) => el('div', {className:'grp'}, el('h3', {textContent:t}), el('div', {style:'margin-top:8px'}, DB.letters.filter(l => l.g === g).map(l => { const b = btn('', 'lt', () => letter(l)); b.append(el('b', {textContent:l.t}), el('small', {textContent:l.to})); return b; })))));
+  show(el('h2', {textContent:'למי כותבים?'}), el('div', {className:'tiles'}, DB.letterGroups.map(([g, t]) => el('button', {type:'button', className:'tile', onclick:() => letterPick(g, t)}, UI.pic({army:'state', biz:'receipt', job:'case'}[g] || 'letters'), t))));
+}
+function letterPick(g, t){
+  mili('mail', 'איזה מכתב צריך?');
+  show(crumb('מכתבים מוכנים', letters), el('h2', {textContent:t}), el('div', {className:'lts'}, DB.letters.filter(l => l.g === g).map(l => { const b = btn('', 'lt', () => letter(l)); b.append(el('b', {textContent:l.t}), el('small', {textContent:l.to})); return b; })));
 }
 function letter(l, back = letters){
   const o = L[l.id] ||= {}; mili('form', 'ממלאים, ואני כותבת.');
