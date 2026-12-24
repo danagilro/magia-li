@@ -142,15 +142,15 @@ footer{padding:28px 0 40px;font-size:15px;color:var(--mute)}
 <header class="hero"><div class="wrap">
 <div>
 <h1>כל מה שמגיע לי.<br><span>במקום אחד.</span></h1>
-<p class="lead">זכויות מהמדינה והטבות מגופים פרטיים. כל אחת עוברת שלוש בדיקות נפרדות ואישור של אדם.</p>
+<p class="lead">הנחות ויוזמות למילואימניקים מעסקים, מעמותות וממוסדות, ולצידן זכויות מהמדינה. לכל אחת יש קישור למקור.</p>
 </div>
 <img class="pic" id="pic" src="../mili/peek.webp" alt="מילי, קצינת הת״ש האישית שלי">
 <form class="me" id="me" novalidate>
 <label class="days">ימי מילואים השנה<input type="number" id="days" min="1" max="366" step="1" inputmode="numeric"></label>
 <fieldset><legend>מה נכון לגביי?</legend><div class="opts">
 <button class="pill" type="button" data-k="combat" aria-pressed="false">לוחם/ת או תומכי לחימה</button>
-<button class="pill" type="button" data-k="student" aria-pressed="false">לומד/ת לתואר ראשון</button>
-<button class="pill" type="button" data-k="parent" aria-pressed="false">הורה לילד עד גיל 14</button>
+<button class="pill" type="button" data-k="student" aria-pressed="false">סטודנט/ית</button>
+<button class="pill" type="button" data-k="spouse" aria-pressed="false">בן/בת זוג של משרת/ת</button>
 </div></fieldset>
 <button class="btn" type="submit">מה מתאים לי?</button>
 <button class="link" type="button" id="reset" hidden>ניקוי</button>
@@ -169,7 +169,7 @@ footer{padding:28px 0 40px;font-size:15px;color:var(--mute)}
 </div></main>
 
 <section class="live" id="live"><div class="wrap">
-<div class="head"><div><h2>המוקד של מילי</h2><p>סוכן אחד מוצא הטבה, ושלושה אחרים בודקים אותה בנפרד. ״נכשל״ אחד מספיק כדי לפסול.</p></div>
+<div class="head"><div><h2>המוקד של מילי</h2><p>סוכן אחד מוצא הטבה. סוכן אחר פותח את המקור בעצמו ובודק, פעמיים. אלה דוגמאות אמיתיות למה שלא עבר, מהמבחן של 24/12/2026.</p></div>
 <button class="btn" type="button" id="play">להציג את הבדיקה שלב אחר שלב</button></div>
 <div class="runs" id="runs"></div>
 </div></section>
@@ -186,7 +186,7 @@ const db = window.BENEFITS_DB || {sample:false, benefits:[], last_run:null};
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const VERDICT = {pass:'עבר', fail:'נכשל', unsure:'לא בטוח'};
 const RESULT = {approved:'אושרה', rejected:'נפסלה', review:'ממתינה לבדיקה של אדם'};
-const FLAGS = {combat:'ללוחמים ותומכי לחימה', student:'לסטודנטים לתואר ראשון', parent:'להורים לילדים עד גיל 14'};
+const FLAGS = {combat:'ללוחמים ותומכי לחימה', student:'לסטודנטים'};
 
 // Text goes in through textContent only: benefit data comes from outside websites.
 function el(tag, props = {}, ...kids){
@@ -198,8 +198,8 @@ const now = new Date();
 const today = [now.getFullYear(), String(now.getMonth()+1).padStart(2,'0'), String(now.getDate()).padStart(2,'0')].join('-');
 const safeUrl = u => { try { const x = new URL(u); return x.protocol === 'https:' ? x.href : null; } catch { return null; } };
 
-// A benefit is shown only if it was approved, all three checks passed, and it has not expired.
-const live = db.benefits.filter(b => b.status === 'approved' && Array.isArray(b.checks) && b.checks.length === 3
+// A benefit is shown only if it was approved, every check passed, and it has not expired.
+const live = db.benefits.filter(b => b.status === 'approved' && Array.isArray(b.checks) && b.checks.length > 0
   && b.checks.every(c => c.verdict === 'pass') && (!b.valid_until || b.valid_until >= today));
 
 let me = null, type = '', cat = '';
@@ -207,10 +207,12 @@ let me = null, type = '', cat = '';
 function fit(b){
   if(!me) return null;
   const m = b.match || {};
+  if(me.spouse && !m.spouse) return {s:'no', t:'מיועד למשרת/ת עצמם'};
+  if(me.spouse && m.spouse && m.combat) return {s:'maybe', t:'פתוח גם לבני זוג של לוחמים. ' + (m.note || '')};
   for(const k in FLAGS) if(m[k] && !me[k]) return {s:'no', t:`מיועד ${FLAGS[k]}`};
   if(m.min_days && me.days < m.min_days){ const d = m.min_days - me.days; return {s:'no', t: d === 1 ? 'חסר לי יום אחד' : `חסרים לי ${d} ימים`}; }
-  if(m.note || !b.match) return {s:'maybe', t: m.note || 'לבדוק את התנאים מול הגוף'};
-  return {s:'yes', t:'נראה שזה מתאים לי'};
+  if(m.note || !b.match) return {s:'maybe', t: 'כדאי לבדוק: ' + (m.note || 'את התנאים מול הגוף')};
+  return {s:'yes', t: me.spouse ? 'כדאי לבדוק: פתוח גם לבני זוג' : 'כדאי לבדוק: נראה מתאים'};
 }
 const ORDER = {yes:0, maybe:1, no:2};
 
@@ -220,7 +222,7 @@ function card(b){
   open.setAttribute('aria-label', 'לפרטים על ' + b.title);
   open.onclick = () => details(b);
   return el('article', {className:'card' + (f && f.s === 'no' ? ' no' : '')},
-    el('div', {className:'kind'}, el('span', {className: b.type === 'state' ? 'state' : 'private', textContent: b.type === 'state' ? 'זכות מהמדינה' : 'הצעה מגוף פרטי'}), el('span', {textContent:b.category})),
+    el('div', {className:'kind'}, el('span', {className: b.type === 'state' ? 'state' : 'private', textContent: b.type === 'state' ? 'זכות מהמדינה' : 'הנחה או יוזמה'}), el('span', {textContent:b.category})),
     el('h3', {textContent:b.title}), el('p', {className:'prov', textContent:b.provider}), el('p', {textContent:b.summary}),
     f && el('p', {className:'fit ' + f.s, textContent:f.t}),
     el('div', {className:'go'}, el('span', {textContent: b.valid_until ? 'בתוקף עד ' + day(b.valid_until) : 'לא פורסם תאריך סיום'}), open));
@@ -231,8 +233,8 @@ function render(){
   if(me) list = list.map(b => [ORDER[fit(b).s], b]).sort((a,b) => a[0]-b[0]).map(x => x[1]);
   $('grid').replaceChildren(...list.map(card));
   if(!list.length) $('grid').append(el('div', {className:'empty'}, el('img', {src:'../mili/think.webp', alt:''}), el('p', {textContent: live.length ? 'אין כרגע הטבות בסינון הזה.' : 'עוד אין הטבות במאגר.'})));
-  const good = me ? list.filter(b => fit(b).s === 'yes').length : list.length;
-  $('count').textContent = me ? (good === 1 ? 'הטבה אחת מתאימה לי' : `${good} הטבות מתאימות לי`) : (good === 1 ? 'הטבה אחת' : `${good} הטבות`);
+  const good = me ? list.filter(b => fit(b).s !== 'no').length : list.length;
+  $('count').textContent = me ? (good === 1 ? 'הטבה אחת שכדאי לבדוק' : `${good} הטבות שכדאי לבדוק`) : (good === 1 ? 'הטבה אחת' : `${good} הטבות`);
   document.querySelectorAll('#seg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.t === type));
   document.querySelectorAll('#cats button').forEach(x => x.setAttribute('aria-pressed', x.dataset.c === cat));
 }
@@ -244,7 +246,7 @@ function details(b){
   const source = db.sample ? el('small', {textContent:'בהדגמה אין קישור למקור.'})
     : url ? el('a', {href:url, target:'_blank', rel:'noopener noreferrer', textContent:'למקור הרשמי'}) : null;
   $('dbody').replaceChildren(
-    el('header', {}, el('div', {}, el('h2', {id:'dt', textContent:b.title}), el('p', {className:'prov', textContent:(b.type === 'state' ? 'זכות מהמדינה' : 'הצעה מסחרית או יוזמה פרטית') + ' · ' + b.provider})), close),
+    el('header', {}, el('div', {}, el('h2', {id:'dt', textContent:b.title}), el('p', {className:'prov', textContent:(b.type === 'state' ? 'זכות מהמדינה' : 'הצעה או יוזמה של הגוף') + ' · ' + b.provider})), close),
     el('p', {textContent:b.summary}),
     ...(f ? [el('p', {className:'fit ' + f.s, textContent:f.t})] : []),
     el('dl', {}, row('למי זה מיועד', b.eligibility), row('איך מממשים', b.how_to_claim), row('עד מתי', b.valid_until ? day(b.valid_until) : 'לא פורסם תאריך סיום')),
@@ -290,7 +292,7 @@ $('me').onsubmit = e => {
   $('reset').hidden = false; $('pic').src = '../mili/party.webp';
   render(); $('list').scrollIntoView();
 };
-$('reset').onclick = () => { me = null; $('me').reset(); picks.forEach(p => p.setAttribute('aria-pressed', false)); $('reset').hidden = true; $('err').hidden = true; $('days').removeAttribute('aria-invalid'); $('pic').src = '../mili/peek.webp'; render(); };
+$('reset').onclick = () => { me = null; HTMLFormElement.prototype.reset.call($('me')); picks.forEach(p => p.setAttribute('aria-pressed', false)); $('reset').hidden = true; $('err').hidden = true; $('days').removeAttribute('aria-invalid'); $('pic').src = '../mili/peek.webp'; render(); };
 render();
 }
 </script>
