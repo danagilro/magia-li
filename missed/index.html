@@ -104,7 +104,7 @@ function remind(war){
 }
 // חזרה ממסך ההגשה: אותן תוצאות, מאותה לשונית
 let old = null; try{ old = JSON.parse(sessionStorage.getItem('magia-missed')); }catch{}
-if(old && old.done && old.A && Array.isArray(old.P)){ A = old.A; P = old.P.filter(x => DB.items.some(i => i.id === x)); result(); } else start();
+if(old && old.done && old.A && Array.isArray(old.P)){ A = old.A; P = old.P.filter(x => DB.items.some(i => i.id === x)); partied = true; result(); } else start();
 }
 </script>
 </body>

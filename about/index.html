@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מי זו מילי? – מגיע לי</title>
+<meta name="description" content="מי זו מילי, איך היא עובדת, ולמה צריך אותה.">
+<link rel="icon" href="../mili-avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../ui/app.css">
+<style>
+#secs{flex-wrap:wrap}#secs button{flex:1 1 21%}
+.panel{flex:1}.panel>p{margin-top:12px;font-size:18px}.line2{font:600 23px/1.25 var(--h);color:var(--c)}
+.duo{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:24px;margin-top:18px;align-items:center}.duo img{border-radius:30px;width:100%;max-height:360px;object-fit:cover}.chk3{list-style:none;padding:0!important}.chk3 li{background:var(--t);border-radius:16px;padding:10px 16px;font-weight:600}
+.does,.qa{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.do,.qa>div{background:var(--t);border-radius:26px;padding:16px 18px;line-height:1.45}.do{display:grid;grid-template-columns:92px 1fr;gap:0 14px;align-items:center}.do img{grid-row:1/3;height:92px;object-fit:contain}.do b,.qa b{font:600 20px/1.2 var(--h);display:block}.qa b{margin-bottom:6px;color:var(--c)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}.stats>div{background:var(--t);border-radius:24px;padding:16px;font-size:15px;line-height:1.35}.stats b{font:700 26px/1.05 var(--h);color:var(--c);display:block;margin-bottom:6px}.stats small{display:block;color:var(--mute);margin-top:6px}.stats .hot{background:var(--sun)}.stats .hot b,.stats .hot small{color:var(--ink)}
+.waste{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px 18px;margin-top:16px;font-size:16px;line-height:1.4}.waste b{display:block;font:600 18px var(--h)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.vs>div{border-radius:28px;padding:20px 22px;background:#EFEDF4}.vs .us{background:var(--c);color:#fff}.vs h3{margin:0;font-size:23px}
+table{border-collapse:separate;border-spacing:0 8px;width:100%;margin-top:14px;font-size:16px;line-height:1.4}th{text-align:start;font:600 17px var(--h);padding:0 14px}td{background:var(--t);padding:12px 14px}td:first-child{border-radius:0 18px 18px 0;font-weight:600}td:last-child{border-radius:18px 0 0 18px}td.us{background:var(--c);color:#fff}
+.metric{background:var(--sun);border-radius:22px;padding:14px 18px;margin-top:10px;line-height:1.45}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}.ms{display:flex;gap:8px;align-items:end;margin-bottom:10px}.ms img{width:38px;height:38px;border-radius:50%}.ms p{background:var(--t);border-radius:20px 20px 20px 6px;padding:11px 15px;font-size:16px;line-height:1.45}.ms.me{justify-content:flex-end}.ms.me p{background:var(--c);color:#fff;border-radius:20px 20px 6px 20px}.acts span,.ms .acts{margin:0;gap:8px}.ms .acts{margin-top:9px;display:flex}.ms .acts span{background:#fff;border-radius:12px;padding:4px 12px;font-weight:600}
+.dash1{background:var(--t);border-radius:28px;padding:20px}.dash1 .sum{font-size:58px;margin:4px 0}.dash1 li{font-size:16px}
+@media(max-width:900px){#secs button{flex:1 1 45%}.duo,.does,.qa,.vs,.ex{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.duo img{max-height:240px}table,tbody,tr,td{display:block}thead{display:none}tr{margin-bottom:12px}td,td:first-child,td:last-child{border-radius:0;padding:8px 14px}td:first-child{border-radius:18px 18px 0 0}td:last-child{border-radius:0 0 18px 18px}}
+</style>
+</head>
+<body class="tool" data-area="money" data-nav="none">
+<main><div class="wrap">
+<section class="intro"><h1>מי זו מילי?</h1><p class="lead">קצינת הת״ש האישית שלי.</p><div class="mili"><img id="pic" src="../mili/wave.webp" alt="מילי"><p class="say" id="say" aria-live="polite">זאת אני! נעים מאוד.</p></div></section>
+<section class="shade"><div class="slip"><div class="tabs" id="secs" role="group" aria-label="נושא"><button type="button" aria-pressed="true">מי זו מילי</button><button type="button" aria-pressed="false">מה היא עושה</button><button type="button" aria-pressed="false">דוגמה</button><button type="button" aria-pressed="false">למה צריך</button><button type="button" aria-pressed="false">ולא ChatGPT?</button><button type="button" aria-pressed="false">מי כבר שם</button><button type="button" aria-pressed="false">מודל עסקי</button><button type="button" aria-pressed="false">שאלות קשות</button></div>
+<section class="panel"><h2>אם אין אני לי, מילי.</h2><div class="duo"><img src="../mili-3d.jpg" alt="מילי, הדסקית שהיא קצינת הת״ש האישית"><div><p>בצבא הייתה לי קצינת ת״ש שדאגה שאקבל את מה שמגיע לי. במילואים אני לבד מול עשרות אתרים, טפסים וגופים. מילי מחזירה לי אותה: סוכנת אישית שעונה רק ממידע שנבדק, מחשבת מה מגיע לי, ומכינה לי את הפניות.</p><ul class="chk3"><li>הטופס נקרא במכשיר שלי</li><li>מקור ותאריך בדיקה לכל תשובה</li><li>אני שולח, לא מילי</li></ul></div></div></section>
+<section class="panel" hidden><h2>אני מעלה טופס אחד. מילי עושה את כל השאר.</h2><div class="does">
+<div class="do"><img src="../mili/form.webp" alt="מילי קוראת טופס"><b>קוראת לי את הטופס</b><p>אני מעלה צילום של טופס 3010, או מזין את התאריכים.</p></div>
+<div class="do"><img src="../mili/party.webp" alt="מילי חוגגת"><b>מוצאת לי את הכסף</b><p>כמה מגיע לי, מה יגיע לבד ומה תלוי בי. עם מקור ליד כל זכות.</p></div>
+<div class="do"><img src="../mili/mail.webp" alt="מילי מחזיקה מעטפה"><b>מכינה לי את הפנייה</b><p>טקסט מוכן ורשימת מסמכים. אני עורך, פותח במייל שלי ושולח.</p></div>
+<div class="do"><img src="../mili/cal.webp" alt="מילי עם לוח שנה"><b>מזכירה לי מועדים</b><p>תזכורת מוכנה ליומן, כדי שלא אפספס את המועד להגשה.</p></div>
+</div>
+<p class="line2">אני לא רודף אחרי המדינה. מילי רודפת בשבילי.</p></section>
+<section class="panel" hidden><h2>ככה זה נראה</h2><div class="ex"><div class="chat1"><div class="ms me"><p>מילי, מה מגיע לי?</p></div>
+<div class="ms"><img src="../mili-avatar.png" alt=""><p>קראתי את טופס ה-3010 שהעלית: 47 ימים ב-2026. עשוי להיכנס לך לחשבון כ-₪10,763, ובנוסף זיכוי במס של עד ₪2,178, אם תגיש אישור.</p></div>
+<div class="ms"><img src="../mili-avatar.png" alt=""><p>הכנתי פנייה לרכזת המילואים על 2 נקודות הזכות, עם רשימת המסמכים.<span class="acts"><span>לפתוח במייל שלי</span><span>לערוך</span></span></p></div>
+<div class="ms"><img src="../mili-avatar.png" alt=""><p>שמרתי לך תזכורת ליומן: לבדוק אם ענו בעוד שבועיים.</p></div>
+</div><div class="dash1"><p>עשוי להיכנס לי לחשבון על 2026</p><p class="sum" id="ex">כ-₪10,763</p><p>ארנק ושוברים ₪6,036 · זיכוי במס עד ₪2,178</p><ul><li>נקודת זיכוי מלאה: עוד 3 ימים</li><li>2 נ״ז בתואר: הכן לי בקשה</li><li>הנחה בארנונה: הכן לי בקשה</li><li>תגמול נוסף: אוטומטי</li><li>נשאר לי לממש עד ₪2,178, 4 פניות פתוחות</li><li>שובר נופש מילואים עד סוף 2028, תזכורת חודש לפני</li><li>במאי 2027 כדאי לבדוק שהתגמול הנוסף נכנס</li><li>בינואר מצרפים לטופס 101 אישור צה״ל על שירות כלוחם</li></ul></div></div><p class="help">המסך והסכומים הם דוגמה בדויה: סטודנט לוחם במדרג א+, 47 ימי שמ״פ ב-2026. הסכומים הם הערכה לפי מקורות פומביים, רובם רשמיים, ודורשים אימות.</p></section>
+<section class="panel" hidden><h2>הכסף קיים. הדרך אליו מסורבלת.</h2><p>התגמול הבסיסי מביטוח לאומי מגיע כמעט לכולם, לבד. הפער נמצא בשכבה השנייה: מענקים, נקודות זיכוי במס, הטבות לסטודנטים ולמשפחה ושוברים. את כל אלה צריך לדעת, להבין ולהגיש.</p><div class="stats">
+<div><b>6.2 מיליארד ₪</b><span>בשנה בהטבות ובמענקים למילואימניקים, מעבר לתגמול</span><small>ynet, ינואר 2026</small></div>
+<div><b>36%</b><span>מהתקציב לסיוע לסטודנטים במילואים לא נוצל: 124 מתוך 195 מיליון ₪</span><small>מבקר המדינה, נובמבר 2025</small></div>
+<div><b>עד 70%</b><span>מהזכויות שדורשות בקשה לא ממומשות בישראל</span><small>מרכז המחקר והמידע של הכנסת, 2022</small></div>
+<div class="hot"><b>עד 1.9 מיליארד ₪</b><span>בשנה נשארים על המדף (בין 0.5 ל-1.9 מיליארד)</span><small>הערכה שלנו, לא נתון רשמי</small></div>
+</div>
+<div class="waste">
+<div><b>לא יודעים</b><span>רוב המילואימניקים לא יודעים מה מגיע להם.</span></div>
+<div><b>עשרות גופים</b><span>כל הטבה באתר אחר, אצל גוף אחר.</span></div>
+<div><b>תנאים מסובכים</b><span>כל מספר ימים פותח משהו אחר: 10, 20, 32, 40, 45, 50.</span></div>
+<div><b>הליך מסורבל</b><span>טפסים, אישורים ומועדים, לכל הטבה בנפרד.</span></div>
+<div><b>אין כוח</b><span>אחרי חודשים בשטח, אין כוח לרדוף אחרי בירוקרטיה.</span></div>
+</div>
+<p class="line2">המדינה משקיעה בהטבות, והן לא מגיעות לאנשים שבשבילם נבנו. מילי סוגרת את הפער.</p></section>
+<section class="panel" hidden><h2>״אבל אפשר פשוט לשאול את ChatGPT, לא?״</h2><p>לא באמת. הנה למה.</p><div class="vs">
+<div class="them"><h3>צ׳אטבוט כללי או רשמי</h3><ul>
+<li>לא מכיר את תקופות השירות שלי</li>
+<li>עלול להמציא סכום</li>
+<li>השיחה נגמרת ונשכחת</li></ul></div>
+<div class="us"><h3>מילי</h3><ul>
+<li>קוראת את התקופות שלי מהטופס</li>
+<li>כללים קבועים, ומקור ליד כל זכות</li>
+<li>מנסחת את הבקשה ומכינה תזכורת ליומן</li></ul></div>
+</div>
+<p class="line2">ChatGPT יודע מה זה מילואים. מילי יודעת מה מגיע לי.</p></section>
+<section class="panel" hidden><h2>מי כבר שם, ולמה זה לא מספיק</h2><table class="stack">
+<thead><tr><th>מה קיים</th><th>מה חסר</th></tr></thead>
+<tbody>
+<tr><td>מחשבון הזכויות של עומרי דהן ותומר וינר (כ-40,000 משתמשים בשבוע הראשון)</td><td>מוכיח שיש ביקוש, אבל מזינים הכול ידנית ואין מעקב אחרי מה שהתקבל</td></tr>
+<tr><td>קהילת ״שווים יותר״ (מעל 30,000 חברים)</td><td>עזרה מצוינת, אבל לא אישית ולא אוטומטית</td></tr>
+<tr><td>הצ׳אטבוטים הרשמיים ודוכנים בכנסים</td><td>תשובות כלליות, או עזרה חד-פעמית</td></tr>
+<tr><td class="us">מגיע לי</td><td class="us">אישי, עם מקור, ועד הבקשה ביד</td></tr>
+</tbody></table></section>
+<section class="panel" hidden><h2>המילואימניק לא משלם. מי שמרוויח ממימוש הזכויות, כן.</h2><table class="stack biz">
+<thead><tr><th>מי משלם</th><th>למה</th><th>תמחור מוצע</th><th>מתי</th></tr></thead>
+<tbody>
+<tr><td>מעסיקים</td><td>שימור עובדים שחוזרים ממילואים</td><td>10 ₪ לעובד מילואים בחודש</td><td>שנה 1</td></tr>
+<tr><td>מוסדות אקדמיים</td><td>36% מתקציב הסיוע לסטודנטים לא נוצל</td><td>50–150 אלף ₪ בשנה</td><td>שנה 1, פיילוט ברייכמן</td></tr>
+<tr><td>קרנות</td><td>שקלים שמומשו לכל שקל תרומה</td><td>מענק פיתוח</td><td>מיד</td></tr>
+<tr><td>המדינה</td><td>המבקר מבקר אותה על אי-מיצוי</td><td>רישיון או מכרז</td><td>משנה 2</td></tr>
+</tbody></table><div class="metric"><b>המדד: שקלים שמומשו לכל משתמש.</b> שוק של כ-36 מיליון ₪ בשנה (כ-300,000 מילואימניקים כפול 120 ₪). המעסיק רואה רק דוח מצטבר ואנונימי. זה המודל של Policy in Practice בבריטניה: חינם לאדם, בתשלום לגוף.</div></section>
+<section class="panel" hidden><h2>השאלות הקשות</h2><div class="qa">
+<div><b>ומה אם החישוב שגוי?</b>הסכומים מחושבים בכללים קבועים ולא ב-AI. כל סכום מוצג כהערכה, עם קישור למקור.</div>
+<div><b>מי מעדכן את הכללים?</b>אנחנו בונים שני סוכני AI: חוקר שקורא את המקורות הרשמיים, ומבקר שבודק אותו מול המקור. אדם מאשר כל שינוי לפני שהוא עולה.</div>
+<div><b>איך תגיעו למשתמשים?</b>דרך מעסיקים ואגודות סטודנטים שמשלמים, כנסי מילואים, וקבוצות הוואטסאפ של הפלוגות.</div>
+<div><b>למה המדינה לא תעשה את זה?</b>המידע מפוזר בין גופים שאין ביניהם מנגנון משותף. מילי מחברת אותם מצד המשתמש, ואנחנו רוצים לעבוד עם המדינה, לא נגדה.</div>
+</div>
+</section>
+<div class="acts"><a class="btn" href="../calc/">לבדוק מה מגיע לי</a></div></div></section>
+</div></main>
+<footer><div class="wrap">נתוני הפער: מבקר המדינה (2021, 11/2025), מרכז המחקר והמידע של הכנסת (11/2022), ynet (01/2026), מתוך המחקר של הצוות. הסכומים לפי אתר המילואים, תקנון קרן הסיוע ורשות המסים, ובחלקם לפי כל זכות. נקודות הזכות לסטודנטים וההנחה בארנונה לפי Stud-Net ו-bemil. נבדק ב-24/12/2026. אלה הערכות, וכדאי לאמת מול הגופים עצמם. זה לא ייעוץ משפטי.</div></footer>
+<script src="../ui/app.js"></script>
+<script>
+{
+const P = [...document.querySelectorAll('.panel')], B = [...document.querySelectorAll('#secs button')], $ = id => document.getElementById(id);
+const L = [['wave','זאת אני! נעים מאוד.'],['form','ככה אני עובדת בשבילך.'],['party','מצאתי לך כסף!'],['think','כסף שהוקצה ולא הגיע.'],['peek','ChatGPT כללי. אני שלך.'],['think','יש עוד טובים. אני אישית.'],['mail','המילואימניק אף פעם לא משלם.'],['cal','שאלות קשות? יש תשובות.']];
+const go = i => { P.forEach((p, k) => { p.hidden = k !== i; }); B.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i))); $('pic').src = '../mili/' + L[i][0] + '.webp'; $('say').textContent = L[i][1]; UI.enter(P[i]); if(i === 2) UI.count($('ex'), 10763, n => 'כ-₪' + n.toLocaleString('he-IL')); };
+B.forEach((b, i) => { b.onclick = () => go(i); });
+}
+</script>
+</body>
+</html>
