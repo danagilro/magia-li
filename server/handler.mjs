@@ -11,7 +11,7 @@ import '../data/benefits.js';
 
 const MAX_BYTES = 4 * 1024 * 1024, WINDOW = 10 * 60 * 1000, PER_IP = 10, TOTAL = 200, CHAT_PER_IP = 40, CHAT_TOTAL = 1500;
 let hits = new Map(), totals = {}, since = 0;
-// הגבלת קצב בסיסית בזיכרון. היא מתאפסת כשהשרת עולה מחדש.
+// הגבלת קצב בסיסית בזיכרון. היא מתאפסת כשהשרת עולה מחדש, ולכן לפני כל קריאה לסוכן בצ׳אט יש גם מונה מדויק, ChatBudget.
 function limited(ip, now, path) {
   const isChat = path === '/chat', key = path + ip;
   if (now - since > WINDOW) { hits = new Map(); totals = {}; since = now; }
@@ -48,9 +48,25 @@ async function runAgent(env, name, body, fetchImpl, ms) {
   if (!r.ok) { console.error('kotama status', r.status); return undefined; }
   const run = await r.json();
   if (run.status !== 'completed') { console.error('kotama run', String(run.status).slice(0, 30)); return undefined; }
-  return parseOutput(run.output);
+  const out = parseOutput(run.output);
+  // רק מבנה, בלי תוכן
+  if (!out || out.answer === undefined && out.ok === undefined) console.warn('output shape', JSON.stringify({ type: typeof run.output, len: String(run.output ?? '').length, keys: out ? Object.keys(out).slice(0, 8) : null, open: String(run.output).trim().slice(0, 1), close: String(run.output).trim().slice(-1) }));
+  return out;
 }
-async function chat(bytes, env, fetchImpl, now, reply, fail) {
+// מונה אחד לכל השרת (Durable Object). הכתובות נשארות בזיכרון בלבד, ונשמר רק המספר היומי.
+export const BUDGET = { ipMinute: 30, ipDay: 300, day: 1500 };
+export class ChatBudget {
+  constructor(state) { this.state = state; this.minute = 0; this.perMin = new Map(); this.perDay = new Map(); }
+  async fetch(req) {
+    const { ip, now } = await req.json(), day = new Date(now).toISOString().slice(0, 10), minute = Math.floor(now / 60000);
+    if (this.day !== day) { const s = await this.state.storage.get('total'); this.total = s && s.day === day ? s.n : 0; this.day = day; this.perDay = new Map(); }
+    if (this.minute !== minute) { this.minute = minute; this.perMin = new Map(); }
+    const m = this.perMin.get(ip) || 0, d = this.perDay.get(ip) || 0, ok = m < BUDGET.ipMinute && d < BUDGET.ipDay && this.total < BUDGET.day;
+    if (ok) { this.perMin.set(ip, m + 1); this.perDay.set(ip, d + 1); this.total++; await this.state.storage.put('total', { day, n: this.total }); }
+    return Response.json({ ok });
+  }
+}
+async function chat(bytes, env, fetchImpl, now, reply, fail, ip) {
   let q; try { q = JSON.parse(new TextDecoder().decode(bytes)); } catch { return fail(400, 'bad_json'); }
   const question = Knowledge.mask(typeof q?.question === 'string' ? q.question.trim() : ''), prev = Knowledge.mask(typeof q?.prev === 'string' ? q.prev : '');
   if (!question) return fail(400, 'empty');
@@ -58,11 +74,19 @@ async function chat(bytes, env, fetchImpl, now, reply, fail) {
   const docs = Knowledge.build({ rules: RULES, refunds: REFUNDS, benefits: globalThis.BENEFITS_DB, calc: Calc3010, extra: REICHMAN.facts }, profile, today), found = Knowledge.find(question, prev, docs);
   const direct = Knowledge.direct(question, found, !!profile), plain = why => reply(200, { ok: true, by: 'rules', why, ...direct });
   if (direct.code !== 'facts') return plain('fixed');
+  try {
+    if (env.CHAT_BUDGET) { const b = env.CHAT_BUDGET, r = await b.get(b.idFromName('all')).fetch('https://budget/', { method: 'POST', body: JSON.stringify({ ip, now }) }); if ((await r.json()).ok !== true) return plain('busy'); }
+  } catch (e) { console.error('budget error', e.name); return plain('offline'); }
   if (!/^[a-z0-9-]+$/.test(env.KOTAMA_SLUG || '') || !env.KOTAMA_RUNTIME_KEY || !env.KOTAMA_CHAT_AGENT) return plain('not_configured');
   try {
     const facts = found.map(d => ({ id: d.id, title: d.title, text: d.text, ...(d.mine ? { personal: d.mine } : {}), ...(d.unsure ? { note: 'דורש אימות מול אתר המילואים' } : {}) }));
-    const out = await runAgent(env, env.KOTAMA_CHAT_AGENT, { user_prompt: JSON.stringify({ question, previous_question: prev, facts }), timeout: 20 }, fetchImpl, 25000);
+    const body = { user_prompt: JSON.stringify({ question, previous_question: prev, facts }), timeout: 20 }, t0 = Date.now();
+    let out = await runAgent(env, env.KOTAMA_CHAT_AGENT, body, fetchImpl, 25000);
+    // לפעמים המודל מחזיר תשובה ריקה. מנסים פעם אחת נוספת, רק אם נשאר זמן
+    const left = 25000 - (Date.now() - t0);
+    if (!out && left > 9000) out = await runAgent(env, env.KOTAMA_CHAT_AGENT, body, fetchImpl, left);
     const v = Knowledge.verify(out, found);
+    if (!v.ok) console.warn('answer rejected', v.why);
     return v.ok ? reply(200, { ok: true, by: 'kotama', code: 'facts', answer: v.answer, used: v.used }) : plain('check_' + v.why);
   } catch (e) { console.error('kotama error', e.name); return plain('offline'); }
 }
@@ -83,7 +107,7 @@ export async function handle(req, env, { ip = 'unknown', fetchImpl = fetch, now 
   if (limited(ip, now, path)) return fail(429, 'rate_limited');
   const bytes = await readBody(req);
   if (!bytes) return fail(413, 'too_big');
-  if (path === '/chat') return bytes.length > 8192 ? fail(413, 'too_big') : chat(bytes, env, fetchImpl, now, reply, fail);
+  if (path === '/chat') return bytes.length > 8192 ? fail(413, 'too_big') : chat(bytes, env, fetchImpl, now, reply, fail, ip);
   const mime = imageType(bytes);
   if (!mime) return fail(415, 'bad_type');
   if (!/^[a-z0-9-]+$/.test(env.KOTAMA_SLUG || '') || !env.KOTAMA_RUNTIME_KEY || !env.KOTAMA_AGENT) return fail(503, 'not_configured');

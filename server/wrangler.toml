@@ -1,0 +1,20 @@
+# השרת של הצ׳אט, ב-Cloudflare Workers. המפתח לא כאן: מזינים אותו בלוח הבקרה בתור Secret בשם KOTAMA_RUNTIME_KEY
+name = "magia-li-chat"
+main = "handler.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[vars]
+ALLOWED_ORIGINS = "https://danagilro.github.io"
+KOTAMA_CHAT_AGENT = "mili-chat"
+KOTAMA_SLUG = "s-first-project-57b42e"
+
+# מונה מדויק לפני כל קריאה לסוכן. המספרים ב-BUDGET בתוך handler.mjs
+[[durable_objects.bindings]]
+name = "CHAT_BUDGET"
+class_name = "ChatBudget"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ChatBudget"]

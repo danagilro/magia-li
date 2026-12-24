@@ -1,6 +1,6 @@
 // הרצה: node server/test.mjs
 import assert from 'node:assert';
-import { handle } from './handler.mjs';
+import { handle, ChatBudget, BUDGET } from './handler.mjs';
 import F from '../calculator/form-reader.js';
 const T = '2026-12-24', env = { KOTAMA_SLUG: 'x', KOTAMA_RUNTIME_KEY: 'SECRET', KOTAMA_AGENT: 'a', ALLOWED_ORIGINS: 'https://ok.example' };
 const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 1, 2, 3]);
@@ -63,5 +63,18 @@ await t('צ׳אט: מצוקה ושאלה זרה לא נשלחות ל-AI, וקל�
   const c = await chatSend({ question: 'אני לא רוצה לחיות' }, {}); assert.strictEqual(c.body.code, 'crisis'); assert.strictEqual(c.sent, undefined);
   const u = await chatSend({ question: 'ספר לי בדיחה' }, {}); assert.strictEqual(u.body.code, 'unknown'); assert.strictEqual(u.sent, undefined);
   assert.strictEqual((await chatSend({}, {})).status, 400); assert.strictEqual((await chatSend({ question: 'x'.repeat(9000) }, {})).status, 413);
+});
+await t('מונה הצ׳אט: לכל כתובת, ליום, ושומר על הסך גם אחרי הפעלה מחדש', async () => {
+  const mem = new Map(), storage = { get: async k => mem.get(k), put: async (k, v) => { mem.set(k, v); } }; let b = new ChatBudget({ storage }), now = Date.parse('2026-12-24T10:00:00Z');
+  const hit = async ip => (await (await b.fetch(new Request('https://b/', { method: 'POST', body: JSON.stringify({ ip, now }) }))).json()).ok;
+  for (let i = 0; i < BUDGET.ipMinute; i++) assert(await hit('a')); assert(!await hit('a')); assert(await hit('b')); now += 60000; assert(await hit('a'));
+  mem.set('total', { day: '2026-12-24', n: BUDGET.day }); b = new ChatBudget({ storage }); assert(!await hit('c')); now += 864e5; assert(await hit('c'));
+  const bind = ok => ({ idFromName: x => x, get: () => ({ fetch: async () => { if (ok === null) throw new Error('x'); return Response.json({ ok }); } }) }), q = { question: 'איך מקבלים שובר נופש' };
+  for (const [ok, why] of [[false, 'busy'], [null, 'offline']]) { const r = await chatSend(q, {}, { CHAT_BUDGET: bind(ok) }); assert.strictEqual(r.body.why, why); assert.strictEqual(r.sent, undefined); }
+});
+await t('צ׳אט: תשובה ריקה מקבלת ניסיון אחד נוסף בלבד', async () => {
+  for (const [outs, by, calls] of [[['', '{"answer":"שובר נופש מגיע מ-45 ימים.","used":["vacation"]}'], 'kotama', 2], [['', '', ''], 'rules', 2]]) { let c = 0; clock += 1e9;
+    const r = await handle(new Request('https://s/chat', { method: 'POST', headers: { origin: 'https://ok.example' }, body: JSON.stringify({ question: 'איך מקבלים שובר נופש' }), duplex: 'half' }), { ...env, KOTAMA_CHAT_AGENT: 'mili' }, { ip: '9', now: clock, fetchImpl: async () => Response.json({ status: 'completed', output: outs[c++] }) });
+    assert.strictEqual((await r.json()).by, by); assert.strictEqual(c, calls); }
 });
 console.log(`\n${n} קבוצות בדיקה עברו`);

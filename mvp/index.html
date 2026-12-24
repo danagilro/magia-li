@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>מילי – מגיע לי</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; worker-src 'self' blob:; connect-src 'self' blob: data: https://cdn.jsdelivr.net http://127.0.0.1:8787; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; worker-src 'self' blob:; connect-src 'self' blob: data: https://cdn.jsdelivr.net http://127.0.0.1:8787 https://magia-li-chat.magia-li.workers.dev; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; form-action 'none'; base-uri 'none'">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -475,9 +475,9 @@ $('file').addEventListener('change', e=>{ const f=e.target.files[0]; if(f) extra
 
 // ---------- free questions, answered only from verified facts: chat/knowledge.js ----------
 // הכתובת של server/handler.mjs. ריק = אין שרת, ואז מילי עונה ישירות מהעובדות המאומתות
-const API = ['127.0.0.1','localhost'].includes(location.hostname) ? 'http://127.0.0.1:8787' : '';
+const API = ['127.0.0.1','localhost'].includes(location.hostname) ? 'http://127.0.0.1:8787' : location.hostname === 'danagilro.github.io' ? 'https://magia-li-chat.magia-li.workers.dev' : '';
 const ASK = ['מה זה תגמול מיוחד?', 'עד מתי מגישים קבלות?', 'יש הנחה במלונות?', 'פיטרו אותי בזמן המילואים'];
-if(API) $('aiNote').textContent = 'שאלות נשלחות לשירות AI לניסוח, אז לא לכתוב ת״ז או פרטים רפואיים. ';
+if(API) $('aiNote').textContent = 'השאלות וימי השירות נשלחים לשירות AI (Kotama) לניסוח ונשמרים אצלו. לא לכתוב שם, ת״ז או פרטים רפואיים. ';
 let lastQ = null, busy = false;
 const lines = t => t.split(/(?<=[.:])\s(?=[א-ת״"])/).reduce((a,x)=>{ if(a.length && /:$/.test(a[a.length-1]) ) a[a.length-1]+=' '+x; else a.push(x); return a; }, []);
 const dmy = s => s.split('-').reverse().map(Number).join('/');

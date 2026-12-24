@@ -30,7 +30,7 @@
 ## הצ׳אט עם מילי
 - `chat/knowledge.js`: מאגר העובדות, החיפוש ובדיקת התשובות. בדיקות: `node chat/test.js`.
 - בלי שרת מילי עונה ישר מהעובדות. עם שרת, סוכן Kotama מנסח, וכל תשובה נבדקת מול המקור.
-- `server/handler.mjs`: השרת. בדיקות: `node server/test.mjs`.
+- `server/handler.mjs`: השרת, ב-Cloudflare Workers לפי `server/wrangler.toml`. המפתח נמצא רק שם, בתור Secret. בדיקות: `node server/test.mjs`.
 
 ## מילי, תצילי לי את הסמסטר
 - `semester/index.html`: המסך. תואר ראשון ברייכמן, תשפ״ז.
