@@ -491,16 +491,17 @@ function afterSend(){
 // ---------- upload: real reading of the form ----------
 // הכתובת של server/handler.mjs. ריק = השרת עוד לא באוויר, ואז משתמשים ב-Claude או בהזנה ידנית
 const READER_URL = ['127.0.0.1','localhost'].includes(location.hostname) ? 'http://127.0.0.1:8787/read-form' : '';
-const FAIL = { not_form:'זה לא נראה כמו טופס 3010.', unreadable:'לא הצלחתי לקרוא את הטופס. עוזר צילום ישר, קרוב ומואר.', no_periods:'לא מצאתי תאריכי שירות בטופס.', rate_limited:'יש עכשיו הרבה בקשות. אפשר לנסות שוב בעוד כמה דקות.', too_big:'התמונה גדולה מדי.' };
+const FAIL = { no_reader:'קריאת צילומים עוד לא פתוחה באתר, והתמונה לא נשלחה לשום מקום.', not_form:'זה לא נראה כמו טופס 3010.', unreadable:'לא הצלחתי לקרוא את הטופס. עוזר צילום ישר, קרוב ומואר.', no_periods:'לא מצאתי תאריכי שירות בטופס.', rate_limited:'יש עכשיו הרבה בקשות. אפשר לנסות שוב בעוד כמה דקות.', too_big:'התמונה גדולה מדי.' };
 async function failed(code){
   pose('peek', 'ננסה אחרת');
-  await mili(`<p>${FAIL[code]||'הקריאה לא עובדת כרגע.'} אפשר לנסות צילום אחר או להזין את התאריכים ידנית.</p>`);
+  await mili(`<p>${FAIL[code]||'הקריאה לא עובדת כרגע.'} ${code==='no_reader'?'אפשר':'אפשר לנסות צילום אחר או'} להזין את התאריכים ידנית.</p>`);
   chips([['✏️ להזין תאריכים ידנית', manual, true], ['🧪 טופס לדוגמה', useSample]]);
 }
 // שלב ההשחרה: מה שמושחר נמחק מהתמונה כאן בדפדפן, לפני השליחה
 async function extract(file){
   me('📎 העליתי את טופס ה-3010');
   log.querySelectorAll('.chips,.mask').forEach(c=>c.remove());
+  if(!READER_URL && !(await getSample())) return failed('no_reader');
   if(file.type==='application/pdf' || /\.pdf$/i.test(file.name)){ await mili('<p>PDF אני עוד לא יודעת לקרוא. אפשר לצלם מסך של הטופס ולהעלות את התמונה, או להזין ידנית.</p>'); chips([['✏️ להזין תאריכים ידנית', manual, true]]); return; }
   if(file.size > 20*1024*1024) return failed('too_big');
   let bmp; try{ bmp = await createImageBitmap(file, {imageOrientation:'from-image'}); }catch(e){ return failed('unreadable'); }
