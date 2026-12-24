@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; worker-src 'self' blob:; connect-src 'self' blob: data: https://cdn.jsdelivr.net; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; form-action 'none'; base-uri 'none'">
+<title>מילי, תצילי לי את הסמסטר – מגיע לי</title>
+<meta name="description" content="סטודנטים במילואים: מילי מוצאת את ההתנגשויות בין השירות למבחנים, ובונה תוכנית לסמסטר לפי המתווה של רייכמן.">
+<link rel="icon" href="../mili-avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sand:#E6DEC6;--sand2:#F1ECDD;--paper:#FBF8F0;--ink:#2A3318;--mute:#5E5C42;--violet:#5B2E91;--violet2:#7448B0;--lilac:#EFE6FB;--plum:#2B1747;--ease:cubic-bezier(.32,.72,0,1)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--sand);color:var(--ink);font:17px/1.6 'Rubik',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.top .wrap{display:flex;align-items:center;gap:22px;padding-block:18px}
+.logo{text-decoration:none;font-size:31px;line-height:1;margin-inline-end:auto}
+.ml{white-space:nowrap;font-family:'Fredoka','Rubik',sans-serif;font-weight:600;letter-spacing:-.01em;color:var(--violet)}
+.ml span{display:inline-block}.ml .sp{width:.5em}
+.ml .o{animation:hide 3.6s ease-in-out 1.2s infinite}
+@keyframes hide{0%,58%,100%{opacity:1;filter:blur(0)}68%,82%{opacity:.22;filter:blur(4px)}}
+.top nav{display:flex;gap:20px;font-weight:600;font-size:16px}
+.top nav a{text-decoration:none;padding:8px 0}.top nav a:hover{color:var(--violet)}
+
+main .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:30px 60px;align-items:start;padding-block:30px 80px}
+.intro{position:sticky;top:24px}
+h1{font-weight:900;font-size:clamp(42px,5.6vw,74px);line-height:1.02;letter-spacing:-.02em}
+h1 span{color:var(--violet)}
+.lead{font-weight:500;font-size:clamp(18px,2vw,21px);line-height:1.5;margin-top:16px;max-width:27em}
+.mili{display:flex;align-items:center;gap:18px;margin-top:26px}
+.mili img{width:190px;height:190px;object-fit:contain;flex:none;filter:drop-shadow(0 16px 18px #2B174733)}
+.say{background:var(--violet);color:#fff;border-radius:20px 20px 20px 6px;padding:13px 18px;font-weight:600;line-height:1.45}
+.soon{margin-top:22px;border-inline-start:4px solid var(--violet);padding-inline-start:14px;font-weight:600;max-width:30em}
+
+/* the receipt */
+.slip{background:var(--paper);padding:30px 30px 46px;filter:drop-shadow(0 24px 26px #2A331833);
+--z:12px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%}
+.shade{filter:drop-shadow(0 22px 24px #2A331838)}
+.slip h2{font-size:26px;line-height:1.2;font-weight:800}
+.cut{border:0;border-top:2px dashed #2A331840;margin:24px 0}
+form.pay{display:grid;gap:16px;margin-top:18px}
+.f{display:grid;gap:6px;font-weight:600}
+.f input{width:100%;min-height:52px;border:2px solid #2A331833;border-radius:14px;background:#fff;padding:0 14px;font-weight:600;font-size:18px}
+.f input[aria-invalid=true]{border-color:var(--violet)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.photo{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;margin-top:18px;border:2px dashed #5B2E9188;border-radius:16px;color:var(--violet);font-weight:700;cursor:pointer;text-align:center;padding:6px 14px;transition:background-color .25s var(--ease)}
+.photo:hover{background:var(--lilac)}.photo:focus-within{outline:3px solid var(--violet);outline-offset:3px}
+.photo svg{flex:none}
+.priv{font-size:15px;color:var(--mute);margin-top:8px}
+.stat{font-weight:600;color:var(--violet);margin-top:10px}
+.err{font-weight:600;color:var(--violet)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;border:0;border-radius:999px;background:var(--violet);color:#fff;font-weight:700;padding:8px 26px;text-decoration:none;text-align:center;transition:background-color .25s var(--ease),transform .4s var(--ease)}
+.btn:hover{background:var(--violet2)}.btn:active{transform:scale(.98)}
+.link{border:0;background:none;padding:10px 0;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-align:start}
+.opts{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.pill{min-height:50px;padding:6px 20px;border-radius:999px;border:2px solid #2A331833;background:#fff;font-weight:600;transition:border-color .25s var(--ease),background-color .25s var(--ease)}
+.pill:hover{border-color:var(--violet);background:var(--lilac)}
+.q h2:focus{outline:0}
+.help{color:var(--mute);font-size:15px;margin-top:8px}
+.num{display:flex;gap:10px;margin-top:16px}.num input{width:130px;min-height:52px;border:2px solid #2A331833;border-radius:14px;background:#fff;padding:0 14px;font-weight:700;font-size:20px}
+.crumb{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:space-between;align-items:center;font-size:15px;font-weight:600;color:var(--mute)}
+.verdict{font-weight:700;color:var(--violet);font-size:18px}
+.sum{font-weight:900;font-size:clamp(44px,8vw,62px);line-height:1.05;letter-spacing:-.02em}
+.why{margin-top:6px}
+.dead{background:var(--lilac);border-radius:16px;padding:13px 17px;margin-top:18px;font-weight:600;line-height:1.45}
+.slip h3{font-size:18px;font-weight:700;margin-top:22px}
+.slip ul{padding-inline-start:20px;margin-top:6px}.slip li{margin-top:4px}
+.acts{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:22px}
+.route{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;border-top:1px solid #2A331822}
+.route b:last-of-type{color:var(--violet)}.route span{grid-column:1/-1;font-size:15px;color:var(--mute)}
+.src{font-size:15px;color:var(--mute);margin-top:20px}
+.done{margin-top:34px;grid-column:2}
+.done h2{font-size:22px}.done li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid #2A331833}.done ul{list-style:none;padding:0;margin-top:8px}
+footer{padding:0 0 40px;font-size:15px;color:var(--mute)}
+@media(max-width:940px){main .wrap{grid-template-columns:minmax(0,1fr);gap:26px;padding-block:14px 50px}.intro{position:static}.done{grid-column:1;margin-top:10px}.mili img{width:110px;height:110px}.mili{margin-top:16px}}
+@media(max-width:640px){.top .wrap{gap:14px;padding-block:14px}.logo{font-size:25px}.top nav{gap:14px;font-size:15px}h1{font-size:43px}.slip{padding:24px 18px 42px}.acts .btn{width:100%}}
+@media(max-width:380px){.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+main .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px 50px}
+#out{overflow-wrap:anywhere}
+main.res .wrap{grid-template-columns:minmax(0,1fr)}main.res .intro{display:none}
+.step+.step{margin-top:30px;padding-top:26px;border-top:2px dashed #2A331840}
+.step h2 small{display:block;font-size:15px;font-weight:500;color:var(--mute);margin-top:4px}
+.seg{display:flex;gap:8px;margin-top:14px}.seg label{flex:1}.seg span{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;border:2px solid #2A331833;background:#fff;font-weight:600;cursor:pointer}
+.seg input:checked+span{border-color:var(--violet);background:var(--lilac);color:var(--violet)}.seg input:focus-visible+span{outline:3px solid var(--violet);outline-offset:3px}
+.row{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;margin-top:12px}
+.course{background:#fff;border-radius:18px;padding:14px 16px 10px;margin-top:12px;box-shadow:0 0 0 1px #2A331818}
+.course .c1{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:10px}.course .c2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.course .f,.row .f,.more .f{font-size:15px;gap:4px}.course .f input,.row .f input,.more .f input{min-height:46px;font-size:16px;padding:0 10px;border-width:1px}
+.course details,.more{margin-top:8px}summary{cursor:pointer;font-weight:600;padding:9px 0;color:var(--violet)}
+.rm{border:0;background:none;color:var(--mute);text-decoration:underline;font-size:15px;min-height:44px;padding:0 4px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:500;font-size:16px;cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--violet);flex:none}
+textarea{width:100%;min-height:110px;border:1px solid #2A331833;border-radius:14px;background:#fff;padding:10px 12px;font:inherit;font-size:16px;color:inherit;margin-top:6px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.tools .photo{margin:0;min-height:52px}
+.ghost{min-height:48px;border-radius:999px;border:2px solid #2A331833;background:#fff;font-weight:600;padding:6px 20px}.ghost:hover{border-color:var(--violet)}
+.slip .btn.go{width:100%;margin-top:22px;min-height:58px;font-size:19px}
+/* result */
+.top3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px;margin-top:20px}.top3>div{border-top:4px solid var(--violet);padding-top:12px}
+.big{font-weight:900;font-size:clamp(36px,5vw,58px);line-height:1.05;letter-spacing:-.02em;display:block}.top3 p{font-size:16px;color:var(--mute);margin-top:4px}
+.sec{margin-top:38px}.slip .sec h3{font-size:23px;font-weight:800;margin:0}
+.line{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:6px 18px;align-items:center;padding:14px 0;border-top:1px solid #2A331822}
+.line b{font-weight:700}.track{position:relative;height:42px;background:#2A33180d;border-radius:12px;overflow:hidden}
+.srv{position:absolute;top:0;bottom:0;background:#2A331833}.pt{position:absolute;top:50%;width:30px;height:30px;margin-inline-start:-15px;margin-top:-15px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;background:var(--violet);color:#fff;animation:pop .5s var(--ease) both}
+.pt.x{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);text-decoration:line-through}
+.line ul{grid-column:2;list-style:none;padding:0;margin:0}.line li{margin:2px 0 0}.line .by{color:var(--violet);font-weight:600}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--mute);margin:8px 0 12px}.leg i{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-inline-end:6px;background:var(--violet)}.leg i.s{border-radius:4px;background:#2A331833}.leg i.x{background:none;box-shadow:inset 0 0 0 2px var(--ink)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}.dates{list-style:none;padding:0!important}.dates li{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:9px 0;border-top:1px solid #2A331822;margin:0}.dates b{color:var(--violet)}
+.letter{white-space:pre-wrap;background:#fff;border-radius:16px;padding:16px 18px;margin-top:12px;font-size:16px;box-shadow:0 0 0 1px #2A331818;outline-offset:2px}
+@keyframes pop{from{transform:scale(0)}}
+@media(max-width:940px){main .wrap{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:1fr}}
+@media(max-width:640px){.tools{grid-template-columns:1fr}.top3{grid-template-columns:1fr;gap:18px}.line{grid-template-columns:1fr}.line ul{grid-column:1}.row{grid-template-columns:1fr 1fr}.row .rm{grid-column:1/-1;justify-self:start;min-height:36px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<a class="logo" href="../index.html" aria-label="מגיע לי, לדף הבית"><span class="ml" aria-hidden="true"><span>מ</span><span class="o">ג</span><span>י</span><span class="o">ע</span><span class="sp"></span><span>ל</span><span>י</span></span></a>
+<nav aria-label="ניווט"><a href="../benefits/index.html">הטבות</a><a href="../mvp/index.html">מילי</a></nav>
+</div></div>
+
+<main id="main"><div class="wrap">
+<div class="intro">
+<h1>מילי, תצילי לי<br><span>את הסמסטר</span></h1>
+<p class="lead">צו באמצע הלימודים? נותנים למילי את תאריכי השירות ואת לוח המבחנים, ומקבלים תוכנית: לאיזה מועד לגשת, מה לבקש ועד מתי.</p>
+<div class="mili"><img id="pic" src="../mili/cal.webp" alt="מילי, קצינת הת״ש האישית שלי"><p class="say" id="say" aria-live="polite">מתי המילואים, ומתי המבחנים?</p></div>
+<p class="soon">לתואר ראשון באוניברסיטת רייכמן, תשפ״ז. בבית הספר לרפואה יש מתווה נפרד.</p>
+</div>
+<div class="shade"><section class="slip" id="slip" aria-label="תוכנית לסמסטר">
+<form id="form" novalidate>
+<div class="step"><h2>מתי השירות?<small>גם תאריכים עתידיים לפי הצו</small></h2>
+<div class="seg" role="radiogroup" aria-label="סמסטר"><label><input class="sr" type="radio" name="sem" value="a" checked><span>סמסטר א׳</span></label><label><input class="sr" type="radio" name="sem" value="b"><span>סמסטר ב׳</span></label></div>
+<label class="photo"><input class="sr" type="file" id="f3010" accept="image/*"><span>להעלות צילום של טופס 3010</span></label>
+<div id="periods"></div><button class="link" type="button" id="addP">עוד תקופת שירות</button></div>
+<div class="step"><h2>אילו קורסים ומבחנים?<small>אפשר לצלם את לוח המבחנים, להדביק אותו, או למלא ידנית</small></h2>
+<div class="tools"><label class="photo"><input class="sr" type="file" id="fex" accept="image/*"><span>לצלם לוח מבחנים</span></label><button class="ghost" type="button" id="paste">להדביק טקסט</button></div>
+<div id="pbox" hidden><label class="f" style="margin-top:12px">שורה לכל קורס: שם, נ״ז ותאריכי המועדים<textarea id="ptxt" placeholder="סטטיסטיקה 4 נ״ז 01/02/2027 25/02/2027"></textarea></label><button class="ghost" type="button" id="pgo">להוסיף לרשימה</button></div>
+<div id="courses"></div><button class="link" type="button" id="addC">עוד קורס</button></div>
+<details class="more step"><summary>פרטים שמדייקים את התוכנית</summary>
+<label class="chk"><input type="checkbox" id="cs">אני במדעי המחשב</label>
+<label class="chk"><input type="checkbox" id="long">שירות ייעודי קדמי של 300 ימים ומעלה מאז אוקטובר 2023, במהלך הלימודים</label>
+<div class="c2 two" style="margin-top:8px"><label class="f">הממוצע שלי עד עכשיו<input inputmode="decimal" id="avg"></label><label class="f">כמה נ״ז נכללות בו<input inputmode="decimal" id="avgC"></label>
+<label class="f">קורסים שכבר הומרו ל״עובר״<input inputmode="numeric" id="usedN"></label><label class="f">וכמה נ״ז היו בהם<input inputmode="decimal" id="usedC"></label>
+<label class="f">כמה נ״ז בכל התואר<input inputmode="numeric" id="deg"></label></div></details>
+<p class="stat" id="stat" role="status" hidden></p><p class="err" id="err" role="alert" hidden></p>
+<button class="btn go" type="submit">מילי, תבני לי תוכנית</button>
+<p class="priv">הכול מחושב במכשיר שלך. שום דבר לא נשלח ולא נשמר.</p>
+</form>
+<div id="out" hidden></div>
+</section></div>
+</div></main>
+<footer><div class="wrap">מילי מחשבת לפי מתווה המילואים של רייכמן לתשפ״ז ולפי תקנון הלימודים, כפי שנבדקו ב-24/12/2026. ההחלטה הסופית היא של האוניברסיטה.</div></footer>
+<script src="../data/reichman-2027.js"></script>
+<script src="../calculator/semester.js"></script>
+<script src="../calculator/form-reader.js"></script>
+<script src="../calculator/ocr.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), R = REICHMAN_2027, HE = {a:'א׳', b:'ב׳', c:'ג׳'};
+const today = new Date().toLocaleDateString('en-CA', {timeZone:'Asia/Jerusalem'}), day = s => s.split('-').reverse().map(Number).join('/'), short = s => day(s).replace(/\/\d+$/, '');
+function el(tag, props = {}, ...kids){ const {style, ...p} = props, n = Object.assign(document.createElement(tag), p); if(style) for(const k in style) n.style[k] = style[k]; n.append(...kids.flat().filter(k => k != null && k !== false)); return n; }
+const btn = (t, cls, fn) => el('button', {type:'button', className:cls, textContent:t, onclick:fn});
+const mili = (p, line) => { $('pic').src = `../mili/${p}.webp`; $('say').textContent = line; };
+const stat = t => { $('stat').hidden = !t; $('stat').textContent = t || ''; };
+let P = [{from:'', to:''}], C = [{}, {}, {}];
+const input = (label, o, k, type = 'text', extra = {}) => el('label', {className:'f'}, label, el('input', {type, value:o[k] ?? '', autocomplete:'off', oninput:e => { o[k] = e.target.value; }, ...extra}));
+function drawP(){ $('periods').replaceChildren(...P.map((p, i) => el('div', {className:'row'}, input('מתאריך', p, 'from', 'date'), input('עד, כולל', p, 'to', 'date'), P.length > 1 && btn('להסיר', 'rm', () => { P.splice(i, 1); drawP(); })))); }
+function drawC(){ $('courses').replaceChildren(...C.map((c, i) => el('div', {className:'course'},
+  el('div', {className:'c1'}, input('שם הקורס', c, 'name', 'text', {maxLength:60}), input('נ״ז', c, 'credits', 'text', {inputMode:'decimal'})),
+  el('div', {className:'c2'}, input('מועד א׳', c, 'a', 'date'), input('מועד ב׳', c, 'b', 'date')),
+  el('details', {open:!!(c.c || c.due || c.grade)}, el('summary', {textContent:'ציון, מטלה ומועד ג׳'}), el('div', {className:'c2'}, input('ציון סופי, אם יש', c, 'grade', 'text', {inputMode:'decimal'}), input('הגשת מטלה', c, 'due', 'date'), input('מועד ג׳', c, 'c', 'date')),
+    el('label', {className:'chk'}, el('input', {type:'checkbox', checked:!!c.locked, onchange:e => { c.locked = e.target.checked; }}), 'חייבים ציון מספרי בקורס הזה, למשל לרישוי מקצועי')),
+  btn('להסיר', 'rm', () => { C.splice(i, 1); if(!C.length) C.push({}); drawC(); })))); }
+drawP(); drawC();
+$('addP').onclick = () => { P.push({from:'', to:''}); drawP(); $('periods').lastElementChild.querySelector('input').focus(); };
+$('addC').onclick = () => { if(C.length >= 16) return stat('אפשר עד 16 קורסים.'); C.push({}); drawC(); $('courses').lastElementChild.querySelector('input').focus(); };
+$('paste').onclick = () => { $('pbox').hidden = !$('pbox').hidden; if(!$('pbox').hidden) $('ptxt').focus(); };
+const used = c => c.name || c.a || c.b || c.grade;
+function addCourses(list, from){ if(!list.length){ stat('לא מצאתי שורות עם שם קורס ותאריך. אפשר למלא ידנית.'); return; } C = [...C.filter(used), ...list.map(c => ({...c, credits:c.credits ?? ''}))].slice(0, 16); drawC(); stat(`הוספתי ${list.length} קורסים ${from}. חשוב להשוות כל שורה ללוח המקורי.`); mili('form', 'זה מה שראיתי. נכון?'); }
+$('pgo').onclick = () => { addCourses(Semester.parseSchedule($('ptxt').value), 'מהטקסט'); };
+async function photo(input, fn){ const f = input.files[0]; input.value = ''; if(!f) return; if(!f.type.startsWith('image/')) return stat('אני יודעת לקרוא תמונות. אפשר לצלם מסך.'); stat('קוראת את התמונה. בפעם הראשונה זה יכול לקחת כחצי דקה.'); mili('form', 'קוראת…'); try{ fn(await Ocr.read(f, {table:true})); }catch(e){ console.warn('reader:', e && e.message); stat('הקריאה לא עבדה כרגע. אפשר למלא ידנית.'); mili('peek', 'אפשר גם למלא ידנית.'); } }
+$('f3010').onchange = e => photo(e.target, r => { const x = FormReader.fromPasses(r.passes, today); if(!x.ok){ stat('לא מצאתי תאריכי שירות בתמונה. אפשר למלא ידנית.'); mili('peek', 'אפשר גם למלא ידנית.'); return; } P = x.periods.map(p => ({from:p.from, to:p.to})); drawP(); stat(`מצאתי ${P.length === 1 ? 'תקופה אחת' : P.length + ' תקופות'}. חשוב להשוות לטופס.${x.warnings.includes('differ') ? ' שתי הקריאות לא הסכימו, אז כדאי לבדוק היטב.' : ''}`); mili('form', 'אלה התאריכים?'); });
+$('fex').onchange = e => photo(e.target, r => { const l = r.passes.map(p => Semester.parseSchedule(p.text)).sort((a, b) => b.length - a.length)[0]; addCourses(l, 'מהתמונה'); });
+const dec = v => { const s = String(v ?? '').trim(); return s === '' ? null : /^\d+(\.\d+)?$/.test(s) ? +s : NaN; };
+$('form').onsubmit = e => {
+  e.preventDefault(); let bad = null; const ps = P.filter(p => p.from || p.to), cs = C.filter(used);
+  const cours = cs.map(c => ({name:(c.name || '').trim(), credits:dec(c.credits), grade:dec(c.grade), a:c.a, b:c.b, c:c.c, due:c.due, locked:!!c.locked}));
+  const n = {avg:dec($('avg').value), avgCredits:dec($('avgC').value), usedCourses:dec($('usedN').value), usedCredits:dec($('usedC').value), degreeCredits:dec($('deg').value)};
+  if(!ps.length || ps.some(p => !p.from || !p.to)) bad = 'צריך תאריך התחלה וסיום לכל תקופת שירות.'; else if(ps.some(p => p.to < p.from)) bad = 'יש תקופה שמסתיימת לפני שהיא מתחילה.';
+  else if(!cours.length) bad = 'צריך לפחות קורס אחד.'; else if(cours.some(c => !c.name)) bad = 'חסר שם לאחד הקורסים.'; else if(cours.some(c => c.a && c.b && c.b <= c.a)) bad = 'מועד ב׳ צריך להיות אחרי מועד א׳.';
+  else if(cours.some(c => Number.isNaN(c.credits) || c.credits > 20 || c.grade !== null && !(c.credits > 0))) bad = 'צריך נ״ז במספרים לכל קורס שיש לו ציון.'; else if(cours.some(c => Number.isNaN(c.grade) || c.grade > 100)) bad = 'ציון צריך להיות מספר בין 0 ל-100.';
+  else if(Object.values(n).some(Number.isNaN) || n.avg > 100) bad = 'יש מספר לא תקין בפרטים הנוספים.'; else if((n.avg === null) !== (n.avgCredits === null)) bad = 'כדי לחשב ממוצע כולל צריך גם את הממוצע וגם את מספר הנ״ז.';
+  $('err').hidden = !bad; if(bad){ $('err').textContent = bad; return; }
+  const inp = {semester:new FormData($('form')).get('sem'), periods:ps, courses:cours.map(c => ({...c, credits:c.credits ?? 0, grade:c.grade ?? undefined})), cs:$('cs').checked, long300:$('long').checked, avg:n.avg ?? undefined, avgCredits:n.avgCredits ?? 0, usedCourses:n.usedCourses ?? 0, usedCredits:n.usedCredits ?? 0, degreeCredits:n.degreeCredits ?? 0};
+  try{ result(Semester.plan(inp, R, today), inp); }catch(x){ console.error(x); $('err').hidden = false; $('err').textContent = 'אחד התאריכים לא תקין. כדאי לבדוק שוב.'; }
+};
+function track(c, runs, lo, hi){ const at = s => (Date.parse(s) / 864e5 - lo) / (hi - lo) * 100, t = el('div', {className:'track'});
+  t.setAttribute('role', 'img'); t.setAttribute('aria-label', c.exam.dates.map(d => `מועד ${HE[d.moed]} ${day(d.date)}${d.blocked ? ', מתנגש עם השירות' : ', פנוי'}`).join('. '));
+  for(const r of runs){ const a = Math.max(0, (r.f - lo) / (hi - lo) * 100), b = Math.min(100, (r.t + 1 - lo) / (hi - lo) * 100); if(b > a) t.append(el('span', {className:'srv', style:{insetInlineStart:a + '%', width:b - a + '%'}})); }
+  c.exam.dates.forEach((d, i) => t.append(el('span', {className:'pt' + (d.blocked ? ' x' : ''), textContent:HE[d.moed][0], title:day(d.date), style:{insetInlineStart:at(d.date) + '%', animationDelay:.2 + i * .15 + 's'}}))); return t; }
+function letter(p, inp){ const x = [], pr = p.runs.map(r => `${day(new Date(r.f * 864e5).toISOString().slice(0, 10))}–${day(new Date(r.t * 864e5).toISOString().slice(0, 10))}`).join(', ');
+  for(const c of p.courses){ const hit = c.exam.dates.filter(d => d.blocked); if(c.exam.status === 'special') x.push(`מועד מיוחד בקורס ${c.name}. המועדים ${hit.map(d => day(d.date)).join(' ו-')} נופלים על השירות או סמוך אליו.`); else if(c.exam.status === 'moved') x.push(`לרשום שמועד ${HE[hit[0].moed]} בקורס ${c.name}, ${day(hit[0].date)}, נופל על השירות או סמוך אליו. אבקש לשמור לי זכאות למועד מיוחד.`); if(c.work && c.work.status !== 'ok') x.push(`${c.work.status === 'exempt' ? 'פטור מהמטלה' : 'דחייה של המטלה'} בקורס ${c.name}, שמועד הגשתה ${day(c.work.date)}.`); }
+  if(p.convert && p.convert.pick.length) x.push(`המרת הציון ל״עובר״ בקורסים: ${p.convert.pick.join(', ')}.`);
+  if(!x.length) x.push('לבדוק אילו התאמות מגיעות לי לפי מתווה המילואים.');
+  return `שלום רב,\n\nאני בתואר ראשון, ומשרת/ת במילואים בתאריכים ${pr}: ${p.days} ימים ב${R.semesters[inp.semester].title}${p.group ? `. לפי מתווה תשפ״ז נראה שזו קבוצת זכאות ${p.group}` : ''}.\n\nאבקש:\n${x.map((t, i) => `${i + 1}. ${t}`).join('\n')}\n\nמצורף אישור שירות (טופס 3010, או צו קריאה אם השירות עוד לא הסתיים).\n\nתודה,\n[שם מלא]`; }
+function calendar(p){ const e = s => s.replace(/[\\;,]/g, '\\$&'), ymd = s => s.replace(/-/g, ''), ev = [...p.deadlines.map(d => ({date:d.date, t:d.text})), ...p.courses.flatMap(c => c.exam.dates.filter(d => !d.blocked).map(d => ({date:d.date, t:`${c.name}, מועד ${HE[d.moed]}`})))];
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//magia-li//he', ...ev.flatMap((x, i) => ['BEGIN:VEVENT', `UID:sem-${i}-${Date.now()}@magia-li`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`, `DTSTART;VALUE=DATE:${ymd(x.date)}`, `DTEND;VALUE=DATE:${ymd(Semester.add(x.date, 1))}`, `SUMMARY:${e(x.t)}`, 'END:VEVENT']), 'END:VCALENDAR'].join('\r\n');
+  const u = URL.createObjectURL(new Blob([ics], {type:'text/calendar'})); el('a', {href:u, download:'magia-li-semester.ics'}).click(); setTimeout(() => URL.revokeObjectURL(u), 5000); }
+function result(p, inp){
+  const all = p.courses.flatMap(c => c.exam.dates.map(d => Date.parse(d.date) / 864e5)), lo = Math.min(...all, ...p.runs.map(r => r.f)) - 4, hi = Math.max(...all, ...p.runs.map(r => r.t)) + 5, v = p.convert, ex = p.courses.filter(c => c.exam.dates.length || c.work);
+  const txt = el('div', {className:'letter', contentEditable:'true', textContent:letter(p, inp)}); txt.setAttribute('role', 'textbox'); txt.setAttribute('aria-multiline', 'true'); txt.setAttribute('aria-label', 'טקסט הבקשה, אפשר לערוך');
+  const copy = btn('להעתיק את הבקשה', 'btn', async () => { try{ await navigator.clipboard.writeText(txt.innerText); copy.textContent = 'הועתק ✓'; }catch{ copy.textContent = 'אפשר לסמן ולהעתיק ידנית'; } });
+  const h = el('h2', {textContent:p.clashes ? (p.clashes === 1 ? 'מצאתי התנגשות אחת. זו התוכנית:' : `מצאתי ${p.clashes} התנגשויות. זו התוכנית:`) : 'אין התנגשויות. זה מה שמגיע לך:', tabIndex:-1});
+  $('out').replaceChildren(...[h,
+    el('div', {className:'top3'},
+      el('div', {}, el('b', {className:'big', textContent:p.group ? `קבוצה ${p.group}` : 'בלי קבוצה'}), el('p', {textContent:p.why + '.' + (p.next ? ` עוד ${p.next.days === 1 ? 'יום אחד' : p.next.days + ' ימים'} בסמסטר, ומגיעים לקבוצה ${p.next.group}.` : '')})),
+      v && v.pick.length ? el('div', {}, el('b', {className:'big', textContent:v.after}), el('p', {textContent:`${v.whole ? 'הממוצע הכולל' : 'ממוצע הקורסים שהזנת'} אחרי ההמרה, במקום ${v.before}.`})) : el('div', {}, el('b', {className:'big', textContent:p.courses.filter(c => c.exam.special).length}), el('p', {textContent:'קורסים שמגיע בהם מועד מיוחד, כי שני המועדים מתנגשים.'})),
+      el('div', {}, el('b', {className:'big', textContent:p.deadlines.length ? short(p.deadlines[0].date) : 'אין'}), el('p', {textContent:p.deadlines.length ? `המועד הראשון: ${p.deadlines[0].text}.` : 'בקשות עם מועד אחרון.'}))),
+    ex.length && el('div', {className:'sec'}, el('h3', {textContent:'לאיזה מועד לגשת'}), el('div', {className:'leg'}, el('span', {}, el('i', {className:'s'}), 'שירות'), el('span', {}, el('i'), 'מועד פנוי'), el('span', {}, el('i', {className:'x'}), 'מתנגש')),
+      ex.map(c => el('div', {className:'line'}, el('b', {textContent:c.name}), c.exam.dates.length ? track(c, p.runs, lo, hi) : el('span'), el('ul', {}, c.exam.dates.length > 0 && el('li', {textContent:c.exam.dates.map(d => `${HE[d.moed]} ${short(d.date)}${d.blocked === 'after' ? ' (סמוך לשחרור)' : ''}`).join(' · ')}), (c.exam.acts.length ? c.exam.acts : c.exam.dates.length ? ['אין התנגשות.'] : []).map(t => el('li', {textContent:t})), c.work && c.work.status !== 'ok' && el('li', {textContent:`מטלה ב-${short(c.work.date)}: ${c.work.text}`}), c.exam.by && el('li', {className:'by', textContent:`לבקש עד ${day(c.exam.by)}`}))))),
+    v && el('div', {className:'sec'}, el('h3', {textContent:'מה להפוך ל״עובר״'}), el('p', {className:'why', textContent:v.pick.length ? `הכי משתלם: ${v.pick.join(', ')}. הממוצע עולה מ-${v.before} ל-${v.after}.` : v.quota ? 'כרגע לא כדאי להמיר. אף צירוף מותר לא מעלה את הממוצע.' : inp.usedCourses >= R.pass.degree_max ? 'ניצלת את כל ההמרות שמותרות בתואר.' : 'ההמרה פתוחה מקבוצה 2 ומעלה.'}), v.pick.length > 0 && el('p', {className:'help', textContent:`עודף ציוני ״עובר״ עלול להיראות פחות טוב למעסיקים ולתואר שני, אז כדאי לשקול.${v.room === null ? ' לא הזנת כמה נ״ז בתואר, אז צריך לוודא שההמרות לא עוברות 10% מהן.' : ''}`})),
+    el('div', {className:'cols'},
+      p.deadlines.length > 0 && el('div', {className:'sec'}, el('h3', {textContent:'עד מתי לבקש'}), el('ul', {className:'dates'}, p.deadlines.map(d => el('li', {}, el('b', {textContent:day(d.date)}), el('span', {textContent:d.text}))))),
+      p.study.some(s => s.days) && el('div', {className:'sec'}, el('h3', {textContent:'איך להתכונן אחרי החזרה'}), el('ul', {className:'dates'}, p.study.filter(s => s.days).map(s => el('li', {}, el('b', {textContent:`${short(s.from)}–${short(s.to)}`}), el('span', {textContent:`${s.name}: ${s.days === 1 ? 'יום אחד' : s.days + ' ימים'} עד מועד ${HE[s.moed]}`})))))),
+    el('div', {className:'sec'}, el('h3', {textContent:'הבקשה שלי, מוכנה'}), el('p', {className:'help', textContent:'שולחים לרכזת המסלול דרך המרכז האישי.'}), txt, el('div', {className:'acts'}, copy, btn('לשמור הכול ביומן', 'ghost', () => calendar(p)))),
+    el('div', {className:'sec'}, el('h3', {textContent:'עוד דברים שמגיעים לך'}), el('ul', {}, p.rights.map(t => el('li', {textContent:t})))),
+    el('p', {className:'src'}, el('a', {href:R.outline, target:'_blank', rel:'noopener', textContent:'מתווה המילואים של רייכמן'}), ' · ', el('a', {href:R.regulations, target:'_blank', rel:'noopener', textContent:'תקנון הלימודים'}), ...(inp.cs ? [' · ', el('a', {href:R.cs, target:'_blank', rel:'noopener', textContent:'מדעי המחשב'})] : []), ` · נבדק ב-${day(R.checked_at)}`),
+    btn('לשנות פרטים', 'link', () => { $('out').hidden = true; $('form').hidden = false; $('main').classList.remove('res'); scrollTo(0, 0); })].flat().filter(x => x instanceof Node));
+  $('form').hidden = true; $('out').hidden = false; $('main').classList.add('res'); scrollTo(0, 0); h.focus({preventScroll:true});
+}
+}
+</script>
+</body>
+</html>

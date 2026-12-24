@@ -25,6 +25,11 @@ await t('אזהרות: ימים, חפיפה, ספק, עתיד, תאריך לא �
 await t('פלט פגום לא עובר', () => {
   for (const x of [null, 'x', [], {}, { ok: 'true' }, { ok: true }, { ok: true, periods: [] }, { ok: true, periods: ['x', null] }]) assert.strictEqual(F.clean(x, T).ok, false);
 });
+await t('קריאת טקסט מהטופס: רק תאריכים, גם בסדר הפוך', () => {
+  const x = F.fromText('אישור ימי שירות מילואים )3010(\nשם: ישראלה\n20/02/2026 01/02/2026\n‏10/05/2026 26/05/2026 | צו 8\nהונפק 01/12/2026', [{ text: '26/05/2026', confidence: 40 }], T);
+  assert.deepStrictEqual(x.periods, [{ from: '2026-02-01', to: '2026-02-20', tzav8: null }, { from: '2026-05-10', to: '2026-05-26', tzav8: true }]); assert.deepStrictEqual(x.warnings, ['unsure']); assert(!JSON.stringify(x).includes('ישראלה'));
+  assert.strictEqual(F.fromText('קבלה\nקפה 14', [], T).code, 'not_form'); assert.strictEqual(F.fromText('טופס 3010', [], T).code, 'no_periods');
+});
 await t('שרת: הצלחה, והמפתח לא דולף', async () => {
   const r = await send(); assert.strictEqual(r.status, 200); assert.strictEqual(r.body.periods.length, 1);
   assert.strictEqual(r.sent.o.headers['X-API-Key'], 'SECRET'); assert(!JSON.stringify([r.body, [...r.headers]]).includes('SECRET'));
@@ -44,4 +49,19 @@ await t('שרת: מקור זר, סוג קובץ, גודל, שיטה והרצה �
   assert.strictEqual((await send({ env: { ALLOWED_ORIGINS: 'https://ok.example' } })).status, 503);
 });
 await t('שרת: הגבלת קצב', async () => { let last; for (let i = 0; i < 11; i++) last = await send(); assert.strictEqual(last.status, 429); });
+const chatSend = (body, output, e = {}) => { let sent; clock += 1e9; return handle(new Request('https://s/chat', { method: 'POST', headers: { origin: 'https://ok.example' }, body: JSON.stringify(body), duplex: 'half' }), { ...env, KOTAMA_CHAT_AGENT: 'mili', ...e }, { ip: '1', now: Date.parse('2026-12-24') + (clock % 1e7), fetchImpl: async (u, o) => { sent = { u, o }; if (output instanceof Error) throw output; return Response.json({ status: 'completed', output }); } }).then(async r => ({ status: r.status, body: await r.json(), sent })); };
+await t('צ׳אט: תשובה מאומתת עוברת, והסוכן מקבל רק עובדות', async () => {
+  const r = await chatSend({ question: 'איך מקבלים שובר נופש? ת.ז 123456789', profile: { days: 47, tier: 'a', name: 'ישראל' } }, { answer: 'שובר נופש מגיע מ-45 ימים.', used: ['vacation'] });
+  assert.strictEqual(r.body.by, 'kotama'); assert(r.sent.u.includes('/agents/mili/run')); assert(!/123456789|ישראל"/.test(r.sent.o.body)); assert(!JSON.stringify(r.body).includes('SECRET'));
+});
+await t('צ׳אט: מספר מומצא, תקלה או שרת בלי מפתח חוזרים לתשובה מהכללים', async () => {
+  const q = { question: 'איך מקבלים שובר נופש' };
+  assert.deepStrictEqual((await chatSend(q, { answer: 'מגיע לך 9999 שקל', used: ['vacation'] })).body, { ok: true, by: 'rules', why: 'check_number', code: 'facts', used: ['vacation'] });
+  assert.strictEqual((await chatSend(q, new Error('x'))).body.why, 'offline'); const no = await chatSend(q, {}, { KOTAMA_CHAT_AGENT: '' }); assert.strictEqual(no.body.by, 'rules'); assert.strictEqual(no.sent, undefined);
+});
+await t('צ׳אט: מצוקה ושאלה זרה לא נשלחות ל-AI, וקלט פגום נדחה', async () => {
+  const c = await chatSend({ question: 'אני לא רוצה לחיות' }, {}); assert.strictEqual(c.body.code, 'crisis'); assert.strictEqual(c.sent, undefined);
+  const u = await chatSend({ question: 'ספר לי בדיחה' }, {}); assert.strictEqual(u.body.code, 'unknown'); assert.strictEqual(u.sent, undefined);
+  assert.strictEqual((await chatSend({}, {})).status, 400); assert.strictEqual((await chatSend({ question: 'x'.repeat(9000) }, {})).status, 413);
+});
 console.log(`\n${n} קבוצות בדיקה עברו`);

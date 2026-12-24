@@ -1,0 +1,28 @@
+// הרצה: node chat/test.js
+const assert = require('node:assert'), K = require('./knowledge.js'); require('../data/benefits.js');
+const src = { rules: require('../data/rules-2026.js'), refunds: require('../data/refunds-2026.js'), benefits: globalThis.BENEFITS_DB, calc: require('../calculator/engine.js'), extra: require('../data/reichman-2027.js').facts };
+const docs = K.build(src, null, '2026-12-24'), me = K.build(src, { days: 47, tier: 'a', combat: true, childrenAges: [3] }, '2026-12-24');
+let n = 0; const t = (name, f) => { f(); n++; console.log('✓ ' + name); }, top = q => (K.find(q, null, docs)[0] || {}).id;
+t('שאלות נפוצות מגיעות לעובדה הנכונה', () => {
+  for (const [q, id] of Object.entries({ 'מה זה תגמול מיוחד?': 'special', 'יש החזר על בייביסיטר?': 'refund-babysitter', 'הכלב שלי היה בפנסיון': 'refund-pets', 'איך מקבלים שובר נופש': 'vacation', 'יש הנחה במלונות?': 'benefit-isrotel_miluim',
+    'פיטרו אותי בזמן מילואים': 'benefit-state-legal', 'הנחה בארנונה': 'benefit-state-arnona', 'מתי נכנס התגמול הנוסף': 'additional', 'טיפול פסיכולוגי': 'refund-mental', 'כמה נקודות זיכוי מקבלים': 'tax', 'נולד לי תינוק': 'birth',
+    'עד מתי מגישים קבלות מ-2024': 'deadlines', 'אני עצמאי, כמה ביטוח לאומי משלם': 'salary', 'ביטלתי טיסה בגלל צו 8': 'refund-trip', 'מה הגג של הארנק הדיגיטלי': 'fighter', 'נשבר לי הטלפון במילואים': 'refund-gear', 'כניסה למוזיאון': 'benefit-tamuseum_miluim' })) assert.strictEqual(top(q), id, q);
+});
+t('שאלות של סטודנטים ברייכמן', () => { for (const [q, id] of Object.entries({ 'פספסתי מבחן בגלל המילואים': 'exam', 'מגיע לי מועד מיוחד?': 'exam', 'אפשר להמיר ציון לעובר?': 'pass', 'לא הספקתי להגיש מטלה': 'work', 'באיזו קבוצת זכאות אני ברייכמן': 'groups', 'פטור מנקודות זכות': 'exempt' })) assert.strictEqual(top(q), 'runi-' + id, q + ' → ' + top(q)); });
+t('מה שלא במאגר: מילי אומרת שאינה יודעת', () => { for (const q of ['מה מזג האוויר', 'ספר לי בדיחה', 'יש הנחה לסלולר?', 'מי ראש הממשלה', '???']) assert.strictEqual(K.direct(q, K.find(q, null, docs), false).code, 'unknown', q); });
+t('"כמה מגיע לי": בלי ימים מבקשים ימים, ועם ימים מחזירים את החישוב', () => {
+  assert.strictEqual(K.direct('כמה מגיע לי?', K.find('כמה מגיע לי?', null, docs), false).code, 'need_days');
+  const f = K.find('כמה מגיע לי?', null, me); assert.strictEqual(f[0].id, 'mine'); assert(f[0].text.includes('11,026') || f[0].text.includes('11026'));
+});
+t('שאלת המשך נשענת על השאלה הקודמת', () => assert.strictEqual(K.find('ומה צריך לצרף?', 'יש החזר על בייביסיטר?', docs)[0].id, 'refund-babysitter'));
+t('מצוקה: תמיד קווי עזרה, בלי AI', () => { for (const q of ['אני לא רוצה לחיות', 'חושב להתאבד']) assert.strictEqual(K.direct(q, K.find(q, null, docs), true).code, 'crisis'); assert(!K.crisis('יש החזר על בייביסיטר')); });
+t('בדיקת התשובה: מספר, קישור או מקור שלא נשלחו נדחים', () => {
+  const f = K.find('איך מקבלים שובר נופש', null, me), ok = a => K.verify({ answer: a, used: ['vacation'] }, f);
+  assert(ok('שובר נופש מגיע מ-45 ימים. לפי הפרטים שלך כ-3,055 ₪.').ok);
+  assert.strictEqual(ok('מגיע לך 9,999 ₪').why, 'number'); assert.strictEqual(ok('פרטים ב-https://evil.example').why, 'link');
+  assert.strictEqual(K.verify({ answer: 'כן', used: ['x'] }, f).why, 'used'); assert.strictEqual(K.verify({ answer: 'כן', used: [] }, f).why, 'used');
+  for (const x of [null, 'טקסט', {}, { answer: 5 }]) assert.strictEqual(K.verify(x, f).ok, false);
+});
+t('פרטים מזהים מוסתרים, ותאריכים וסכומים נשארים', () => { assert.strictEqual(K.mask('ת.ז 123456789 טל 050-1234567 a@b.co'), 'ת.ז [מספר] טל [מספר] [מייל]'); assert.strictEqual(K.mask('שילמתי 1,600 ב-2026-06-03'), 'שילמתי 1,600 ב-2026-06-03'); });
+t('לכל עובדה יש מקור, תאריך בדיקה וטקסט תקין', () => { for (const d of docs) { assert(/^https:/.test(d.source), d.id); assert(d.checked && d.text.length > 20, d.id); assert(!/undefined|null|NaN|\[object/.test(d.text), d.id); } assert.strictEqual(new Set(docs.map(d => d.id)).size, docs.length); });
+console.log(`\n${n} קבוצות בדיקה עברו`);

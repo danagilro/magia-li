@@ -36,6 +36,32 @@
     if (overlap(periods)) warnings.add('overlap');
     return { ok: true, periods, warnings: [...warnings] };
   }
+  // טקסט שנקרא מהתמונה -> תקופות. בכל שורה עם שני תאריכים, המוקדם הוא ההתחלה. שום פרט אחר לא נשמר
+  function fromText(text, words, today) {
+    const t = String(text || '').replace(/[\u200e\u200f\u202a-\u202e]/g, '');
+    if (!/3010|0103|מילואים/.test(t)) return clean({ ok: false, code: 'not_form' }, today);
+    const RE = /(?<!\d)(\d{1,2})[./-](\d{1,2})[./-](20\d{2})(?!\d)/g, weak = new Set((words || []).filter(w => w.confidence < 70).map(w => w.text.replace(/[^\d./-]/g, '')));
+    const periods = []; let skipped = false;
+    for (const line of t.split('\n')) {
+      const m = [...line.matchAll(RE)];
+      if (m.length !== 2) { if (m.length > 2) skipped = true; continue; }
+      const [from, to] = m.map(x => `${x[3]}-${x[2].padStart(2, '0')}-${x[1].padStart(2, '0')}`).sort();
+      periods.push({ from, to, tzav8: /צו\s*8|חירום/.test(line) ? true : null, sure: !m.some(x => weak.has(x[0])) });
+    }
+    const out = clean({ ok: true, periods }, today);
+    if (out.ok && skipped && !out.warnings.includes('skipped')) out.warnings.push('skipped');
+    return out;
+  }
+  // כמה קריאות של אותה תמונה: מאחדים את התקופות, ומזהירים כשהקריאות לא מסכימות
+  function fromPasses(passes, today) {
+    const all = passes.map(p => fromText(p.text, p.words, today)), good = all.filter(x => x.ok);
+    if (!good.length) return all.find(x => x.code === 'no_periods') || all[0];
+    const map = new Map(); for (const r of good) for (const p of r.periods) { const k = p.from + p.to, o = map.get(k); map.set(k, { ...p, tzav8: p.tzav8 ?? (o ? o.tzav8 : null), seen: (o ? o.seen : 0) + 1 }); }
+    const list = [...map.values()], differ = list.some(p => p.seen < all.length);
+    const out = clean({ ok: true, periods: list.map(({ seen, ...p }) => p) }, today);
+    out.warnings = [...new Set([...out.warnings, ...(differ ? ['differ'] : []), ...good.flatMap(r => r.warnings.filter(w => w === 'skipped'))])];
+    return out;
+  }
   function overlap(periods) {
     const v = periods.filter(p => num(p.from) !== null && num(p.to) !== null).sort((a, b) => num(a.from) - num(b.from));
     let end = -Infinity;
@@ -43,11 +69,12 @@
     return false;
   }
   const WARN = {
+    differ: 'קראתי את הטופס פעמיים והתוצאות לא זהות. חשוב להשוות כל תאריך לטופס.',
     skipped: 'שורה אחת לפחות לא נקראה. כדאי להשוות לטופס.', fix: 'יש תאריך שצריך לתקן.',
     days: 'מספר הימים בטופס שונה מהתאריכים. אולי יש חצאי ימים, או שתאריך נקרא לא נכון.',
     unsure: 'חלק מהתאריכים לא היו ברורים.', overlap: 'יש תקופות חופפות. כל יום נספר פעם אחת.'
   };
-  const api = { clean, periodError, overlap, WARN };
+  const api = { clean, fromText, fromPasses, periodError, overlap, WARN };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.FormReader = api;
 })(typeof window !== 'undefined' ? window : globalThis);
