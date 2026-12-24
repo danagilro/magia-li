@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; worker-src 'self' blob:; connect-src 'self' blob: data: https://cdn.jsdelivr.net; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; form-action 'none'; base-uri 'none'">
+<title>שלחו למילי קבלה – מגיע לי</title>
+<meta name="description" content="שילמת על משהו בזמן המילואים? מילי בודקת אם אפשר לבקש החזר מקרן הסיוע.">
+<link rel="icon" href="../mili-avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sand:#E6DEC6;--sand2:#F1ECDD;--paper:#FBF8F0;--ink:#2A3318;--mute:#5E5C42;--violet:#5B2E91;--violet2:#7448B0;--lilac:#EFE6FB;--plum:#2B1747;--ease:cubic-bezier(.32,.72,0,1)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--sand);color:var(--ink);font:17px/1.6 'Rubik',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.top .wrap{display:flex;align-items:center;gap:22px;padding-block:18px}
+.logo{text-decoration:none;font-size:31px;line-height:1;margin-inline-end:auto}
+.ml{white-space:nowrap;font-family:'Fredoka','Rubik',sans-serif;font-weight:600;letter-spacing:-.01em;color:var(--violet)}
+.ml span{display:inline-block}.ml .sp{width:.5em}
+.ml .o{animation:hide 3.6s ease-in-out 1.2s infinite}
+@keyframes hide{0%,58%,100%{opacity:1;filter:blur(0)}68%,82%{opacity:.22;filter:blur(4px)}}
+.top nav{display:flex;gap:20px;font-weight:600;font-size:16px}
+.top nav a{text-decoration:none;padding:8px 0}.top nav a:hover{color:var(--violet)}
+
+main .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:30px 60px;align-items:start;padding-block:30px 80px}
+.intro{position:sticky;top:24px}
+h1{font-weight:900;font-size:clamp(42px,5.6vw,74px);line-height:1.02;letter-spacing:-.02em}
+h1 span{color:var(--violet)}
+.lead{font-weight:500;font-size:clamp(18px,2vw,21px);line-height:1.5;margin-top:16px;max-width:27em}
+.mili{display:flex;align-items:center;gap:18px;margin-top:26px}
+.mili img{width:190px;height:190px;object-fit:contain;flex:none;filter:drop-shadow(0 16px 18px #2B174733)}
+.say{background:var(--violet);color:#fff;border-radius:20px 20px 20px 6px;padding:13px 18px;font-weight:600;line-height:1.45}
+.soon{margin-top:22px;border-inline-start:4px solid var(--violet);padding-inline-start:14px;font-weight:600;max-width:30em}
+
+/* the receipt */
+.slip{background:var(--paper);padding:30px 30px 46px;filter:drop-shadow(0 24px 26px #2A331833);
+--z:12px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%}
+.shade{filter:drop-shadow(0 22px 24px #2A331838)}
+.slip h2{font-size:26px;line-height:1.2;font-weight:800}
+.cut{border:0;border-top:2px dashed #2A331840;margin:24px 0}
+form.pay{display:grid;gap:16px;margin-top:18px}
+.f{display:grid;gap:6px;font-weight:600}
+.f input{width:100%;min-height:52px;border:2px solid #2A331833;border-radius:14px;background:#fff;padding:0 14px;font-weight:600;font-size:18px}
+.f input[aria-invalid=true]{border-color:var(--violet)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.photo{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;margin-top:18px;border:2px dashed #5B2E9188;border-radius:16px;color:var(--violet);font-weight:700;cursor:pointer;text-align:center;padding:6px 14px;transition:background-color .25s var(--ease)}
+.photo:hover{background:var(--lilac)}.photo:focus-within{outline:3px solid var(--violet);outline-offset:3px}
+.photo svg{flex:none}
+.priv{font-size:15px;color:var(--mute);margin-top:8px}
+.stat{font-weight:600;color:var(--violet);margin-top:10px}
+.err{font-weight:600;color:var(--violet)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;border:0;border-radius:999px;background:var(--violet);color:#fff;font-weight:700;padding:8px 26px;text-decoration:none;text-align:center;transition:background-color .25s var(--ease),transform .4s var(--ease)}
+.btn:hover{background:var(--violet2)}.btn:active{transform:scale(.98)}
+.link{border:0;background:none;padding:10px 0;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-align:start}
+.opts{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.pill{min-height:50px;padding:6px 20px;border-radius:999px;border:2px solid #2A331833;background:#fff;font-weight:600;transition:border-color .25s var(--ease),background-color .25s var(--ease)}
+.pill:hover{border-color:var(--violet);background:var(--lilac)}
+.q h2:focus{outline:0}
+.help{color:var(--mute);font-size:15px;margin-top:8px}
+.num{display:flex;gap:10px;margin-top:16px}.num input{width:130px;min-height:52px;border:2px solid #2A331833;border-radius:14px;background:#fff;padding:0 14px;font-weight:700;font-size:20px}
+.crumb{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:space-between;align-items:center;font-size:15px;font-weight:600;color:var(--mute)}
+.verdict{font-weight:700;color:var(--violet);font-size:18px}
+.sum{font-weight:900;font-size:clamp(44px,8vw,62px);line-height:1.05;letter-spacing:-.02em}
+.why{margin-top:6px}
+.dead{background:var(--lilac);border-radius:16px;padding:13px 17px;margin-top:18px;font-weight:600;line-height:1.45}
+.slip h3{font-size:18px;font-weight:700;margin-top:22px}
+.slip ul{padding-inline-start:20px;margin-top:6px}.slip li{margin-top:4px}
+.acts{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:22px}
+.route{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;border-top:1px solid #2A331822}
+.route b:last-of-type{color:var(--violet)}.route span{grid-column:1/-1;font-size:15px;color:var(--mute)}
+.src{font-size:15px;color:var(--mute);margin-top:20px}
+.done{margin-top:34px;grid-column:2}
+.done h2{font-size:22px}.done li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid #2A331833}.done ul{list-style:none;padding:0;margin-top:8px}
+footer{padding:0 0 40px;font-size:15px;color:var(--mute)}
+@media(max-width:940px){main .wrap{grid-template-columns:minmax(0,1fr);gap:26px;padding-block:14px 50px}.intro{position:static}.done{grid-column:1;margin-top:10px}.mili img{width:110px;height:110px}.mili{margin-top:16px}}
+@media(max-width:640px){.top .wrap{gap:14px;padding-block:14px}.logo{font-size:25px}.top nav{gap:14px;font-size:15px}h1{font-size:43px}.slip{padding:24px 18px 42px}.acts .btn{width:100%}}
+@media(max-width:380px){.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<a class="logo" href="../index.html" aria-label="מגיע לי, לדף הבית"><span class="ml" aria-hidden="true"><span>מ</span><span class="o">ג</span><span>י</span><span class="o">ע</span><span class="sp"></span><span>ל</span><span>י</span></span></a>
+<nav aria-label="ניווט"><a href="../benefits/index.html">הטבות</a><a href="../mvp/index.html">מילי</a></nav>
+</div></div>
+
+<main><div class="wrap">
+<div class="intro">
+<h1>כבר שילמתי.<br><span>מגיע לי החזר?</span></h1>
+<p class="lead">פנסיון לכלב, בייביסיטר, אינסטלטור, פסיכולוג. על הרבה הוצאות מהמילואים אפשר לבקש כסף בחזרה מקרן הסיוע.</p>
+<div class="mili"><img id="pic" src="../mili/peek.webp" alt="מילי, קצינת הת״ש האישית שלי"><p class="say" id="say" aria-live="polite">תראו לי על מה שילמתם, ואני אבדוק.</p></div>
+<p class="soon" id="soon" hidden></p>
+</div>
+
+<div class="shade"><section class="slip" id="slip" aria-label="בדיקת קבלה">
+<div id="start">
+<h2>על מה שילמת?</h2>
+<label class="photo"><input class="sr" type="file" id="file" accept="image/*"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg><span>לצלם או להעלות קבלה</span></label>
+<p class="priv">הקבלה נקראת במכשיר שלך. התמונה לא נשלחת ולא נשמרת.</p>
+<p class="stat" id="stat" role="status" hidden></p>
+<form class="pay" id="pay" novalidate>
+<label class="f">מה זה היה?<input type="text" id="what" maxlength="120" placeholder="למשל: פנסיון לכלב" autocomplete="off"></label>
+<div class="two"><label class="f">כמה שילמת? (₪)<input type="text" id="amount" inputmode="decimal" autocomplete="off"></label>
+<label class="f">מתי?<input type="date" id="date"></label></div>
+<p class="err" id="err" role="alert" hidden></p>
+<button class="btn" type="submit">מילי, תבדקי לי</button>
+</form>
+</div>
+<div id="step" hidden></div>
+</section></div>
+<section class="done" id="done" hidden><h2>הקבלות שבדקתי</h2><ul id="list"></ul></section>
+</div></main>
+
+<footer><div class="wrap">מילי בודקת לפי כללים קבועים מאתר המילואים ומתקנון קרן הסיוע 2026. ההחלטה והסכום הסופי הם של הקרן. התשובות נשארות בדף הזה ולא נשמרות.</div></footer>
+
+<script src="../data/refunds-2026.js"></script>
+<script src="../data/benefits.js"></script>
+<script src="../calculator/receipts.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), DB = REFUNDS_2026;
+const today = new Date().toLocaleDateString('en-CA', {timeZone:'Asia/Jerusalem'});
+const ils = n => n.toLocaleString('he-IL') + ' ₪', day = s => s.split('-').reverse().map(Number).join('/');
+// טקסט נכנס לדף רק דרך textContent
+function el(tag, props = {}, ...kids){ const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter(k => k != null)); return n; }
+const btn = (t, cls, fn) => el('button', {type:'button', className:cls, textContent:t, onclick:fn});
+const mili = (p, line) => { $('pic').src = `../mili/${p}.webp`; $('say').textContent = line; };
+const KEEP = ['tier','days','streak','combat','tzDays','days2025','kid14','kids18','student'];
+const TIERS = [['א+','a+'],['א','a'],['ב','b'],['ג','c'],['ד','d'],['ה','e']];
+let A = {}, trail = [], topic = null, exp = null;
+
+const left = Math.round((Date.parse(DB.war_deadline) - Date.parse(today)) / 864e5);
+if(left >= 0){ $('soon').hidden = false; $('soon').textContent = `יש לך קבלות מ-2023 עד 2025? על רובן אפשר להגיש רק עד ${day(DB.war_deadline)}. ${left === 0 ? 'זה היום האחרון.' : left === 1 ? 'נשאר יום אחד.' : `נשארו ${left} ימים.`}`; }
+$('date').max = today; $('date').min = DB.war_from;
+
+function show(node, first){ $('start').hidden = true; $('step').hidden = false; $('step').replaceChildren(node); const h = node.querySelector('h2'); if(h){ h.tabIndex = -1; h.focus({preventScroll:true}); } const r = $('slip').getBoundingClientRect(); if(r.top < 0 || r.top > innerHeight * .6) $('slip').scrollIntoView({block:'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }
+function restart(clear){ if(clear) A = {}; else for(const k in A) if(!KEEP.includes(k) || A[k] === null) delete A[k]; trail = []; topic = exp = null; $('pay').reset(); $('stat').hidden = $('err').hidden = true; $('step').hidden = true; $('start').hidden = false; mili('peek', 'יש עוד קבלה? אני כאן.'); $('what').focus(); }
+function edit(){ $('step').hidden = true; $('start').hidden = false; $('what').focus(); }
+
+$('pay').onsubmit = e => {
+  e.preventDefault();
+  const raw = $('amount').value.replace(/[₪,\s]/g, ''), amount = /^\d+(\.\d{1,2})?$/.test(raw) ? +raw : NaN, date = $('date').value, what = $('what').value.trim();
+  const bad = !what ? ['what','צריך לכתוב על מה שילמת.'] : !(amount > 0 && amount <= 1e6) ? ['amount','צריך סכום במספרים, למשל 480.'] : !Receipts.isDate(date) || date > today ? ['date','צריך תאריך שכבר עבר.'] : date < DB.war_from ? ['date','אפשר לבדוק הוצאות מ-7.10.2023 והלאה.'] : null;
+  for(const k of ['what','amount','date']) $(k).setAttribute('aria-invalid', String(!!bad && bad[0] === k));
+  $('err').hidden = !bad; if(bad){ $('err').textContent = bad[1]; $(bad[0]).focus(); return; }
+  exp = {amount, date, what}; trail = []; for(const k in A) if(!KEEP.includes(k)) delete A[k];
+  const c = Receipts.classify(what, DB);
+  if(c.topics.length) setTopic(c.topics[0]); else if(c.offer && offers(c.offer).length) showOffers(c.offer); else choose();
+};
+const setTopic = id => { topic = DB.topics.find(t => t.id === id); next(); };
+function choose(){
+  mili('think', 'לא בטוחה שהבנתי. עוזרים לי?');
+  show(el('div', {className:'q'}, el('h2', {textContent:'מה הכי דומה למה ששילמת עליו?'}), el('div', {className:'opts'}, ...DB.topics.map(t => btn(t.title, 'pill', () => setTopic(t.id))), btn('משהו אחר', 'pill', other)), btn('לתקן את הפרטים', 'link', edit)));
+}
+function other(){
+  mili('peek', 'על זה אין לי כלל רשמי.');
+  show(el('div', {}, el('h2', {textContent:'לא מצאתי החזר על ההוצאה הזאת'}), el('p', {className:'why', textContent:'אין בכללים שאני מכירה החזר קבוע עליה. ועדת חריגים של הקרן בוחנת לפעמים מקרים מיוחדים, ואפשר לשאול בוואטסאפ של הקרן: 052-3964584.'}), source(), el('div', {className:'acts'}, btn('לבדוק עוד קבלה', 'btn', () => restart()))));
+}
+const source = () => el('p', {className:'src'}, el('a', {href:DB.page, target:'_blank', rel:'noopener', textContent:'הכללים באתר המילואים'}), ` · נבדק ב-${day(DB.checked_at)}`);
+const offers = cat => (window.BENEFITS_DB?.benefits || []).filter(b => b.type === 'private' && b.category === cat && b.status === 'approved' && b.checks?.length && b.checks.every(c => c.verdict === 'pass') && (!b.valid_until || b.valid_until >= today));
+function showOffers(cat){
+  mili('wave', 'החזר אין, אבל יש הנחות.');
+  show(el('div', {}, el('h2', {textContent:'אין על זה החזר מהקרן, אבל לפעם הבאה יש הטבות'}), ...offers(cat).slice(0, 4).map(b => { const r = el('div', {className:'route'}, el('b', {textContent:b.title})); if(/^https:\/\//.test(b.source_url)) r.append(el('a', {href:b.source_url, target:'_blank', rel:'noopener', textContent:'למקור'})); r.append(el('span', {textContent:b.summary})); return r; }),
+    el('div', {className:'acts'}, el('a', {className:'btn', href:'../benefits/', textContent:'לכל ההטבות'}), btn('לבדוק עוד קבלה', 'link', () => restart()), btn('זה בכל זאת משהו אחר', 'link', choose))));
+}
+
+function next(){ const r = Receipts.check(topic.id, exp, A, DB, today); r.next ? ask(r.next) : result(r.results); }
+function answer(k, v){ A[k] = v; trail.push(k); next(); }
+function back(){ if(trail.length){ delete A[trail.pop()]; next(); } else edit(); }
+function ask(k){
+  const Q = DB.questions[k]; mili('think', trail.length ? 'עוד רגע יש לי תשובה.' : `בודקת החזר על ${topic.title}.`);
+  const box = el('div', {className:'q'}, el('p', {className:'crumb'}, `${topic.title} · ${ils(exp.amount)} · ${day(exp.date)}`, btn('זה משהו אחר', 'link', choose)), el('hr', {className:'cut', style:'margin-top:6px'}), el('h2', {textContent:Q.text}));
+  if(Q.help) box.append(el('p', {className:'help', textContent:Q.help}));
+  const unknown = btn('לא יודע/ת', 'pill', () => answer(k, null));
+  if(Q.type === 'number'){
+    const i = el('input', {type:'number', min:Q.min || 0, max:Q.max, step:1, inputMode:'numeric'}); i.setAttribute('aria-label', Q.text);
+    const er = el('p', {className:'err', hidden:true}); er.setAttribute('role', 'alert');
+    const f = el('form', {className:'num', noValidate:true}, i, el('button', {className:'btn', textContent:'המשך'}));
+    f.onsubmit = e => { e.preventDefault(); const n = Number(i.value); if(i.value === '' || !Number.isInteger(n) || n < (Q.min || 0) || n > Q.max){ er.hidden = false; er.textContent = `צריך מספר שלם בין ${Q.min || 0} ל-${Q.max}.`; i.focus(); return; } answer(k, n); };
+    box.append(f, er, el('div', {className:'opts'}, unknown));
+  } else box.append(el('div', {className:'opts'}, ...(Q.type === 'tier' ? TIERS.map(([t, v]) => btn(t, 'pill', () => answer(k, v))) : [btn('כן', 'pill', () => answer(k, true)), btn('לא', 'pill', () => answer(k, false))]), unknown));
+  box.append(btn('חזרה', 'link', back)); box.lastChild.style.marginTop = '12px'; show(box);
+}
+
+function result(all){
+  const ok = all.filter(r => r.verdict === 'apply' && r.amount > 0).sort((a, b) => a.verify - b.verify || b.amount - a.amount || b.deadline.localeCompare(a.deadline)), maybe = all.filter(r => r.verdict === 'unsure'), box = el('div');
+  const label = topic.title, foot = () => [el('div', {className:'acts'}, btn('לבדוק עוד קבלה', 'link', () => restart()), btn('חזרה', 'link', back))];
+  box.append(el('p', {className:'crumb', textContent:`${label} · ${ils(exp.amount)} · ${day(exp.date)}`}), el('hr', {className:'cut', style:'margin-top:12px'}));
+  if(ok.length){
+    const b = ok[0], few = b.days_left <= 30; mili('party', few ? 'מצאתי! אבל צריך להזדרז.' : 'מצאתי! כדאי להגיש.');
+    box.append(el('h2', {className:'verdict', textContent:b.verify ? 'כדאי לוודא עם הקרן ולהגיש' : 'כדאי להגיש'}), el('p', {className:'sum', textContent:'עד ' + ils(b.amount)}), el('p', {className:'why', textContent:`${b.title}: ${b.why}.`}),
+      el('p', {className:'dead', textContent:`להגיש עד ${day(b.deadline)}. ${b.days_left === 0 ? 'זה היום האחרון.' : b.days_left === 1 ? 'נשאר יום אחד.' : `נשארו ${b.days_left} ימים.`}`}),
+      el('h3', {textContent:'מה לצרף'}), el('ul', {}, ...b.docs.map(d => el('li', {textContent:d}))));
+    const n = [...b.notes, 'אם כבר קיבלת החזר על אותו נושא באותה שנה, הסכום יכול להיות קטן יותר.'];
+    box.append(el('h3', {textContent:'כדאי לדעת'}), el('ul', {}, ...n.map(d => el('li', {textContent:d}))));
+    if(ok.length > 1){ box.append(el('h3', {textContent:'מסלולים נוספים לאותה קבלה'}), el('p', {className:'help', textContent:'על אותה הוצאה אפשר לקבל החזר פעם אחת, אז בוחרים מסלול.'}), ...ok.slice(1).map(r => el('div', {className:'route'}, el('b', {textContent:r.title}), el('b', {textContent:'עד ' + ils(r.amount)}), el('span', {textContent:`${r.why}. להגיש עד ${day(r.deadline)}.${r.verify ? ' כדאי לוודא עם הקרן שטיפול מ-2026 מתאים.' : ''}`})))); }
+    box.append(el('div', {className:'acts'}, el('a', {className:'btn', href:b.submit, target:'_blank', rel:'noopener', textContent:'להגשה באתר המילואים'}), btn('תזכורת ליומן', 'link', () => remind(b))));
+  } else if(maybe.length){
+    mili('think', 'חסר לי פרט אחד כדי לדעת.');
+    box.append(el('h2', {textContent:'אולי מגיע לך. חסר לי פרט'}), el('p', {className:'why', textContent:'כדאי לברר ולחזור אליי:'}), el('ul', {}, ...[...new Set(maybe.flatMap(r => r.unsure))].map(k => el('li', {textContent:DB.questions[k].text}))), el('p', {className:'dead', textContent:`המועד האחרון להגשה: ${day(maybe[0].deadline)}.`}));
+  } else {
+    mili('peek', 'הפעם זה לא מתאים.');
+    box.append(el('h2', {textContent:'לפי הכללים, אין על זה החזר'}), ...all.filter(r => r.verdict !== 'period' || all.length === 1).map(r => el('div', {className:'route'}, el('b', {textContent:r.title}), el('span', {textContent:r.reason}))));
+  }
+  if(ok.length && maybe.length) box.append(el('p', {className:'help', textContent:'יש מסלול נוסף שלא הצלחתי לבדוק, כי חסר פרט: ' + maybe.map(r => r.title).join(', ') + '.'}));
+  box.append(source(), ...foot()); show(box);
+  if(!exp.logged){ exp.logged = el('li'); $('list').prepend(exp.logged); $('done').hidden = false; }
+  exp.logged.replaceChildren(el('span', {textContent:`${label}, ${day(exp.date)}`}), el('b', {textContent: ok.length ? 'עד ' + ils(ok[0].amount) : maybe.length ? 'חסר פרט' : 'אין החזר'}));
+}
+function remind(r){
+  const t = Date.parse(today), at = new Date(Math.min(Date.parse(r.deadline), Math.max(t + 864e5, Date.parse(r.deadline) - 14 * 864e5))), ymd = d => d.toISOString().slice(0, 10).replace(/-/g, '');
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//magia-li//he','BEGIN:VEVENT',`UID:${r.id}-${Date.now()}@magia-li`,`DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`,`DTSTART;VALUE=DATE:${ymd(at)}`,`DTEND;VALUE=DATE:${ymd(new Date(+at + 864e5))}`,`SUMMARY:להגיש לקרן הסיוע: ${r.title}`,`DESCRIPTION:המועד האחרון: ${day(r.deadline)}. ${DB.page}`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const u = URL.createObjectURL(new Blob([ics], {type:'text/calendar'})), a = el('a', {href:u, download:'magia-li.ics'}); a.click(); setTimeout(() => URL.revokeObjectURL(u), 5000); mili('cal', 'שמרתי קובץ תזכורת. פותחים אותו והוא נכנס ליומן.');
+}
+
+// קריאת הקבלה בתוך הדפדפן (Tesseract). הספרייה יורדת מהרשת, והתמונה לא יוצאת מהמכשיר
+const LIB = 'https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/';
+let lib = null;
+const load = () => lib ||= new Promise((ok, no) => { const s = el('script', {src:LIB + 'tesseract.min.js', integrity:'sha384-2BQ3U3OdKOb0Uczxqr41I9UvZkzr4V9Hv8uSzMMZAlmhsFClvdZX5wi5fDCzG+tM', crossOrigin:'anonymous', onload:ok, onerror:() => { lib = null; s.remove(); no(new Error('load')); }}); document.head.append(s); });
+const stat = t => { $('stat').hidden = false; $('stat').textContent = t; };
+async function read(file){
+  if(!file.type.startsWith('image/')){ stat('אני יודעת לקרוא תמונות. אפשר לצלם מסך של הקבלה, או לכתוב את הפרטים כאן.'); return; }
+  mili('form', 'קוראת את הקבלה…'); stat('קוראת את הקבלה. בפעם הראשונה זה יכול לקחת כחצי דקה.'); let w;
+  const stop = new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 90000));
+  try{
+    const bmp = await createImageBitmap(file, {imageOrientation:'from-image'}), k = Math.min(2, 1900 / Math.max(bmp.width, bmp.height)), c = el('canvas', {width:Math.round(bmp.width * k), height:Math.round(bmp.height * k)}), g = c.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height); bmp.close();
+    await Promise.race([load(), stop]);
+    w = await Promise.race([Tesseract.createWorker(['heb','eng'], 1, {workerPath:LIB + 'worker.min.js', corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0'}), stop]);
+    await w.setParameters({tessedit_pageseg_mode:'6'});
+    const {data} = await Promise.race([w.recognize(c, {rotateAuto:true}, {text:true, blocks:true}), stop]), p = Receipts.parseReceipt(data.text, today), t = Receipts.classify(data.text, DB, {ocr:true}).topics[0];
+    // סכום שלא נקרא בביטחון לא נכנס. עדיף שדה ריק מסכום שגוי
+    const words = (data.blocks || []).flatMap(b => b.paragraphs).flatMap(x => x.lines).flatMap(x => x.words), num = x => +x.text.replace(/[^\d.]/g, '');
+    if(p.amount && Math.max(0, ...words.filter(x => num(x) === p.amount).map(x => x.confidence)) < 75) p.amount = null;
+    if(t) $('what').value = DB.topics.find(x => x.id === t).title; if(p.amount) $('amount').value = p.amount; if(p.date) $('date').value = p.date;
+    const miss = [!t && 'על מה שילמת', !p.amount && 'סכום', !p.date && 'תאריך'].filter(Boolean);
+    stat(miss.length === 3 ? 'לא הצלחתי לקרוא את הקבלה. אפשר לצלם שוב, ישר ומואר, או לכתוב את הפרטים.' : miss.length ? `קראתי חלק. חסר: ${miss.join(', ')}. כדאי להשוות את השאר לקבלה.` : 'קראתי. כדאי להשוות לקבלה ולתקן אם צריך.');
+    mili(miss.length === 3 ? 'peek' : 'form', miss.length === 3 ? 'הצילום הזה קשה לי.' : 'זה מה שראיתי. נכון?');
+  }catch(e){ console.warn('receipt reader:', e && e.message); stat('הקריאה לא עבדה כרגע. אפשר לכתוב את הפרטים כאן, והבדיקה תהיה אותו דבר.'); mili('peek', 'אפשר גם לכתוב לי.'); }
+  finally{ try{ await w?.terminate(); }catch{} }
+}
+$('file').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if(f) read(f); };
+}
+</script>
+</body>
+</html>

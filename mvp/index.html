@@ -303,8 +303,9 @@ const getSample = async () => sample || (sample = await S);
 async function start(){
   pose('wave', 'היי, אני מילי!');
   await mili('<p>היי, אני <b>מילי</b>, קצינת הת״ש האישית שלך 🪖</p><p>אני בודקת מה מגיע לך מהמילואים, מנסחת בשבילך את הפניות, ומזכירה לך מועדים. כדי להתחיל אני צריכה את טופס ה-3010 שלך.</p>', 400);
-  chips([['✉️ חפשי לי במייל', findInMail, true], ['📎 אני אעלה תמונה', ()=>{ mili('<p>מעולה. לוחצים על 📎 למטה ומעלים צילום או צילום מסך של הטופס.</p>'); pose('form','מחכה לטופס שלך'); }], ['✏️ להזין תאריכים ידנית', manual], ['🧪 טופס לדוגמה', useSample]]);
+  chips([['✉️ חפשי לי במייל', findInMail, true], ['📎 אני אעלה תמונה', ()=>{ mili('<p>מעולה. לוחצים על 📎 למטה ומעלים צילום או צילום מסך של הטופס.</p>'); pose('form','מחכה לטופס שלך'); }], ['✏️ להזין תאריכים ידנית', manual], ['🧾 לבדוק קבלה', receipts], ['🧪 טופס לדוגמה', useSample]]);
 }
+function receipts(){ location.href = '../receipts/index.html'; }
 
 async function findInMail(){
   pose('peek', 'רק באישור שלך');
@@ -435,7 +436,7 @@ async function showAuto(auto){
 async function showRefunds(list){
   pose('form', 'לשמור קבלות');
   await mili(`<p>אלה תקרות להחזר על הוצאות, ולא סכום שמגיע אוטומטית. מגישים לקרן הסיוע באתר המילואים, בדרך כלל עם קבלות:</p>${items(list)}`);
-  chips([['לפתוח את הלוח שלי', openDash]]);
+  chips([['🧾 לבדוק קבלה', receipts, true], ['לפתוח את הלוח שלי', openDash]]);
 }
 
 async function draft(r){
