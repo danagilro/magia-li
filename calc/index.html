@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; worker-src 'self' blob:; connect-src 'self' blob: data: https://cdn.jsdelivr.net; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>כמה מגיע לי? – מגיע לי</title>
+<meta name="description" content="מצלמים טופס 3010 או כותבים תאריכים, ומילי מחשבת כמה מגיע על המילואים ב-2026.">
+<link rel="icon" href="../mili-avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../ui/app.css">
+<style>
+.per{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;align-items:end;background:var(--t);border-radius:24px;padding:16px;margin-top:12px}.per .f{font-size:16px;gap:5px}.per .f input,.per .f select{min-height:56px;font-size:18px;padding:0 12px}.per .er{grid-column:1/-1;color:#B8123A;font-weight:600}.per .er:empty{display:none}.per button{min-height:56px}
+.ages{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:9px;margin-top:22px}.ages button{min-height:62px;padding:0}
+.picked{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;min-height:46px}
+.head{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}.head p{font:600 20px var(--h)}
+.facts{display:flex;flex-wrap:wrap;gap:10px}.facts span{background:var(--t);border-radius:18px;padding:9px 16px;font-size:15px}.facts b{display:block;font:600 24px/1.15 var(--h)}
+details.big summary b{margin-inline-start:auto;color:var(--c);white-space:nowrap}details.big p+p{margin-top:8px}
+.mailtext{white-space:pre-wrap;background:var(--t);border:0;min-height:300px;flex:1;margin-top:16px}
+@media(max-width:900px){.per{grid-template-columns:1fr 1fr}.sum{font-size:64px}}
+</style>
+</head>
+<body class="tool" data-area="money">
+<main><div class="wrap">
+<section class="intro"><h1>כמה מגיע לי?</h1><p class="lead">כמה שאלות קצרות, ואני מחשבת את 2026.</p><div class="mili"><img id="pic" src="../mili/wave.webp" alt=""><p class="say" id="say" aria-live="polite">יאללה, בואו נראה כמה מגיע לכם.</p></div></section>
+<section class="shade"><div class="slip"><div id="out"></div></div></section>
+</div></main>
+<footer><div class="wrap">הטופס נקרא במכשיר שלך ולא נשלח. התשובות נשמרות רק בלשונית הזאת. אם פותחים אחר כך את הצ׳אט ושואלים שאלה, ימי השירות והפרטים שמילאת נשלחים יחד איתה כדי לדייק את התשובה. הסכומים הם הערכה לפי כללים קבועים ומקורות פומביים, רובם רשמיים, שנבדקו ב-<span id="chk"></span>. כדאי לאמת מול אתר המילואים. זה לא ייעוץ משפטי.</div></footer>
+<script src="../data/rules-2026.js"></script>
+<script src="../calculator/engine.js"></script>
+<script src="../calculator/rights.js"></script>
+<script src="../calculator/form-reader.js"></script>
+<script src="../calculator/ocr.js"></script>
+<script src="../ui/app.js"></script>
+<script>
+{
+const {el, pic, count, confetti, progress, enter, tabs, put} = UI, {ils, rights, sumOf, isRefund, MILESTONES} = Rights, $ = id => document.getElementById(id);
+const today = new Date().toLocaleDateString('en-CA', {timeZone:'Asia/Jerusalem'}), YEAR = RULES_2026.year;
+$('chk').textContent = RULES_2026.checked_at.split('-').reverse().join('/');
+const btn = (t, cls, fn) => el('button', {type:'button', className:cls, textContent:t, onclick:fn}), mili = (p, t) => { $('pic').src = `../mili/${p}.webp`; $('say').textContent = t; };
+const NEW = () => ({days:0, tier:null, combat:false, student:false, childrenAges:[], prevTzav8Days:0});
+let A = NEW(), rows = [], done = new Set();
+function show(at, back, ...kids){ progress(at); $('out').replaceChildren(...[back && el('p', {className:'crumb'}, btn('חזרה', 'link', back), el('span')), ...kids].flat(Infinity).filter(Boolean)); enter($('out')); }
+
+function start(){
+  mili('wave', 'יאללה, בואו נראה כמה מגיע לכם.');
+  show(null, null, el('h2', {textContent:'איך מתחילים?'}), el('div', {className:'tiles'}, upload('לצלם או להעלות טופס 3010', 'אני קוראת ממנו את התאריכים'), el('button', {type:'button', className:'tile', onclick:() => dates([], true)}, pic('days'), 'לכתוב תאריכים', el('small', {textContent:'אם הטופס לא לידך'}))), el('p', {className:'help', textContent:'הטופס נשאר במכשיר שלך ולא נשלח.'}));
+}
+function upload(t, s){
+  const i = el('input', {type:'file', accept:'image/*', className:'sr', onchange:e => { const f = e.target.files[0]; e.target.value = ''; if(f) read(f); }}), l = el('label', {className:'tile'}, pic('form'), t, el('small', {textContent:s}), i);
+  l.ondragover = e => { e.preventDefault(); l.classList.add('over'); }; l.ondragleave = () => l.classList.remove('over'); l.ondrop = e => { e.preventDefault(); l.classList.remove('over'); const f = e.dataTransfer.files[0]; if(f) read(f); }; return l;
+}
+const FAIL = {not_form:'זה לא נראה כמו טופס 3010.', unreadable:'לא הצלחתי לקרוא את התמונה.', no_periods:'לא מצאתי תאריכי שירות בתמונה. עוזר צילום ישר, קרוב ומואר.', too_big:'התמונה גדולה מדי.', pdf:'אני יודעת לקרוא תמונות. אפשר לצלם מסך של הטופס.'};
+async function read(f){
+  if(!f.type.startsWith('image/')) return failed('pdf'); if(f.size > 20 * 1048576) return failed('too_big');
+  mili('form', 'קוראת את הטופס…'); show(.1, start, el('h2', {textContent:'קוראת רק את התאריכים'}), el('p', {className:'help', textContent:'בפעם הראשונה זה יכול לקחת כחצי דקה.'})); let o;
+  try{ const r = await Ocr.read(f, {table:true}); o = FormReader.fromPasses(r.passes, today); }catch(e){ console.warn('form reader:', e && e.message); return failed('offline'); }
+  o.ok ? dates(o.periods, false, o.warnings) : failed(o.code);
+}
+function failed(c){ mili('peek', 'ננסה אחרת.'); show(null, start, el('h2', {textContent:FAIL[c] || 'הקריאה לא עבדה כרגע.'}), el('div', {className:'tiles'}, upload('לנסות תמונה אחרת', 'ישרה, קרובה ומוארת'), el('button', {type:'button', className:'tile', onclick:() => dates([], true)}, pic('days'), 'לכתוב תאריכים'))); }
+
+// שום תאריך לא נכנס לחישוב לפני שראו ואישרו אותו
+function dates(list, manual, warnings = []){
+  rows = list.length ? list.map(p => ({tzav8:null, ...p})) : [{from:'', to:'', tzav8:null}]; mili('cal', manual ? 'מתי שירתתם?' : 'אלה התאריכים?');
+  const box = el('div'), sum = el('p', {className:'dead'}), ok = btn('נכון, ממשיכים', 'btn', () => { const s = Calc3010.summarize(rows, YEAR); A = {...NEW(), days:s.days, periods:rows.map(p => ({from:p.from, to:p.to, tzav8:p.tzav8 === true}))}; Q = 0; ask(); }); let ers = [];
+  sum.setAttribute('aria-live', 'polite');
+  const check = () => { const E = rows.map(p => FormReader.periodError(p, today)); ers.forEach((x, i) => { x.textContent = E[i] && rows[i].from && rows[i].to ? E[i] : ''; }); const good = E.every(e => !e), n = good ? Calc3010.summarize(rows, YEAR).days : 0; ok.disabled = !n; sum.textContent = !good ? 'צריך תאריך התחלה וסיום לכל תקופה.' : !n ? 'אין כאן ימים ב-2026. החישוב הוא לשירות בשנת 2026.' : `סך הכול ${n} ימים ב-2026.${FormReader.overlap(rows) ? ' יש תקופות חופפות, וכל יום נספר פעם אחת.' : ''}`; };
+  const draw = () => { ers = []; box.replaceChildren(...rows.map((p, i) => { const er = el('p', {className:'er'}); er.setAttribute('role', 'alert'); ers.push(er); const d = (k, t) => el('label', {className:'f'}, t, el('input', {type:'date', value:p[k] || '', min:'2000-01-01', max:today, oninput:e => { p[k] = e.target.value; check(); }}));
+    const s = el('select', {onchange:e => { p.tzav8 = e.target.value === '' ? null : e.target.value === '1'; }}, [['', 'לא יודע/ת'], ['1', 'צו 8'], ['0', 'צו שגרה']].map(([v, t]) => el('option', {value:v, textContent:t}))); s.value = p.tzav8 === true ? '1' : p.tzav8 === false ? '0' : '';
+    return el('div', {className:'per'}, d('from', 'מתאריך'), d('to', 'עד, כולל'), el('label', {className:'f'}, 'סוג צו', s), rows.length > 1 && btn('להסיר', 'link', () => { rows.splice(i, 1); draw(); }), er); })); check(); };
+  draw(); show(.15, start, el('h2', {textContent:manual ? 'מתי שירתת?' : 'לבדוק שאלה התאריכים מהטופס'}), warnings.filter(w => w !== 'overlap' && FormReader.WARN[w]).map(w => el('p', {className:'msg', textContent:FormReader.WARN[w]})), box, sum, el('div', {className:'acts'}, ok, btn('עוד תקופה', 'ghost', () => { rows.push({from:'', to:'', tzav8:null}); draw(); box.lastChild.querySelector('input').focus(); })));
+}
+
+let Q = 0; const opts = (...k) => el('div', {className:'opts'}, k), put1 = (k, v) => { A[k] = v; Q++; ask(); };
+const yn = k => opts(btn('כן', 'pill', () => put1(k, true)), btn('לא', 'pill', () => put1(k, false)));
+const TIERS = [['א+','a+','גדודים לוחמים'],['א','a','חטיבות'],['ב','b','אוגדות'],['ג','c','הגמ״ר'],['ד','d','הדרכה ואבטחה'],['ה','e','פיקודים ומטות']];
+const ASK = [
+  ['think', 'לוחמים מקבלים קצת אחרת.', () => [el('h2', {textContent:'שירתת במערך הלוחם?'}), el('p', {className:'help', textContent:'לפי אישור מצה״ל.'}), yn('combat')]],
+  ['peek', 'רוב הסכומים תלויים בזה.', () => [el('h2', {textContent:'מה המדרג של היחידה?'}), el('p', {className:'help', textContent:'לא בטוחים? 1111, שלוחה 4 ואז 1.'}), opts(TIERS.map(([t, v, s]) => { const b = btn(t, 'pill', () => put1('tier', v)); b.append(el('small', {textContent:s})); return b; }), btn('לא יודע/ת', 'pill quiet', () => put1('tier', null)))]],
+  ['cal', 'גם העבר נחשב.', () => { const i = el('input', {inputMode:'numeric', maxLength:3, autocomplete:'off'}), er = el('p', {className:'err', hidden:true}), f = el('form', {className:'num', noValidate:true}, i, el('button', {className:'btn', textContent:'המשך'})); i.setAttribute('aria-label', 'מספר ימים'); er.setAttribute('role', 'alert');
+    f.onsubmit = e => { e.preventDefault(); const v = i.value.trim(); if(!/^\d{1,3}$/.test(v) || +v > 817){ er.hidden = false; er.textContent = 'צריך מספר בין 0 ל-817.'; i.focus(); return; } put1('prevTzav8Days', +v); };
+    return [el('h2', {textContent:'כמה ימי צו 8 היו לך לפני 2026?'}), el('p', {className:'help', textContent:'מאז 7.10.2023. אפשר בערך.'}), f, er, opts(btn('אין או לא יודע/ת', 'pill quiet', () => put1('prevTzav8Days', Calc3010.summarize(A.periods, YEAR).prev)))]; }],
+  ['think', 'לסטודנטים יש עוד זכויות.', () => [el('h2', {textContent:'סטודנט/ית?'}), yn('student')]],
+  ['wave', 'עוד רגע יש מספר!', () => { const K = [...A.childrenAges], p = el('div', {className:'picked'}), go = btn('', 'btn', () => put1('childrenAges', K)), draw = () => { p.replaceChildren(...K.map((a, i) => { const b = btn(`גיל ${a} ✕`, 'cp', () => { K.splice(i, 1); draw(); }); b.setAttribute('aria-label', `להסיר ילד או ילדה בגיל ${a}`); return b; })); go.textContent = K.length ? 'לראות כמה מגיע' : 'אין ילדים'; }; draw();
+    return [el('h2', {textContent:'יש ילדים? באיזה גיל?'}), el('p', {className:'help', textContent:'לוחצים על הגיל של כל ילד וילדה. גילים זהים? לוחצים פעמיים.'}), el('div', {className:'ages'}, Array.from({length:19}, (_, a) => btn(String(a), 'pill', () => { if(K.length < 15){ K.push(a); draw(); } }))), p, el('div', {className:'acts'}, go)]; }]];
+function ask(){ if(Q >= ASK.length) return result(true); const [p, t, f] = ASK[Q]; mili(p, t); show(.25 + Q * .15, () => { if(Q){ Q--; ask(); } else back0(); }, f()); }
+const back0 = () => dates(rows, true);
+
+function item(r){
+  const s = el('summary', {}, r.t, el('b', {textContent:r.label}));
+  return el('details', {className:'big'}, s, el('p', {textContent:r.why}), el('p', {textContent:r.how}), el('p', {className:'help'}, el('a', {href:r.src, target:'_blank', rel:'noopener', textContent:'למקור'}), r.official ? '' : ' · כדאי לאמת'), r.to && el('div', {className:'acts', style:'margin-top:12px'}, btn(done.has(r.id) ? 'הפנייה מוכנה. לפתוח שוב' : 'להכין לי פנייה', 'cp', () => draft(r))));
+}
+function result(fresh){
+  const L = rights(A), auto = L.filter(r => r.auto), ref = L.filter(isRefund), act = L.filter(r => !r.auto && !isRefund(r)), cash = sumOf(L, 'cash'), next = MILESTONES.find(m => (!m.ok || m.ok(A)) && m.d > A.days);
+  put('magia-profile', JSON.stringify(A)); put('magia-calc', JSON.stringify(rows));
+  mili('party', cash ? 'יש! זה שלכם.' : 'הנה מה שמצאתי.'); const big = el('p', {className:'sum'});
+  show(null, () => { Q = ASK.length - 1; ask(); }, el('div', {className:'head'}, el('div', {}, el('h2', {style:'font-size:22px', textContent:`עשוי להיכנס לחשבון על 2026 · ${A.days} ימים`}), big),
+      el('div', {className:'facts'}, el('span', {}, 'ארנק ושוברים', el('b', {textContent:A.tier || A.days < 10 ? ils(sumOf(L, 'wallet')) : 'לפי מדרג'})), sumOf(L, 'tax') > 0 && el('span', {}, 'זיכוי במס, עד', el('b', {textContent:ils(sumOf(L, 'tax'))})), next && el('span', {}, `עוד ${next.d - A.days === 1 ? 'יום אחד' : next.d - A.days + ' ימים'}, ונפתח`, el('b', {textContent:next.t}))))
+    , !A.tier && el('p', {className:'msg', textContent:'בלי מדרג היחידה זה סכום חלקי. סכומים שתלויים במדרג לא נכללו.'}),
+    tabs([[`צריך לבקש (${act.length})`, act.length && act.map(item)], [`נכנס לבד (${auto.length})`, auto.length && [el('p', {className:'help', textContent:'כדאי לוודא שפרטי הבנק באתר המילואים מעודכנים, ולבדוק במאי 2027 שהכסף נכנס.'}), auto.map(item)]], [`החזרים (${ref.length})`, ref.length && [el('p', {className:'help', textContent:'אלה תקרות להחזר על הוצאות, עם קבלה. לא סכום שמגיע לבד.'}), ref.map(item), el('div', {className:'acts'}, el('a', {className:'btn', href:'../receipts/', textContent:'לבדוק קבלה'}))]]]),
+    el('div', {className:'acts'}, el('a', {className:'link', href:'../missed/', textContent:'מה פספסתי מאז 2023?'}), btn('לחשב מחדש', 'link', () => { A = NEW(); done = new Set(); start(); })));
+  if(fresh && cash){ count(big, cash, n => 'כ-' + ils(n)); confetti(); } else big.textContent = 'כ-' + ils(cash);
+}
+function draft(r){
+  mili('mail', 'ניסחתי. נשאר לשלוח.'); const t = el('textarea', {className:'mailtext', value:Rights.letter(r, A)}), note = el('div'); t.setAttribute('aria-label', 'נוסח הפנייה');
+  const ready = () => { done.add(r.id); note.replaceChildren(el('div', {className:'acts'}, btn('תזכורת לבדוק תשובה בעוד שבועיים', 'ghost', () => { Rights.remind(r); mili('cal', 'התזכורת מוכנה. פותחים את הקובץ והיא ביומן.'); }))); };
+  const cp = btn('להעתיק', 'ghost', async () => { try{ await navigator.clipboard.writeText(t.value); cp.textContent = 'הועתק'; ready(); }catch{ t.select(); cp.textContent = 'סימנתי, אפשר להעתיק'; } });
+  show(null, () => result(false), el('h2', {textContent:r.t}), el('p', {className:'help', textContent:`הפנייה מיועדת ל${r.to}. כדאי להשלים את מה שבסוגריים.`}), t, el('div', {className:'acts'}, btn('לפתוח במייל שלי', 'btn', () => { const [a, ...b] = t.value.split('\n'); location.href = 'mailto:?subject=' + encodeURIComponent(a.replace(/^נושא:\s*/, '')) + '&body=' + encodeURIComponent(b.join('\n').trim().replace(/\n/g, '\r\n')); ready(); }), cp), note);
+}
+let old = null, r0 = null; try{ old = JSON.parse(sessionStorage.getItem('magia-profile')); r0 = JSON.parse(sessionStorage.getItem('magia-calc')); }catch{}
+if(location.hash === '#days') dates([], true); else if(location.hash !== '#form' && old && old.days > 0 && old.periods && r0){ A = {...NEW(), ...old}; rows = r0; Q = ASK.length; result(false); } else start();
+addEventListener('hashchange', () => location.hash === '#days' ? dates([], true) : start());
+}
+</script>
+</body>
+</html>
