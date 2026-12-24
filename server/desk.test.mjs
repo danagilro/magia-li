@@ -55,6 +55,10 @@ await t('פיסוק ומעבר שורה לא פוסלים ציטוט, אבל מ�
   assert(R.onPage('הטבה למילואים עד 31.12.2026', 'הטבה למילואים עד 31.12.2026 10% הנחה')); assert(!R.onPage('הנחה למילואים 10 20 ימים', 'הנחה למילואים 1020 ימים'));
   for (const q of ['5% הנחה (למעט מלון אחד', '35% הנחה (למעט מלון אחד', 'למשרתי מילואים: 15% ועד', 'למשרתי מילואים: 1.5% ועד 1,50', 'כולל 25% הנחה לכל מלון']) assert(!R.onPage(q, p), q);
 });
+await t('הנחה בלי סכום לא עוברת, ותוכנית בלי מחיר כן', () => {
+  assert(R.vague({ title: 'הנחות מועדון על אופניים', summary: 'תנאים והנחות בלעדיות.' })); assert(R.vague({ title: 'מחיר מיוחד למילואימניקים', summary: 'במלון.' }));
+  assert(!R.vague({ title: 'ליווי אישי של מנטור', summary: 'פגישות אישיות.' })); assert(!R.vague({ title: 'הנחה בחנות', summary: '10% על הכול.' })); assert(!R.vague({ title: 'כניסה חינם', summary: 'בלי הנחה נוספת.' }));
+});
 await t('לבדוק שוב: הקישור חוזר לסייר, ועובר שוב שני סבבים', async () => {
   const w = world({ runs: [S([offer()]), C(review({ verdict: 'fail' })), S([offer()]), C(review()), C(review())] }); await w.tick(4); assert.strictEqual((await w.admin('list')).rejected.length, 1);
   const l = await w.admin('retry', { id: URL1 }); assert.deepStrictEqual([l.rejected.length, l.retry.length], [0, 1]); await w.admin('run'); await w.tick(5);

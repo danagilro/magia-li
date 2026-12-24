@@ -33,11 +33,14 @@ export const forCritic = b => Object.fromEntries(['id', 'title', 'provider', 'su
 export const criticPrompt = (list, today) => 'בדוק את ההטבות האלה לפי ההוראות.\n' + JSON.stringify({ today, benefits: list.map(forCritic) });
 
 // pages: הטקסטים שהמבקר פתח בעצמו. מחזיר את כל הסיבות לא להעביר הלאה
+// "הנחה" בלי אחוז, סכום או דבר ברור שמקבלים לא מספיקה כדי לפרסם
+export const vague = b => { const t = norm([b.title, b.summary].join(' ')); return /הנח[הות]|מחיר(?:ים)? (?:מיוחד|מוזל)|מוזל/.test(t) && !/\d\s*(?:%|₪|ש"ח|שקל)|₪\s*\d|1\s*\+\s*1|חינם|ללא (?:עלות|תשלום)|בלי (?:עלות|תשלום)|במתנה|פטור|חצי מחיר/.test(t); };
 export function judge(b, r, pages, today) {
   const why = [], host = hostOf(b.source_url), all = Object.values(pages).join('\n');
   if (!host) why.push('הכתובת לא תקינה');
   else if (NOT_PROVIDER.some(d => host === d || host.endsWith('.' + d))) why.push('המקור הוא לא הגוף עצמו: ' + host);
   if (!Object.keys(pages).some(u => key(u) === key(b.source_url))) why.push('המבקר לא הצליח לפתוח את הדף');
+  if (vague(b)) why.push('לא כתוב כמה ההנחה');
   if (!b.quotes?.length) why.push('אין ציטוט');
   for (const q of b.quotes || []) if (!onPage(q, all)) why.push('ציטוט שלא נמצא בדף: ' + q.slice(0, 60));
   if (!r || typeof r !== 'object') why.push('המבקר לא החזיר תשובה');
