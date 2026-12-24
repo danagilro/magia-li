@@ -135,7 +135,7 @@ main{min-height:80vh}#out{scroll-margin-top:16px}.slip{overflow-wrap:anywhere}
 const $ = id => document.getElementById(id), DB = SUBMIT_2026, S = Submit;
 const today = new Date().toLocaleDateString('en-CA', {timeZone:'Asia/Jerusalem'}), ROLES = ['אני משרת/ת המילואים', 'בן/בת זוג'];
 // טקסט נכנס לדף רק דרך textContent
-function el(tag, props = {}, ...kids){ const n = Object.assign(document.createElement(tag), props); n.append(...kids.flat().filter(k => k != null && k !== false)); return n; }
+function el(tag, props = {}, ...kids){ const n = Object.assign(document.createElement(tag), props); n.append(...kids.flat(Infinity).filter(k => k != null && k !== false)); return n; }
 const btn = (t, cls, fn) => el('button', {type:'button', className:cls, textContent:t, onclick:fn});
 const out = (t, cls, href) => el('a', {className:cls, href, target:'_blank', rel:'noopener', textContent:t});
 const mili = (p, line) => { $('pic').src = `../mili/${p}.webp`; $('say').textContent = line; };
@@ -146,7 +146,7 @@ $('srcForm').href = DB.form; $('srcPol').href = DB.policy; $('chk').textContent 
 const left = S.diff(today, DB.war_deadline);
 if(left >= 0){ $('soon').hidden = false; $('soon').textContent = `על שירות מ-2023 עד 2025 אפשר להגיש רק עד ${S.day(DB.war_deadline)}. ${left === 0 ? 'זה היום האחרון.' : left === 1 ? 'נשאר יום אחד.' : `נשארו ${left} ימים.`}`; }
 
-function show(...kids){ $('out').replaceChildren(...kids.flat().filter(Boolean)); const h = $('out').querySelector('h2'); if(h && seq++){ h.tabIndex = -1; h.focus({preventScroll:true}); const r = $('out').getBoundingClientRect(); if(r.top < 0 || r.top > innerHeight * .5) $('out').scrollIntoView({block:'start', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); } }
+function show(...kids){ $('out').replaceChildren(...kids.flat(Infinity).filter(Boolean)); const h = $('out').querySelector('h2'); if(h && seq++){ h.tabIndex = -1; h.focus({preventScroll:true}); const r = $('out').getBoundingClientRect(); if(r.top < 0 || r.top > innerHeight * .5) $('out').scrollIntoView({block:'start', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); } }
 async function copy(text, b){
   let ok = true; try{ await navigator.clipboard.writeText(text); }catch{ const t = el('textarea', {value:text}); document.body.append(t); t.select(); ok = document.execCommand('copy'); t.remove(); }
   const was = b.dataset.t ||= b.textContent; b.textContent = ok ? 'הועתק' : 'לא הועתק'; clearTimeout(b.tm); b.tm = setTimeout(() => { b.textContent = was; }, 1800);
@@ -190,7 +190,8 @@ const step = (n, t, ...k) => el('section', {className:'step'}, el('h2', {}, el('
 /* ---- להגיש בקשה ---- */
 function pick(){
   mili('form', 'על מה הבקשה?');
-  show(el('h2', {textContent:'על מה הבקשה?'}), DB.groups.map(([g, t]) => el('div', {className:'grp'}, el('h3', {textContent:t}), el('div', {className:'opts'}, DB.topics.filter(x => x.g === g).map(x => btn(x.t, 'pill', () => prep(x)))))));
+  show(el('h2', {textContent:'על מה הבקשה?'}), DB.groups.map(([g, t]) => el('div', {className:'grp'}, el('h3', {textContent:t}), el('div', {className:'opts'}, DB.topics.filter(x => x.g === g).map(x => btn(x.t, 'pill', () => prep(x)))))),
+    el('p', {className:'why', style:'margin-top:26px'}, 'לא יודעים מה לבקש? ', el('a', {href:'../missed/', textContent:'מה פספסתי מאז 2023?'})));
 }
 function prep(t){
   if(V.topic !== t.id) V = {topic:t.id, role:V.role, sf:V.sf, st:V.st}; // פרטים של נושא אחד לא עוברים לנושא אחר

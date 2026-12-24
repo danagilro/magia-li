@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>מה פספסתי מאז 2023? – מגיע לי</title>
+<meta name="description" content="שאלון קצר לשירות מילואים מאז 7.10.2023: מה אולי עוד אפשר לבקש מקרן הסיוע, כמה ועד מתי.">
+<link rel="icon" href="../mili-avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sand:#E6DEC6;--sand2:#F1ECDD;--paper:#FBF8F0;--ink:#2A3318;--mute:#5E5C42;--violet:#5B2E91;--violet2:#7448B0;--lilac:#EFE6FB;--plum:#2B1747;--ease:cubic-bezier(.32,.72,0,1)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--sand);color:var(--ink);font:17px/1.6 'Rubik',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.top .wrap{display:flex;align-items:center;gap:22px;padding-block:18px}
+.logo{text-decoration:none;font-size:31px;line-height:1;margin-inline-end:auto}
+.ml{white-space:nowrap;font-family:'Fredoka','Rubik',sans-serif;font-weight:600;letter-spacing:-.01em;color:var(--violet)}
+.ml span{display:inline-block}.ml .sp{width:.5em}
+.ml .o{animation:hide 3.6s ease-in-out 1.2s infinite}
+@keyframes hide{0%,58%,100%{opacity:1;filter:blur(0)}68%,82%{opacity:.22;filter:blur(4px)}}
+.top nav{display:flex;gap:20px;font-weight:600;font-size:16px}
+.top nav a{text-decoration:none;padding:8px 0}.top nav a:hover{color:var(--violet)}
+
+main .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:30px 60px;align-items:start;padding-block:30px 80px}
+.intro{position:sticky;top:24px}
+h1{font-weight:900;font-size:clamp(42px,5.6vw,74px);line-height:1.02;letter-spacing:-.02em}
+h1 span{color:var(--violet)}
+.lead{font-weight:500;font-size:clamp(18px,2vw,21px);line-height:1.5;margin-top:16px;max-width:27em}
+.mili{display:flex;align-items:center;gap:18px;margin-top:26px}
+.mili img{width:190px;height:190px;object-fit:contain;flex:none;filter:drop-shadow(0 16px 18px #2B174733)}
+.say{background:var(--violet);color:#fff;border-radius:20px 20px 20px 6px;padding:13px 18px;font-weight:600;line-height:1.45}
+.soon{margin-top:22px;border-inline-start:4px solid var(--violet);padding-inline-start:14px;font-weight:600;max-width:30em}
+
+/* the receipt */
+.slip{background:var(--paper);padding:30px 30px 46px;filter:drop-shadow(0 24px 26px #2A331833);
+--z:12px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%}
+.shade{filter:drop-shadow(0 22px 24px #2A331838)}
+.slip h2{font-size:26px;line-height:1.2;font-weight:800}
+.cut{border:0;border-top:2px dashed #2A331840;margin:24px 0}
+form.pay{display:grid;gap:16px;margin-top:18px}
+.f{display:grid;gap:6px;font-weight:600}
+.f input{width:100%;min-height:52px;border:2px solid #2A331833;border-radius:14px;background:#fff;padding:0 14px;font-weight:600;font-size:18px}
+.f input[aria-invalid=true]{border-color:var(--violet)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.photo{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;margin-top:18px;border:2px dashed #5B2E9188;border-radius:16px;color:var(--violet);font-weight:700;cursor:pointer;text-align:center;padding:6px 14px;transition:background-color .25s var(--ease)}
+.photo:hover{background:var(--lilac)}.photo:focus-within{outline:3px solid var(--violet);outline-offset:3px}
+.photo svg{flex:none}
+.priv{font-size:15px;color:var(--mute);margin-top:8px}
+.stat{font-weight:600;color:var(--violet);margin-top:10px}
+.err{font-weight:600;color:var(--violet)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;border:0;border-radius:999px;background:var(--violet);color:#fff;font-weight:700;padding:8px 26px;text-decoration:none;text-align:center;transition:background-color .25s var(--ease),transform .4s var(--ease)}
+.btn:hover{background:var(--violet2)}.btn:active{transform:scale(.98)}
+.link{border:0;background:none;padding:10px 0;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-align:start}
+.opts{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.pill{min-height:50px;padding:6px 20px;border-radius:999px;border:2px solid #2A331833;background:#fff;font-weight:600;transition:border-color .25s var(--ease),background-color .25s var(--ease)}
+.pill:hover{border-color:var(--violet);background:var(--lilac)}
+.q h2:focus{outline:0}
+.help{color:var(--mute);font-size:15px;margin-top:8px}
+.num{display:flex;gap:10px;margin-top:16px}.num input{width:130px;min-height:52px;border:2px solid #2A331833;border-radius:14px;background:#fff;padding:0 14px;font-weight:700;font-size:20px}
+.crumb{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:space-between;align-items:center;font-size:15px;font-weight:600;color:var(--mute)}
+.verdict{font-weight:700;color:var(--violet);font-size:18px}
+.sum{font-weight:900;font-size:clamp(44px,8vw,62px);line-height:1.05;letter-spacing:-.02em}
+.why{margin-top:6px}
+.dead{background:var(--lilac);border-radius:16px;padding:13px 17px;margin-top:18px;font-weight:600;line-height:1.45}
+.slip h3{font-size:18px;font-weight:700;margin-top:22px}
+.slip ul{padding-inline-start:20px;margin-top:6px}.slip li{margin-top:4px}
+.acts{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:22px}
+.route{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;border-top:1px solid #2A331822}
+.route b:last-of-type{color:var(--violet)}.route span{grid-column:1/-1;font-size:15px;color:var(--mute)}
+.src{font-size:15px;color:var(--mute);margin-top:20px}
+.done{margin-top:34px;grid-column:2}
+.done h2{font-size:22px}.done li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid #2A331833}.done ul{list-style:none;padding:0;margin-top:8px}
+footer{padding:0 0 40px;font-size:15px;color:var(--mute)}
+@media(max-width:940px){main .wrap{grid-template-columns:minmax(0,1fr);gap:26px;padding-block:14px 50px}.intro{position:static}.done{grid-column:1;margin-top:10px}.mili img{width:110px;height:110px}.mili{margin-top:16px}}
+@media(max-width:640px){.top .wrap{gap:14px;padding-block:14px}.logo{font-size:25px}.top nav{gap:14px;font-size:15px}h1{font-size:43px}.slip{padding:24px 18px 42px}.acts .btn{width:100%}}
+@media(max-width:380px){.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+main .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px 50px}
+textarea{display:block;width:100%;min-height:110px;border:1px solid #2A331833;border-radius:14px;background:#fff;padding:10px 14px;font:inherit;color:inherit;resize:vertical}
+.chk{display:flex;gap:10px;font-weight:500;cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--violet);flex:none}
+.ghost{min-height:52px;border-radius:999px;border:2px solid #2A331833;background:#fff;font-weight:600;padding:6px 22px}.ghost:hover{border-color:var(--violet)}
+main{min-height:80vh}#out{scroll-margin-top:16px}.slip{overflow-wrap:anywhere}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.tabs button{flex:1 1 auto;min-height:48px;border:2px solid #2A331833;border-radius:999px;background:#fff;font-weight:600;padding:6px 16px}
+.tabs button:hover{border-color:var(--violet)}.tabs [aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:#fff}
+.grp{margin-top:20px}.grp h3{margin:0}.grp .opts{margin-top:9px}
+.fields{display:grid;gap:16px;margin-top:18px}.f select{width:100%;min-height:52px;border:2px solid #2A331833;border-radius:14px;background:#fff;padding:0 12px;font:inherit;font-weight:600;color:inherit}.f select[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--violet)}
+.f textarea{border-width:2px;margin:0;min-height:90px}.f small{font-weight:400;color:var(--mute);font-size:15px}
+.chk{align-items:flex-start;padding:9px 0;border-top:1px solid #2A331822;line-height:1.45}.chk input{margin-top:2px}
+.copyrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:12px 0;border-top:1px solid #2A331822}
+.copyrow small{color:var(--mute);font-size:15px}.copyrow b{font-weight:700}.copyrow div{display:grid}
+.cp{min-height:44px;border:2px solid #5B2E9155;border-radius:999px;background:#fff;color:var(--violet);font-weight:600;padding:2px 18px;min-width:88px}.cp:hover{background:var(--lilac)}
+.text{min-height:190px;font-size:17px;line-height:1.6;border-width:2px;margin-top:10px}
+.step{margin-top:32px;padding-top:24px;border-top:2px dashed #2A331840}.step h2 b{color:var(--violet)}
+.msg{border-radius:16px;padding:12px 16px;margin-top:12px;font-weight:500;line-height:1.5;background:var(--lilac)}.msg.stop{background:var(--plum);color:#fff;font-weight:600}
+.msg.ok{background:#fff;box-shadow:inset 0 0 0 2px var(--violet);color:var(--violet);font-weight:600}
+.lt{display:grid;grid-template-columns:minmax(0,1fr);width:100%;text-align:start;border:0;border-top:1px solid #2A331822;background:none;padding:13px 0}.lt b{font-weight:700}.lt small{color:var(--mute);font-size:15px}.lt:hover b{color:var(--violet);text-decoration:underline;text-underline-offset:4px}
+.pickr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;padding:12px 0;border-top:1px solid #2A331822;cursor:pointer;align-items:start}.pickr input{width:22px;height:22px;accent-color:var(--violet);margin:2px 0 0}.pickr b{font-weight:600}.pickr small,.found small{color:var(--mute);font-size:15px}.pickr:hover b{color:var(--violet)}.pickr span{display:grid}
+.found{padding:18px 0;border-top:1px solid #2A331822;display:grid;gap:5px}.found h3{margin:0;font-size:19px}.found .amt{font-weight:700;color:var(--violet);font-size:18px;line-height:1.4}.found .cp{justify-self:start;margin-top:8px;padding:6px 22px;text-decoration:none;display:inline-flex;align-items:center}
+.found .q{font-weight:600}.cd{font-weight:900;font-size:clamp(44px,8vw,62px);line-height:1.05;color:var(--violet);letter-spacing:-.02em}
+details.sum{margin-top:26px;border-top:2px dashed #2A331840;padding-top:12px}details.sum summary{font-weight:700;color:var(--violet);cursor:pointer;padding:9px 0}
+#paper{display:none}
+@media(max-width:940px){main .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.tabs button{flex:1 1 40%;padding:6px 10px}.tabs{gap:6px}.acts .ghost{width:100%}.copyrow .cp{min-width:76px;padding:2px 12px}}
+@media print{body{background:#fff;font-size:14pt}body>*:not(#paper){display:none!important}#paper{display:block;white-space:pre-wrap;padding:2cm;line-height:1.8}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<a class="logo" href="../index.html" aria-label="מגיע לי, לדף הבית"><span class="ml" aria-hidden="true"><span>מ</span><span class="o">ג</span><span>י</span><span class="o">ע</span><span class="sp"></span><span>ל</span><span>י</span></span></a>
+<nav aria-label="ניווט"><a href="../benefits/index.html">הטבות</a><a href="../mvp/index.html">מילי</a></nav>
+</div></div>
+
+<main id="main"><div class="wrap">
+<section class="intro">
+<h1>מה פספסתי <span>מאז 2023?</span></h1>
+<p class="lead">עונים על כמה שאלות, ואני מראה מה אולי עוד אפשר לבקש מקרן הסיוע, כמה ועד מתי.</p>
+<div class="mili"><img id="pic" src="../mili/think.webp" alt=""><p class="say" id="say" aria-live="polite">בואו נבדוק אחורה.</p></div>
+<p class="soon" id="soon" hidden></p>
+</section>
+<section class="shade"><div class="slip" id="slip"><div id="out"></div></div></section>
+</div></main>
+<footer><div class="wrap">התשובות נשמרות רק בלשונית הזאת ולא נשלחות. מגיע לי אינו אתר רשמי. הכללים נבדקו מול <a id="srcForm" target="_blank" rel="noopener">הטופס של קרן הסיוע</a> ומול <a id="srcPol" target="_blank" rel="noopener">התקנון שלה</a> ב-<span id="chk"></span>. ההחלטה היא של הקרן.</div></footer>
+<script src="../data/submit-2026.js"></script>
+<script src="../calculator/submit.js"></script>
+<script src="../data/missed-2026.js"></script>
+<script src="../calculator/missed.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), DB = MISSED_2026, S = Submit, today = new Date().toLocaleDateString('en-CA', {timeZone:'Asia/Jerusalem'});
+// טקסט נכנס לדף רק דרך textContent
+function el(tag, props = {}, ...kids){ const n = Object.assign(document.createElement(tag), props); n.append(...kids.flat(Infinity).filter(k => k != null && k !== false)); return n; }
+const btn = (t, cls, fn) => el('button', {type:'button', className:cls, textContent:t, onclick:fn}), mili = (p, line) => { $('pic').src = `../mili/${p}.webp`; $('say').textContent = line; };
+const crumb = (t, back) => el('p', {className:'crumb'}, t, btn('חזרה', 'link', back)), left = S.diff(today, DB.war_deadline), days = n => n === 0 ? 'זה היום האחרון.' : n === 1 ? 'נשאר יום אחד.' : `נשארו ${n} ימים.`;
+$('srcForm').href = SUBMIT_2026.form; $('srcPol').href = SUBMIT_2026.policy; $('chk').textContent = S.day(DB.checked_at);
+if(left >= 0){ $('soon').hidden = false; $('soon').textContent = `על רוב הדברים מ-2023 עד 2025 אפשר להגיש רק עד ${S.day(DB.war_deadline)}. ${days(left)}`; }
+const TIERS = [['א+','a+'],['א','a'],['ב','b'],['ג','c'],['ד','d'],['ה','e']], YN = [['כן', true], ['לא', false]];
+const Q = {
+  combat:{t:'שירתת במערך הלוחם?', h:'הכוונה לשירות בצו 8 עד סוף 2025. אם לא בטוח, אפשר לבדוק במוקד 1111.'}, s45:{t:'היו לך 45 ימי מילואים ברצף, עד סוף 2025?'}, d25:{t:'כמה מימי צו 8 היו בשנת 2025?', num:1},
+  tier:{t:'מה מדרג היחידה שלך ב-2026?', h:'א+ גדודים לוחמים, א חטיבות, ב אוגדות, ג הגמ״ר, ד הדרכה ואבטחה, ה פיקודים ומטות. לבירור: 1111, שלוחה 4 ואז 1.', o:TIERS},
+  s10:{t:'היו לך 10 ימי מילואים ברצף ב-2026?'}, s14:{t:'היו לך 14 ימי מילואים ברצף ב-2026?'}, kid14:{t:'יש לך ילד או ילדה עד גיל 14?', h:'או ילד עם צרכים מיוחדים, עד גיל 21. הכוונה לגיל בזמן השירות.'}, camp26:{t:'שירתת ב-2026 בקיץ או בחופשת החג של הקייטנה?', h:'לפחות 21 ימים ביולי ובאוגוסט, או לפחות 3 ימים בחופשת החג.'}
+};
+let A = {tz:'', d26:''}, P = [], trail = [], seq = 0;
+const num = a => ({...a, tz:+a.tz || 0, d26:+a.d26 || 0}), save = done => { try{ sessionStorage.setItem('magia-missed', JSON.stringify({A, P, done})); }catch{} };
+function show(...kids){ $('out').replaceChildren(...kids.flat(Infinity).filter(Boolean)); const h = $('out').querySelector('h2'); if(h && seq++){ h.tabIndex = -1; h.focus({preventScroll:true}); const r = $('out').getBoundingClientRect(); if(r.top < 0 || r.top > innerHeight * .5) $('out').scrollIntoView({block:'start', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); } }
+function numForm(defs, label, done, extra){
+  const er = el('p', {className:'err', hidden:true}); er.setAttribute('role', 'alert');
+  const f = el('form', {className:'fields', noValidate:true}, defs.map(d => el('label', {className:'f'}, d.l, el('input', {type:'text', inputMode:'numeric', maxLength:4, autocomplete:'off', value:A[d.k] ?? '', name:d.k}), d.h && el('small', {textContent:d.h}))), er, el('div', {className:'acts', style:'margin-top:4px'}, el('button', {className:'btn', textContent:label}), extra));
+  f.onsubmit = e => { e.preventDefault(); let bad = null; const v = {}; for(const d of defs){ const i = f.elements[d.k], x = i.value.trim(), ok = (x === '' && d.opt) || (/^\d+$/.test(x) && +x <= d.max); i.setAttribute('aria-invalid', String(!ok)); if(!ok && !bad){ bad = `צריך מספר בין 0 ל-${d.max}.`; i.focus(); } v[d.k] = x === '' ? '' : +x; }
+    if(!bad && d0(defs) && !(v.tz > 0 || v.d26 > 0)){ bad = 'צריך לכתוב ימי שירות לפחות באחת התקופות.'; f.elements[defs[0].k].focus(); }
+    er.hidden = !bad; er.textContent = bad || ''; if(!bad){ Object.assign(A, v); done(); } };
+  return f;
+}
+const d0 = defs => defs.length === 2;
+function start(){
+  mili('think', 'בואו נבדוק אחורה.');
+  const max26 = Math.max(0, Math.min(366, S.diff('2026-01-01', today) + 1));
+  show(el('h2', {textContent:'כמה ימים שירתת?'}), el('p', {className:'help', textContent:'אפשר בערך. את המספר המדויק רואים באזור האישי באתר המילואים.'}), numForm([{k:'tz', l:'בצו 8, מ-7.10.2023 עד סוף 2025', max:817, opt:1}, {k:'d26', l:'ב-2026, בכל סוג צו', max:max26, opt:1}], 'המשך', pick));
+}
+function pick(){
+  mili('peek', 'מה מזה קרה לך?'); const n = num(A);
+  const items = DB.items.filter(i => !i.with && ((i.war && n.tz) || (i.y26 && n.d26))), go = () => { trail = []; for(const k in Q) delete A[k]; next(); }, label = () => P.length ? 'המשך' : 'לא סימנתי כלום, להראות לי מה יש', b = btn(label(), 'btn', go);
+  show(crumb('כמה ימים שירתת?', start), el('h2', {textContent:'מה קרה בזמן השירות או בגללו?'}), el('p', {className:'help', textContent:'מסמנים כל מה שמתאים. גם אם אין לך כרגע קבלה, כדאי לסמן.'}),
+    DB.groups.map(([g, t]) => { const l = items.filter(i => i.g === g); return l.length && el('div', {className:'grp'}, el('h3', {textContent:t}), el('div', {style:'margin-top:8px'}, l.map(i => el('label', {className:'pickr'}, el('input', {type:'checkbox', checked:P.includes(i.id), onchange:e => { P = P.filter(x => x !== i.id); if(e.target.checked) P.push(i.id); b.textContent = label(); }}), el('span', {}, el('b', {textContent:i.t}), i.hint && el('small', {textContent:i.hint})))))); }).filter(Boolean),
+    el('div', {className:'acts'}, b));
+}
+function next(){ const q = Missed.follow(num(A), P, DB).find(k => A[k] === undefined); q ? ask(q) : result(); }
+function back(){ if(trail.length){ delete A[trail.pop()]; next(); } else pick(); }
+function ask(k){
+  const x = Q[k], put = v => { A[k] = v; trail.push(k); next(); }, idk = btn('לא יודע/ת', 'pill', () => put(null)); mili('think', 'עוד שאלה קטנה.');
+  show(crumb('עוד פרט אחד', back), el('h2', {textContent:x.t}), x.h && el('p', {className:'help', textContent:x.h}), x.num ? numForm([{k, l:'מספר ימים', max:Math.min(365, num(A).tz)}], 'המשך', () => { trail.push(k); next(); }, idk) : el('div', {className:'opts'}, (x.o || YN).map(([t, v]) => btn(t, 'pill', () => put(v))), idk));
+}
+const file = topic => { save(true); try{ sessionStorage.setItem('magia-file', JSON.stringify({topic})); }catch{} location.href = '../submit/'; };
+const card = r => el('div', {className:'found'}, el('h3', {textContent:r.title}), el('p', {className:'amt', textContent:r.sum}), r.verdict === 'maybe' && el('p', {className:'q', textContent:r.miss.length ? 'כדאי לברר: ' + r.miss.join(', ') + '.' : 'כדאי לבדוק את התנאים:'}), r.notes.map(x => el('small', {textContent:x})), r.deadline && r.deadline !== DB.war_deadline && el('small', {textContent:`להגיש עד ${S.day(r.deadline)}.`}), btn('להכין את הבקשה', 'cp', () => file(r.topic)));
+function result(){
+  save(true); const r = Missed.run(num(A), P, DB), war = r.good.filter(x => x.era === 'war' && x.deadline >= today), y26 = r.good.filter(x => x.era === 'y26'), n = war.length + y26.length, over = left < 0;
+  mili(n ? 'party' : 'peek', n ? 'יש מה לבדוק!' : 'הנה מה שמצאתי.');
+  const later = r.more.map(m => ({...m, r:m.r.filter(x => x.era === 'y26' || x.deadline >= today)})).filter(m => m.r.length);
+  show(crumb('התוצאות שלך', () => trail.length ? back() : pick()), el('h2', {textContent:n ? `${n === 1 ? 'מצאתי דבר אחד' : `מצאתי ${n} דברים`} שכדאי לבקש או לבדוק` : P.length ? 'לפי מה שסימנת, לא מצאתי מה לבקש' : 'הנה מה שאפשר לבקש לפי ימי השירות שלך'}),
+    n && el('p', {className:'help', textContent:'אם כבר קיבלת החזר על אותו דבר, לא מגישים שוב. הסכומים הם תקרות, וההחזר לא גבוה ממה ששילמת.'}),
+    war.length && el('section', {className:'step'}, el('h2', {textContent:'על שירות מ-2023 עד 2025'}), !over && el('p', {className:'dead', textContent:`להגיש עד ${S.day(DB.war_deadline)}, אלא אם כתוב אחרת. ${days(left)}`}), el('div', {style:'margin-top:16px'}, war.map(card))),
+    y26.length && el('section', {className:'step'}, el('h2', {textContent:'על שירות ב-2026'}), el('p', {className:'dead', textContent:'ברוב הנושאים מגישים עד שנה מהאירוע.'}), el('div', {style:'margin-top:16px'}, y26.map(card))),
+    n && el('div', {className:'acts'}, btn('להעתיק את הרשימה', 'btn', async e => { const b = e.currentTarget, t = [...war.map(x => `${x.title}: ${x.sum}. להגיש עד ${S.day(x.deadline)}.`), ...y26.map(x => `${x.title} (2026): ${x.sum}. `)].join('\n'); let ok = true; try{ await navigator.clipboard.writeText(t); }catch{ ok = false; } b.textContent = ok ? 'הועתק' : 'לא הועתק'; setTimeout(() => { b.textContent = 'להעתיק את הרשימה'; }, 1800); }), war.length && !over && btn('תזכורת ליומן', 'link', () => remind(war))),
+    later.length && el('details', {className:'sum', open:!P.length}, el('summary', {textContent:P.length ? `עוד ${later.length} דברים לפי ימי השירות שלך, אם קרו גם הם` : `${later.length} דברים אפשריים`}), later.map(m => el('label', {className:'pickr'}, el('input', {type:'checkbox', onchange:e => { P = P.filter(x => x !== m.id); if(e.target.checked) P.push(m.id); }}), el('span', {}, el('b', {textContent:m.title}), el('small', {textContent:m.hint ? m.hint + '. ' + m.r[0].sum : m.r[0].sum})))), el('div', {className:'acts'}, btn('להוסיף את מה שסימנתי', 'btn', next))),
+    r.no.length && el('details', {className:'sum'}, el('summary', {textContent:'מה סימנת ולא מתאים, ולמה'}), r.no.map(x => el('div', {className:'route'}, el('b', {textContent:x.title}), el('span', {textContent:x.why.join(' ')})))),
+    el('div', {className:'acts'}, btn('להתחיל מחדש', 'link', () => { A = {tz:'', d26:''}; P = []; trail = []; try{ sessionStorage.removeItem('magia-missed'); }catch{} start(); })));
+}
+function remind(war){
+  const at = left > 2 ? S.add(DB.war_deadline, -2) : left > 0 ? S.add(today, 1) : today, u = URL.createObjectURL(new Blob([S.ics('להגיש בקשות לקרן הסיוע', at, 'המועד האחרון: ' + S.day(DB.war_deadline) + '. ' + war.map(x => x.title).join(', '), Date.now())], {type:'text/calendar'}));
+  el('a', {href:u, download:'magia-li.ics'}).click(); setTimeout(() => URL.revokeObjectURL(u), 5000); mili('cal', 'התזכורת מוכנה. פותחים את הקובץ והיא נכנסת ליומן.');
+}
+// חזרה ממסך ההגשה: אותן תוצאות, מאותה לשונית
+let old = null; try{ old = JSON.parse(sessionStorage.getItem('magia-missed')); }catch{}
+if(old && old.done && old.A && Array.isArray(old.P)){ A = old.A; P = old.P.filter(x => DB.items.some(i => i.id === x)); result(); } else start();
+}
+</script>
+</body>
+</html>

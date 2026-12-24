@@ -232,6 +232,7 @@ h1,h2,h3,.disp{font-family:'Rubik',sans-serif;font-weight:700;letter-spacing:-.0
 <script src="../data/desk-sync.js"></script>
 <script src="../data/reichman-2027.js"></script>
 <script src="../data/submit-2026.js"></script>
+<script src="../data/missed-2026.js"></script>
 <script src="../chat/knowledge.js"></script>
 <script>
 {
@@ -305,10 +306,11 @@ let done = new Set();
 async function start(){
   pose('wave', 'היי, אני מילי!');
   await mili('<p>היי, אני <b>מילי</b>, קצינת הת״ש האישית שלך 🪖</p><p>אני בודקת מה מגיע לך מהמילואים, מכינה את הפניות ומזכירה מועדים.</p><p>אפשר <b>לשאול אותי כל שאלה</b> למטה, או להתחיל מהימים שלך ואחשב לך סכום.</p>', 400);
-  chips([['📎 להעלות טופס 3010', ()=>$('file').click(), true], ['✏️ להזין תאריכים', manual], ['🧾 לבדוק קבלה', receipts], ['🎓 להציל את הסמסטר', semester], ['📝 להגיש בקשה או ערעור', submit], ...ASK.slice(0,2).map(q=>[q, ()=>answer(q)])]);
+  chips([['📎 להעלות טופס 3010', ()=>$('file').click(), true], ['✏️ להזין תאריכים', manual], ['🧾 לבדוק קבלה', receipts], ['🎓 להציל את הסמסטר', semester], ['📝 להגיש בקשה או ערעור', submit], ['🔎 מה פספסתי מאז 2023?', missed], ...ASK.slice(0,2).map(q=>[q, ()=>answer(q)])]);
 }
 function receipts(){ location.href = '../receipts/index.html'; }
 function semester(){ location.href = '../semester/index.html'; }
+function missed(){ location.href = '../missed/index.html'; }
 function submit(tab){ location.href = '../submit/index.html' + (typeof tab === 'string' ? '#' + tab : ''); }
 
 const today = () => new Date().toLocaleDateString('en-CA', {timeZone:'Asia/Jerusalem'});
@@ -494,7 +496,7 @@ async function answer(q){
   const out = bubble('<span class="typing"><span></span><span></span><span></span></span>');
   try{
     await Promise.race([desk, wait(2500)]);
-    const docs = MiliKnowledge.build({rules:RULES_2026, refunds:REFUNDS_2026, benefits:BENEFITS_DB, calc:Calc3010, extra:[...REICHMAN_2027.facts, ...SUBMIT_2026.facts]}, profile.days ? profile : null, today());
+    const docs = MiliKnowledge.build({rules:RULES_2026, refunds:REFUNDS_2026, benefits:BENEFITS_DB, calc:Calc3010, extra:[...REICHMAN_2027.facts, ...SUBMIT_2026.facts, ...MISSED_2026.facts]}, profile.days ? profile : null, today());
     const clean = MiliKnowledge.mask(q), found = MiliKnowledge.find(clean, lastQ, docs);
     let r = MiliKnowledge.direct(clean, found, !!profile.days);
     if(API && r.code==='facts'){
@@ -520,6 +522,7 @@ async function answer(q){
       pose('wave', 'עוד שאלה?');
       if(used.some(d=>d.action==='receipts')) next.push(['🧾 לבדוק קבלה', receipts, true]);
       if(used.some(d=>d.action==='semester')) next.push(['🎓 לבנות לי תוכנית לסמסטר', semester, true]);
+      if(used.some(d=>d.action==='missed'||d.id==='deadlines')) next.push(['🔎 מה פספסתי מאז 2023?', missed, true]);
       const sub = used.find(d=>d.action==='submit');
       if(sub) next.push(sub.id==='submit-appeal' ? ['📝 להכין ערעור', ()=>submit('appeal'), true] : sub.id==='submit-letters' ? ['✉️ למכתבים המוכנים', ()=>submit('letters'), true] : ['📝 מילי מגישה איתי', submit, true]);
       if(used.some(d=>d.action==='benefits')) next.push(['לכל ההטבות', ()=>{ location.href='../benefits/index.html'; }]);
