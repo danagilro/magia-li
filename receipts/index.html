@@ -199,7 +199,7 @@ function result(all){
     const n = [...b.notes, 'אם כבר קיבלת החזר על אותו נושא באותה שנה, הסכום יכול להיות קטן יותר.'];
     box.append(el('h3', {textContent:'כדאי לדעת'}), el('ul', {}, ...n.map(d => el('li', {textContent:d}))));
     if(ok.length > 1){ box.append(el('h3', {textContent:'מסלולים נוספים לאותה קבלה'}), el('p', {className:'help', textContent:'על אותה הוצאה אפשר לקבל החזר פעם אחת, אז בוחרים מסלול.'}), ...ok.slice(1).map(r => el('div', {className:'route'}, el('b', {textContent:r.title}), el('b', {textContent:'עד ' + ils(r.amount)}), el('span', {textContent:`${r.why}. להגיש עד ${day(r.deadline)}.${r.verify ? ' כדאי לוודא עם הקרן שטיפול מ-2026 מתאים.' : ''}`})))); }
-    box.append(el('div', {className:'acts'}, el('a', {className:'btn', href:b.submit, target:'_blank', rel:'noopener', textContent:'להגשה באתר המילואים'}), btn('תזכורת ליומן', 'link', () => remind(b))));
+    box.append(el('div', {className:'acts'}, el('a', {className:'btn', href:b.submit, target:'_blank', rel:'noopener', textContent:'להגשה באתר המילואים'}), btn('מילי מגישה איתי', 'link', () => withMili(b)), btn('תזכורת ליומן', 'link', () => remind(b))));
   } else if(maybe.length){
     mili('think', 'חסר לי פרט אחד כדי לדעת.');
     box.append(el('h2', {textContent:'אולי מגיע לך. חסר לי פרט'}), el('p', {className:'why', textContent:'כדאי לברר ולחזור אליי:'}), el('ul', {}, ...[...new Set(maybe.flatMap(r => r.unsure))].map(k => el('li', {textContent:DB.questions[k].text}))), el('p', {className:'dead', textContent:`המועד האחרון להגשה: ${day(maybe[0].deadline)}.`}));
@@ -211,6 +211,12 @@ function result(all){
   box.append(source(), ...foot()); show(box);
   if(!exp.logged){ exp.logged = el('li'); $('list').prepend(exp.logged); $('done').hidden = false; }
   exp.logged.replaceChildren(el('span', {textContent:`${label}, ${day(exp.date)}`}), el('b', {textContent: ok.length ? 'עד ' + ils(ok[0].amount) : maybe.length ? 'חסר פרט' : 'אין החזר'}));
+}
+// מעבר למסך ההגשה עם הנושא, הסכום והתאריך. נשמר רק בלשונית הזאת, ולא בכתובת
+function withMili(r){
+  const t = r.id.startsWith('mental') || ['emotional','couple','combined'].includes(r.id) ? 'therapy' : r.id === 'tutoring' ? 'students' : r.id;
+  try{ sessionStorage.setItem('magia-file', JSON.stringify({topic:t, amount:exp.amount, date:exp.date})); }catch{}
+  location.href = '../submit/';
 }
 function remind(r){
   const t = Date.parse(today), at = new Date(Math.min(Date.parse(r.deadline), Math.max(t + 864e5, Date.parse(r.deadline) - 14 * 864e5))), ymd = d => d.toISOString().slice(0, 10).replace(/-/g, '');

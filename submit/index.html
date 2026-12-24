@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>מילי מגישה איתי – מגיע לי</title>
+<meta name="description" content="מילי עוברת איתך על הטופס של קרן הסיוע: באיזה נושא לבחור, מה לכתוב ומה לצרף. וגם ערעור על בקשה שנדחתה ומכתבים מוכנים.">
+<link rel="icon" href="../mili-avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sand:#E6DEC6;--sand2:#F1ECDD;--paper:#FBF8F0;--ink:#2A3318;--mute:#5E5C42;--violet:#5B2E91;--violet2:#7448B0;--lilac:#EFE6FB;--plum:#2B1747;--ease:cubic-bezier(.32,.72,0,1)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--sand);color:var(--ink);font:17px/1.6 'Rubik',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.top .wrap{display:flex;align-items:center;gap:22px;padding-block:18px}
+.logo{text-decoration:none;font-size:31px;line-height:1;margin-inline-end:auto}
+.ml{white-space:nowrap;font-family:'Fredoka','Rubik',sans-serif;font-weight:600;letter-spacing:-.01em;color:var(--violet)}
+.ml span{display:inline-block}.ml .sp{width:.5em}
+.ml .o{animation:hide 3.6s ease-in-out 1.2s infinite}
+@keyframes hide{0%,58%,100%{opacity:1;filter:blur(0)}68%,82%{opacity:.22;filter:blur(4px)}}
+.top nav{display:flex;gap:20px;font-weight:600;font-size:16px}
+.top nav a{text-decoration:none;padding:8px 0}.top nav a:hover{color:var(--violet)}
+
+main .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:30px 60px;align-items:start;padding-block:30px 80px}
+.intro{position:sticky;top:24px}
+h1{font-weight:900;font-size:clamp(42px,5.6vw,74px);line-height:1.02;letter-spacing:-.02em}
+h1 span{color:var(--violet)}
+.lead{font-weight:500;font-size:clamp(18px,2vw,21px);line-height:1.5;margin-top:16px;max-width:27em}
+.mili{display:flex;align-items:center;gap:18px;margin-top:26px}
+.mili img{width:190px;height:190px;object-fit:contain;flex:none;filter:drop-shadow(0 16px 18px #2B174733)}
+.say{background:var(--violet);color:#fff;border-radius:20px 20px 20px 6px;padding:13px 18px;font-weight:600;line-height:1.45}
+.soon{margin-top:22px;border-inline-start:4px solid var(--violet);padding-inline-start:14px;font-weight:600;max-width:30em}
+
+/* the receipt */
+.slip{background:var(--paper);padding:30px 30px 46px;filter:drop-shadow(0 24px 26px #2A331833);
+--z:12px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%}
+.shade{filter:drop-shadow(0 22px 24px #2A331838)}
+.slip h2{font-size:26px;line-height:1.2;font-weight:800}
+.cut{border:0;border-top:2px dashed #2A331840;margin:24px 0}
+form.pay{display:grid;gap:16px;margin-top:18px}
+.f{display:grid;gap:6px;font-weight:600}
+.f input{width:100%;min-height:52px;border:2px solid #2A331833;border-radius:14px;background:#fff;padding:0 14px;font-weight:600;font-size:18px}
+.f input[aria-invalid=true]{border-color:var(--violet)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.photo{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;margin-top:18px;border:2px dashed #5B2E9188;border-radius:16px;color:var(--violet);font-weight:700;cursor:pointer;text-align:center;padding:6px 14px;transition:background-color .25s var(--ease)}
+.photo:hover{background:var(--lilac)}.photo:focus-within{outline:3px solid var(--violet);outline-offset:3px}
+.photo svg{flex:none}
+.priv{font-size:15px;color:var(--mute);margin-top:8px}
+.stat{font-weight:600;color:var(--violet);margin-top:10px}
+.err{font-weight:600;color:var(--violet)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;border:0;border-radius:999px;background:var(--violet);color:#fff;font-weight:700;padding:8px 26px;text-decoration:none;text-align:center;transition:background-color .25s var(--ease),transform .4s var(--ease)}
+.btn:hover{background:var(--violet2)}.btn:active{transform:scale(.98)}
+.link{border:0;background:none;padding:10px 0;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-align:start}
+.opts{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.pill{min-height:50px;padding:6px 20px;border-radius:999px;border:2px solid #2A331833;background:#fff;font-weight:600;transition:border-color .25s var(--ease),background-color .25s var(--ease)}
+.pill:hover{border-color:var(--violet);background:var(--lilac)}
+.q h2:focus{outline:0}
+.help{color:var(--mute);font-size:15px;margin-top:8px}
+.num{display:flex;gap:10px;margin-top:16px}.num input{width:130px;min-height:52px;border:2px solid #2A331833;border-radius:14px;background:#fff;padding:0 14px;font-weight:700;font-size:20px}
+.crumb{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:space-between;align-items:center;font-size:15px;font-weight:600;color:var(--mute)}
+.verdict{font-weight:700;color:var(--violet);font-size:18px}
+.sum{font-weight:900;font-size:clamp(44px,8vw,62px);line-height:1.05;letter-spacing:-.02em}
+.why{margin-top:6px}
+.dead{background:var(--lilac);border-radius:16px;padding:13px 17px;margin-top:18px;font-weight:600;line-height:1.45}
+.slip h3{font-size:18px;font-weight:700;margin-top:22px}
+.slip ul{padding-inline-start:20px;margin-top:6px}.slip li{margin-top:4px}
+.acts{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:22px}
+.route{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;border-top:1px solid #2A331822}
+.route b:last-of-type{color:var(--violet)}.route span{grid-column:1/-1;font-size:15px;color:var(--mute)}
+.src{font-size:15px;color:var(--mute);margin-top:20px}
+.done{margin-top:34px;grid-column:2}
+.done h2{font-size:22px}.done li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid #2A331833}.done ul{list-style:none;padding:0;margin-top:8px}
+footer{padding:0 0 40px;font-size:15px;color:var(--mute)}
+@media(max-width:940px){main .wrap{grid-template-columns:minmax(0,1fr);gap:26px;padding-block:14px 50px}.intro{position:static}.done{grid-column:1;margin-top:10px}.mili img{width:110px;height:110px}.mili{margin-top:16px}}
+@media(max-width:640px){.top .wrap{gap:14px;padding-block:14px}.logo{font-size:25px}.top nav{gap:14px;font-size:15px}h1{font-size:43px}.slip{padding:24px 18px 42px}.acts .btn{width:100%}}
+@media(max-width:380px){.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+main .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px 50px}
+textarea{display:block;width:100%;min-height:110px;border:1px solid #2A331833;border-radius:14px;background:#fff;padding:10px 14px;font:inherit;color:inherit;resize:vertical}
+.chk{display:flex;gap:10px;font-weight:500;cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--violet);flex:none}
+.ghost{min-height:52px;border-radius:999px;border:2px solid #2A331833;background:#fff;font-weight:600;padding:6px 22px}.ghost:hover{border-color:var(--violet)}
+main{min-height:80vh}#out{scroll-margin-top:16px}.slip{overflow-wrap:anywhere}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.tabs button{flex:1 1 auto;min-height:48px;border:2px solid #2A331833;border-radius:999px;background:#fff;font-weight:600;padding:6px 16px}
+.tabs button:hover{border-color:var(--violet)}.tabs [aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:#fff}
+.grp{margin-top:20px}.grp h3{margin:0}.grp .opts{margin-top:9px}
+.fields{display:grid;gap:16px;margin-top:18px}.f select{width:100%;min-height:52px;border:2px solid #2A331833;border-radius:14px;background:#fff;padding:0 12px;font:inherit;font-weight:600;color:inherit}.f select[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--violet)}
+.f textarea{border-width:2px;margin:0;min-height:90px}.f small{font-weight:400;color:var(--mute);font-size:15px}
+.chk{align-items:flex-start;padding:9px 0;border-top:1px solid #2A331822;line-height:1.45}.chk input{margin-top:2px}
+.copyrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:12px 0;border-top:1px solid #2A331822}
+.copyrow small{color:var(--mute);font-size:15px}.copyrow b{font-weight:700}.copyrow div{display:grid}
+.cp{min-height:44px;border:2px solid #5B2E9155;border-radius:999px;background:#fff;color:var(--violet);font-weight:600;padding:2px 18px;min-width:88px}.cp:hover{background:var(--lilac)}
+.text{min-height:190px;font-size:17px;line-height:1.6;border-width:2px;margin-top:10px}
+.step{margin-top:32px;padding-top:24px;border-top:2px dashed #2A331840}.step h2 b{color:var(--violet)}
+.msg{border-radius:16px;padding:12px 16px;margin-top:12px;font-weight:500;line-height:1.5;background:var(--lilac)}.msg.stop{background:var(--plum);color:#fff;font-weight:600}
+.msg.ok{background:#fff;box-shadow:inset 0 0 0 2px var(--violet);color:var(--violet);font-weight:600}
+.lt{display:grid;grid-template-columns:minmax(0,1fr);width:100%;text-align:start;border:0;border-top:1px solid #2A331822;background:none;padding:13px 0}.lt b{font-weight:700}.lt small{color:var(--mute);font-size:15px}.lt:hover b{color:var(--violet);text-decoration:underline;text-underline-offset:4px}
+#paper{display:none}
+@media(max-width:940px){main .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.tabs button{flex:1 1 40%;padding:6px 10px}.tabs{gap:6px}.acts .ghost{width:100%}.copyrow .cp{min-width:76px;padding:2px 12px}}
+@media print{body{background:#fff;font-size:14pt}body>*:not(#paper){display:none!important}#paper{display:block;white-space:pre-wrap;padding:2cm;line-height:1.8}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<a class="logo" href="../index.html" aria-label="מגיע לי, לדף הבית"><span class="ml" aria-hidden="true"><span>מ</span><span class="o">ג</span><span>י</span><span class="o">ע</span><span class="sp"></span><span>ל</span><span>י</span></span></a>
+<nav aria-label="ניווט"><a href="../benefits/index.html">הטבות</a><a href="../mvp/index.html">מילי</a></nav>
+</div></div>
+
+<main id="main"><div class="wrap">
+<section class="intro">
+<h1>מילי <span>מגישה איתי</span></h1>
+<p class="lead">בקשה לקרן הסיוע, ערעור או מכתב: אני אומרת מה לבחור, מה לכתוב ומה לצרף. את ההגשה עושים באתר הרשמי.</p>
+<div class="mili"><img id="pic" src="../mili/form.webp" alt=""><p class="say" id="say" aria-live="polite">בואו נעשה את זה יחד.</p></div>
+<p class="soon" id="soon" hidden></p>
+</section>
+<section class="shade"><div class="slip" id="slip">
+<div class="tabs" id="tabs" role="group" aria-label="מה עושים?"><button type="button" data-m="file">להגיש בקשה</button><button type="button" data-m="appeal">דחו לי את הבקשה</button><button type="button" data-m="letters">מכתבים מוכנים</button></div>
+<div id="out"></div>
+</div></section>
+</div></main>
+<footer><div class="wrap">מה שכותבים כאן נשאר במכשיר ולא נשלח לשום מקום. מגיע לי אינו אתר רשמי. הכללים נבדקו מול <a id="srcForm" target="_blank" rel="noopener">הטופס של קרן הסיוע</a> ומול <a id="srcPol" target="_blank" rel="noopener">התקנון שלה</a> ב-<span id="chk"></span>. ההחלטה היא של הקרן.</div></footer>
+<div id="paper"></div>
+<script src="../data/submit-2026.js"></script>
+<script src="../calculator/submit.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), DB = SUBMIT_2026, S = Submit;
+const today = new Date().toLocaleDateString('en-CA', {timeZone:'Asia/Jerusalem'}), ROLES = ['אני משרת/ת המילואים', 'בן/בת זוג'];
+// טקסט נכנס לדף רק דרך textContent
+function el(tag, props = {}, ...kids){ const n = Object.assign(document.createElement(tag), props); n.append(...kids.flat().filter(k => k != null && k !== false)); return n; }
+const btn = (t, cls, fn) => el('button', {type:'button', className:cls, textContent:t, onclick:fn});
+const out = (t, cls, href) => el('a', {className:cls, href, target:'_blank', rel:'noopener', textContent:t});
+const mili = (p, line) => { $('pic').src = `../mili/${p}.webp`; $('say').textContent = line; };
+const ul = a => el('ul', {}, a.map(x => el('li', {textContent:x}))), msg = (t, cls = '') => el('p', {className:'msg ' + cls, textContent:t});
+const crumb = (t, back) => el('p', {className:'crumb'}, t, btn('חזרה', 'link', back));
+let mode = 'file', V = {}, A = {}, L = {}, seq = 0;
+$('srcForm').href = DB.form; $('srcPol').href = DB.policy; $('chk').textContent = S.day(DB.checked_at);
+const left = S.diff(today, DB.war_deadline);
+if(left >= 0){ $('soon').hidden = false; $('soon').textContent = `על שירות מ-2023 עד 2025 אפשר להגיש רק עד ${S.day(DB.war_deadline)}. ${left === 0 ? 'זה היום האחרון.' : left === 1 ? 'נשאר יום אחד.' : `נשארו ${left} ימים.`}`; }
+
+function show(...kids){ $('out').replaceChildren(...kids.flat().filter(Boolean)); const h = $('out').querySelector('h2'); if(h && seq++){ h.tabIndex = -1; h.focus({preventScroll:true}); const r = $('out').getBoundingClientRect(); if(r.top < 0 || r.top > innerHeight * .5) $('out').scrollIntoView({block:'start', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); } }
+async function copy(text, b){
+  let ok = true; try{ await navigator.clipboard.writeText(text); }catch{ const t = el('textarea', {value:text}); document.body.append(t); t.select(); ok = document.execCommand('copy'); t.remove(); }
+  const was = b.dataset.t ||= b.textContent; b.textContent = ok ? 'הועתק' : 'לא הועתק'; clearTimeout(b.tm); b.tm = setTimeout(() => { b.textContent = was; }, 1800);
+}
+const row = r => { const b = r.copy && btn('העתקה', 'cp', e => copy(r.v, e.currentTarget)); if(b) b.setAttribute('aria-label', 'העתקה: ' + r.f); return el('div', {className:'copyrow'}, el('div', {}, el('small', {textContent:r.f}), el('b', {textContent:r.v || 'חסר'}), r.hint && el('small', {textContent:r.hint})), b); };
+function save(title, date, text, note){ const u = URL.createObjectURL(new Blob([S.ics(title, date, text, Date.now())], {type:'text/calendar'})); el('a', {href:u, download:'magia-li.ics'}).click(); setTimeout(() => URL.revokeObjectURL(u), 5000); mili('cal', note); }
+
+// שדה אחד: [מפתח, תווית, סוג, רשות, אפשרויות, דוגמה]
+function field(o, k, label, type = 'text', x = {}){
+  let i; const set = e => { o[k] = e.target.value; i.removeAttribute('aria-invalid'); };
+  if(type === 'pick'){ if(!x.opts.includes(o[k])) delete o[k]; i = el('select', {onchange:set}, el('option', {value:'', textContent:'בחירה'}), x.opts.map(v => el('option', {value:v, textContent:v}))); i.value = o[k] || ''; }
+  else if(type === 'long') i = el('textarea', {value:o[k] || '', maxLength:600, oninput:set});
+  else i = el('input', {type:type === 'date' ? 'date' : 'text', value:o[k] || '', autocomplete:'off', oninput:set, placeholder:x.ph || '', maxLength:120, inputMode:x.num ? 'decimal' : 'text'});
+  if(type === 'date') i.min = '2000-01-01'; i.dataset.k = k;
+  return el('label', {className:'f'}, label, i, x.help && el('small', {textContent:x.help}));
+}
+// טופס קצר: בודק שדות חובה ותאריכים, ורק אז ממשיך
+function ask(o, defs, label, done, extra){
+  const er = el('p', {className:'err', hidden:true}); er.setAttribute('role', 'alert');
+  const f = el('form', {className:'fields', noValidate:true}, defs.map(d => field(o, d.k, d.l, d.type, d)), er, el('div', {className:'acts', style:'margin-top:4px'}, el('button', {className:'btn', textContent:label}), extra));
+  f.onsubmit = e => { e.preventDefault(); let bad = null;
+    for(const d of defs){ const i = f.querySelector(`[data-k="${d.k}"]`), v = String(o[d.k] ?? '').trim(), p = !v ? (d.opt ? null : 'צריך למלא: ' + d.l.replace(/\?$/, '') + '.') : d.type === 'date' && !S.isDate(v) ? 'התאריך לא תקין.' : d.max && v > d.max ? 'התאריך עוד לא הגיע.' : d.sum && isNaN(S.amount(v)) ? 'צריך סכום במספרים, למשל 480.' : d.re && !d.re.test(v) ? d.err : null; i.setAttribute('aria-invalid', String(!!p)); if(p && !bad){ bad = p; i.focus(); } }
+    er.hidden = !bad; er.textContent = bad || ''; if(!bad) done(); };
+  return f;
+}
+function textBox(text, label){
+  const t = el('textarea', {className:'text', value:text}), w = el('div'); t.setAttribute('aria-label', label);
+  const chk = () => { const s = S.scan(t.value); w.replaceChildren(...(s.length ? [msg('כדאי לבדוק לפני שמעתיקים. ' + s.map(x => `${x.kind}: ${x.word}`).join(' · ') + (s.some(x => x.kind !== 'חסר') ? '. בטופס מבקשים לא לכתוב דרגה, יחידה, תפקיד, מיקום או עיסוק בלחימה.' : '.'))] : [])); };
+  t.oninput = chk; chk(); return {t, node:el('div', {}, t, w, el('div', {className:'acts', style:'margin-top:12px'}, btn('העתקת הטקסט', 'btn', e => copy(t.value, e.currentTarget))))};
+}
+function fileCheck(){
+  const w = el('div'), i = el('input', {type:'file', multiple:true, className:'sr'});
+  i.onchange = async () => { const list = [...i.files]; if(!list.length) return; const L = [];
+    for(const f of list){ let locked = false; try{ if(/\.pdf$/i.test(f.name) && f.size < 3e7) locked = S.isLocked(new TextDecoder('latin1').decode(await f.arrayBuffer())); }catch{} L.push({name:f.name, size:f.size, locked}); }
+    const r = S.files(L, DB); i.value = '';
+    w.replaceChildren(...r.bad.map(x => msg(x, 'stop')), ...r.warn.map(x => msg(x)), ...(r.bad.length ? [] : [msg(`${L.length === 1 ? 'הקובץ מתאים' : `${L.length} הקבצים מתאימים`} לטופס. משקל כולל: ${(r.total / 1048576).toFixed(1)}MB.`, 'ok')])); };
+  return el('div', {}, el('label', {className:'photo'}, 'לבדוק שהקבצים יתקבלו', i), el('p', {className:'priv', textContent:'הקבצים לא נשלחים. אני בודקת רק כמות, גודל, סוג וסיסמה. את התוכן כדאי לעבור לבד.'}), w);
+}
+const step = (n, t, ...k) => el('section', {className:'step'}, el('h2', {}, el('b', {textContent:n + '. '}), t), k);
+
+/* ---- להגיש בקשה ---- */
+function pick(){
+  mili('form', 'על מה הבקשה?');
+  show(el('h2', {textContent:'על מה הבקשה?'}), DB.groups.map(([g, t]) => el('div', {className:'grp'}, el('h3', {textContent:t}), el('div', {className:'opts'}, DB.topics.filter(x => x.g === g).map(x => btn(x.t, 'pill', () => prep(x)))))));
+}
+function prep(t){
+  if(V.topic !== t.id) V = {topic:t.id, role:V.role, sf:V.sf, st:V.st}; // פרטים של נושא אחד לא עוברים לנושא אחר
+  mili('think', 'רגע לפני שמתחילים.');
+  const ext = t.ext, L1 = DB.letters.find(l => l.id === t.letter);
+  show(crumb('להגיש בקשה', pick), el('h2', {textContent:t.t}), el('h3', {textContent:ext ? 'חשוב לדעת' : 'למי זה מתאים'}), ul([...t.who, ...(ext ? [t.how] : [])]),
+    t.docs.length ? [el('h3', {textContent:'מה לצרף'}), t.docs.map(d => el('label', {className:'chk'}, el('input', {type:'checkbox'}), el('span', {textContent:d})))] : null,
+    t.ready ? [el('h3', {textContent:'כדאי שיהיה לידך'}), ul(t.ready)] : null,
+    el('div', {className:'acts'}, ext ? out('לפתוח את הטופס הרשמי', 'btn', DB[ext]) : btn('יש לי הכול, להמשיך', 'btn', () => details(t)), L1 && btn('להכין מכתב: ' + L1.t, 'link', () => { go('letters', true); letter(L1, () => { go('file', true); prep(t); }); })),
+    ext && t.docs.length ? el('section', {className:'step'}, el('h2', {textContent:'לבדוק את הקבצים'}), fileCheck()) : null);
+}
+function details(t){
+  mili('form', 'רק כמה פרטים.');
+  const defs = [...(t.norole ? [] : [{k:'role', l:'מי מגיש/ה?', type:'pick', opts:ROLES}]), {k:'sf', l:'מתי התחיל שירות המילואים?', type:'date', max:today}, {k:'st', l:'מתי הוא הסתיים?', type:'date', help:'אם השירות עוד נמשך, אפשר לכתוב את תאריך הסיום הצפוי.'},
+    ...t.fields.map(f => ({...f, type:f.type === 'number' ? 'text' : f.type, num:f.type === 'number', re:f.type === 'number' ? /^\d{1,4}$/ : null, err:'צריך מספר.', max:f.type === 'date' && !['date','to'].includes(f.k) ? today : null})), ...(t.fixed ? [] : [{k:'amount', l:'כמה כסף לבקש, בשקלים?', type:'text', sum:1, num:1, help:'הסכום המלא ששילמת על הנושא הזה. הקרן לא מחזירה יותר מהסכום שכתוב בטופס.'}])];
+  if(!V.role) V.role = ROLES[0];
+  show(crumb(t.t, () => prep(t)), el('h2', {textContent:'כמה פרטים, ואני מנסחת'}), ask(V, defs, 'להכין לי את הבקשה', () => ready(t)));
+}
+function ready(t){
+  const v = {...V, amount:t.fixed || S.amount(V.amount)}; if(v.n) v.n = +v.n;
+  const c = S.check(t, v, DB, today), b = S.build(t, v);
+  if(c.bad.length){ mili('peek', 'עצרתי אותנו רגע.'); show(crumb(t.t, () => details(t)), el('h2', {textContent:'לפני שמגישים, יש משהו לתקן'}), c.bad.map(x => msg(x, 'stop')), el('div', {className:'acts'}, btn('לתקן את הפרטים', 'btn', () => details(t)), btn('לבחור נושא אחר', 'link', pick))); return; }
+  mili('party', 'מוכן! עכשיו רק להעתיק.');
+  const tb = textBox(b.text, 'טקסט חופשי'), num = {num:'', sent:today};
+  show(crumb(t.t, () => details(t)), el('h2', {textContent:'הבקשה שלך מוכנה'}), c.deadline && el('p', {className:'dead', textContent:`המועד האחרון להגשה: ${S.day(c.deadline)}. ${c.left === 0 ? 'זה היום האחרון.' : c.left === 1 ? 'נשאר יום אחד.' : `נשארו ${c.left} ימים.`}`}), c.warn.map(x => msg(x)),
+    step(1, 'פותחים את הטופס', el('p', {className:'why', textContent:'הוא נפתח בלשונית נפרדת. חוזרים לכאן כדי להעתיק.'}), el('div', {className:'acts'}, out('לפתוח את הטופס הרשמי', 'btn', DB.open))),
+    step(2, 'בוחרים ומעתיקים', el('div', {style:'margin-top:12px'}, b.rows.map(row)), el('h3', {textContent:'טקסט חופשי'}), el('p', {className:'help', textContent:'אפשר לשנות. כדאי לוודא שכל מה שכתוב נכון.'}), tb.node),
+    step(3, 'ממלאים לבד', el('p', {className:'why', textContent:'את הפרטים האלה אני לא מבקשת ממך:'}), ul([...(t.ready || []), ...DB.self])),
+    step(4, 'מצרפים קבצים', ul(t.docs), fileCheck()),
+    step(5, 'שולחים ושומרים את המספר', el('p', {className:'why', textContent:`התשובה מגיעה בדרך כלל תוך ${DB.reply_days} ימי עסקים. בנושאי שכר ובמקרים חריגים זה יכול לקחת יותר.`}),
+      ask(num, [{k:'num', l:'מספר הבקשה', opt:1, type:'text'}, {k:'sent', l:'מתי שלחת?', type:'date', max:today}], 'תזכורת ליומן', () => { const due = S.business(num.sent, DB.reply_days); save('לבדוק תשובה מקרן הסיוע: ' + t.t, due, `${num.num ? 'מספר בקשה: ' + num.num + '. ' : ''}אם אין תשובה, אפשר לשאול בוואטסאפ: ${DB.whatsapp}`, `התזכורת מוכנה ל-${S.day(due)}. פותחים את הקובץ והיא נכנסת ליומן.`); })),
+    el('div', {className:'acts'}, btn('להכין עוד בקשה', 'link', () => { V = {role:V.role, sf:V.sf, st:V.st}; pick(); })));
+}
+
+/* ---- ערעור ---- */
+function appealStart(){
+  mili('think', 'מה כתבו לך?');
+  const o = (w, t) => btn(t, 'pill', () => { A.what = w; appealAsk(); });
+  show(el('h2', {textContent:'מה הייתה התשובה?'}), el('div', {className:'opts'}, o('rejected', 'דחו את הבקשה'), o('partial', 'אישרו רק חלק'), o('docs', 'ביקשו עוד מסמכים'), o('wait', 'אין תשובה')));
+}
+function appealAsk(){
+  const w = A.what, full = w === 'rejected' || w === 'partial', AP = DB.appeal, R = AP.reasons;
+  mili('form', full ? 'נכין ערעור מסודר.' : 'עוד פרט אחד.');
+  const defs = [{k:'subject', l:'מה היה נושא הבקשה?', type:'pick', opts:AP.subjects}, ...(w === 'docs' ? [] : [{k:'date', l:w === 'wait' ? 'מתי שלחת את הבקשה?' : 'מתי קיבלת את התשובה?', type:'date', max:today}]),
+    ...(full ? [{k:'num', l:'מספר הבקשה', type:'text', re:/^\d{8}$/, err:'מספר הבקשה הוא 8 ספרות. הוא מופיע בהודעה שקיבלת.', help:'8 ספרות, מההודעה שקיבלת.'}, {k:'why', l:'מה הסיבה שכתבו?', type:'pick', opts:R.map(r => r.t)}, {k:'more', l:'מה חשוב שידעו?', type:'long', opt:1, help:'לא חובה. עובדות קצרות: מה קרה ומתי, ואיזה מסמך מראה את זה.'}, {k:'amount', l:'כמה כסף ביקשת, בשקלים?', type:'text', sum:1, num:1}] : [])];
+  show(crumb('דחו לי את הבקשה', appealStart), el('h2', {textContent:full ? 'מה כתוב בתשובה?' : 'על איזו בקשה מדובר?'}), ask(A, defs, full ? 'להכין לי ערעור' : 'מה עושים?', appealOut));
+}
+function appealOut(){
+  const a = S.appeal({...A, reason:DB.appeal.reasons.find(r => r.t === A.why)?.k}, DB, today), t = DB.topics.find(x => x.id === a.topic), head = crumb('דחו לי את הבקשה', appealAsk);
+  const again = t ? btn('להכין בקשה חדשה', 'btn', () => { go('file', true); prep(t); }) : out('לפתוח את הטופס הרשמי', 'btn', DB.open), wa = out('לשאול בוואטסאפ של המוקד', 'link', DB.whatsapp);
+  if(a.route === 'wait'){ mili(a.over ? 'mail' : 'cal', a.over ? 'הגיע הזמן לשאול.' : 'עוד קצת סבלנות.');
+    return show(head, el('h2', {textContent:a.over ? 'עבר הזמן הרגיל. כדאי לשאול' : 'עוד לא עבר הזמן הרגיל'}), el('p', {className:'why', textContent:`זמן הטיפול הרגיל הוא ${DB.reply_days} ימי עסקים, כלומר בערך עד ${S.day(a.due)}. בנושאי שכר, במקרים חריגים ובערעורים זה יכול לקחת יותר.`}), el('div', {className:'acts'}, btn('הודעה מוכנה למוקד', 'btn', () => { L.status = {date:A.date, topic:A.subject}; go('letters', true); letter(DB.letters.find(l => l.id === 'status'), () => { go('appeal', true); appealOut(); }); }))); }
+  if(a.route === 'docs'){ mili('wave', 'זו לא דחייה!');
+    return show(head, el('h2', {textContent:'לא מערערים. מגישים שוב עם המסמכים'}), el('p', {className:'why', textContent:'כשמבקשים להשלים מסמכים, פותחים פנייה חדשה באותו נושא ומצרפים את הכול. ערעור מיועד רק לבקשה שנדחתה.'}), t && t.docs.length ? [el('h3', {textContent:'מה מצרפים בנושא הזה'}), ul(t.docs)] : null, el('div', {className:'acts'}, again)); }
+  if(a.route === 'therapy'){ mili('wave', 'יש דרך מהירה יותר.');
+    return show(head, el('h2', {textContent:'כאן עדיף לפתוח בקשה חדשה'}), el('p', {className:'why', textContent:'בנושא טיפול רגשי, זוגי או משולב, הקרן עצמה ממליצה לא לערער אלא להגיש שוב, כי כך עונים מהר יותר. חשוב לתקן את מה שכתבו שחסר.'}), el('div', {className:'acts'}, out('לפתוח את טופס הטיפולים', 'btn', DB.therapy))); }
+  if(a.route === 'late'){ mili('peek', 'המועד עבר, אבל יש מה לעשות.');
+    return show(head, el('h2', {textContent:'המועד לערעור עבר'}), el('p', {className:'why', textContent:`אפשר לערער עד ${DB.appeal_days} יום מהתשובה, וזה היה ב-${S.day(a.deadline)}. אם יש לך מסמך חדש או מתוקן, אפשר להגיש בקשה חדשה באותו נושא, כל עוד המועד להגשה עצמה לא עבר. במקרה אחר כדאי לשאול במוקד.`}), el('div', {className:'acts'}, again, wa)); }
+  mili('mail', 'הערעור שלך מוכן.');
+  const tb = textBox(a.text, 'נוסח הערעור');
+  show(head, el('h2', {textContent:'הערעור שלך מוכן'}), el('p', {className:'dead', textContent:`להגיש עד ${S.day(a.deadline)}. ${a.left === 0 ? 'זה היום האחרון.' : a.left === 1 ? 'נשאר יום אחד.' : `נשארו ${a.left} ימים.`} אפשר לערער פעם אחת בלבד.`}),
+    a.partial && msg('בתקנון כתוב שאפשר לערער גם על אישור חלקי, אבל בטופס כתוב שהערעור מיועד רק לבקשות שנדחו. כדאי לשאול במוקד לפני ששולחים, בלי לפספס את המועד.'), a.hint && msg(a.hint),
+    step(1, 'פותחים את הטופס', el('div', {className:'acts'}, out('לפתוח את הטופס הרשמי', 'btn', DB.open), a.partial && wa)),
+    step(2, 'בוחרים ומעתיקים', el('div', {style:'margin-top:12px'}, a.rows.map(row)), el('h3', {textContent:'סיבת הערעור'}), el('p', {className:'help', textContent:'חשוב לוודא שכל מילה נכונה לגביך. מה שלא נכון, למחוק.'}), tb.node),
+    step(3, 'מצרפים', ul([...a.docs, 'ההודעה שקיבלת מהקרן']), fileCheck()),
+    step(4, 'ממלאים לבד ושולחים', ul(DB.self)),
+    el('div', {className:'acts'}, btn('תזכורת למועד האחרון', 'link', () => { const at = a.left > 2 ? S.add(a.deadline, -2) : a.deadline; save('להגיש ערעור לקרן הסיוע', at, `המועד האחרון: ${S.day(a.deadline)}. מספר הבקשה: ${A.num}`, 'התזכורת מוכנה. פותחים את הקובץ והיא נכנסת ליומן.'); }), btn('להתחיל מחדש', 'link', () => { A = {}; appealStart(); })));
+}
+
+/* ---- מכתבים ---- */
+function letters(){
+  mili('mail', 'איזה מכתב צריך?');
+  show(el('h2', {textContent:'איזה מכתב צריך?'}), DB.letterGroups.map(([g, t]) => el('div', {className:'grp'}, el('h3', {textContent:t}), el('div', {style:'margin-top:8px'}, DB.letters.filter(l => l.g === g).map(l => { const b = btn('', 'lt', () => letter(l)); b.append(el('b', {textContent:l.t}), el('small', {textContent:l.to})); return b; })))));
+}
+function letter(l, back = letters){
+  const o = L[l.id] ||= {}; mili('form', 'ממלאים, ואני כותבת.');
+  show(crumb(l.to, back), el('h2', {textContent:l.t}), l.tip && msg(l.tip), ask(o, l.fields.map(([k, t, type = 'text', opt]) => ({k, l:t, type, opt})), 'לכתוב לי את המכתב', () => letterOut(l, back)));
+}
+function letterOut(l, back){
+  mili('mail', 'המכתב מוכן.');
+  const t = el('textarea', {className:'text', value:S.letter(l.id, L[l.id], DB), style:'min-height:340px'}); t.setAttribute('aria-label', 'נוסח המכתב');
+  show(crumb(l.to, () => letter(l, back)), el('h2', {textContent:'המכתב מוכן'}), el('p', {className:'help', textContent:l.sign ? 'את הקווים הריקים ממלאים ביד או במחשב לפני החתימה. מי שחותם צריך לוודא שהפרטים נכונים.' : 'אפשר לשנות כאן כל מילה.'}), t,
+    el('div', {className:'acts'}, btn('העתקה', 'btn', e => copy(t.value, e.currentTarget)), l.sign && btn('הדפסה או שמירה כ-PDF', 'ghost', () => { $('paper').textContent = t.value; print(); }), l.open && out('לפתוח את הוואטסאפ של המוקד', 'link', DB[l.open]), btn(back === letters ? 'למכתב אחר' : 'לחזור לבקשה', 'link', back)));
+}
+
+const START = {file:pick, appeal:appealStart, letters};
+function go(m, quiet){ mode = m; for(const b of $('tabs').children) b.setAttribute('aria-pressed', String(b.dataset.m === m)); history.replaceState(null, '', m === 'file' ? location.pathname : '#' + m); if(!quiet) START[m](); }
+$('tabs').onclick = e => { const m = e.target.dataset.m; if(m) go(m); };
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if(START[h] && h !== mode) go(h); });
+// הגעה מבדיקת הקבלות: הנושא, הסכום והתאריך נשמרים בלשונית הזאת בלבד, ונמחקים אחרי הקריאה
+let from = null; try{ from = JSON.parse(sessionStorage.getItem('magia-file')); sessionStorage.removeItem('magia-file'); }catch{}
+const T0 = from && DB.topics.find(t => t.id === from.topic);
+if(T0){ go('file', true); V.topic = T0.id; if(!isNaN(S.amount(from.amount))) V.amount = String(from.amount); if(S.isDate(from.date)) V.date = from.date; prep(T0); } else go(START[location.hash.slice(1)] ? location.hash.slice(1) : 'file');
+}
+</script>
+</body>
+</html>

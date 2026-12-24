@@ -8,6 +8,7 @@ import Calc3010 from '../calculator/engine.js';
 import RULES from '../data/rules-2026.js';
 import REFUNDS from '../data/refunds-2026.js';
 import REICHMAN from '../data/reichman-2027.js';
+import SUBMIT from '../data/submit-2026.js';
 import '../data/benefits.js';
 import DeskSync from '../data/desk-sync.js';
 import { Desk } from './desk.mjs';
@@ -94,7 +95,7 @@ async function chat(bytes, env, fetchImpl, now, reply, fail, ip) {
   const question = Knowledge.mask(typeof q?.question === 'string' ? q.question.trim() : ''), prev = Knowledge.mask(typeof q?.prev === 'string' ? q.prev : '');
   if (!question) return fail(400, 'empty');
   const profile = cleanProfile(q.profile), today = new Date(now).toISOString().slice(0, 10);
-  const docs = Knowledge.build({ rules: RULES, refunds: REFUNDS, benefits: DeskSync.merge(globalThis.BENEFITS_DB, await deskView(env, now)), calc: Calc3010, extra: REICHMAN.facts }, profile, today), found = Knowledge.find(question, prev, docs);
+  const docs = Knowledge.build({ rules: RULES, refunds: REFUNDS, benefits: DeskSync.merge(globalThis.BENEFITS_DB, await deskView(env, now)), calc: Calc3010, extra: [...REICHMAN.facts, ...SUBMIT.facts] }, profile, today), found = Knowledge.find(question, prev, docs);
   const direct = Knowledge.direct(question, found, !!profile), plain = why => reply(200, { ok: true, by: 'rules', why, ...direct });
   if (direct.code !== 'facts') return plain('fixed');
   try {
