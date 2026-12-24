@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' http://127.0.0.1:8787 https://magia-li-chat.magia-li.workers.dev; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; form-action 'none'; base-uri 'none'">
+<title>חדר האישורים – מגיע לי</title>
+<link rel="icon" href="../mili-avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&family=Fredoka:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sand:#E6DEC6;--sand2:#F1ECDD;--paper:#FBF8F0;--ink:#2A3318;--mute:#5E5C42;--violet:#5B2E91;--violet2:#7448B0;--lilac:#EFE6FB;--plum:#2B1747;--card:0 0 0 1px #2A331812,0 0 0 7px #FBF8F066,0 26px 48px -30px #2A331866}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--sand2);color:var(--ink);font:17px/1.6 'Rubik',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,dl,dd{margin:0}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+.top{background:var(--sand);padding:20px 0 34px}
+.top a.logo{font-family:'Fredoka','Rubik',sans-serif;font-weight:600;font-size:27px;color:var(--violet);text-decoration:none}
+h1{font-size:clamp(36px,6vw,58px);line-height:1.05;font-weight:900;margin-top:18px}
+.state{margin-top:12px;font-weight:500;font-size:18px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{min-height:48px;border:0;border-radius:999px;background:var(--violet);color:#fff;font-weight:600;padding:0 24px}.btn:hover{background:var(--violet2)}
+.btn.s{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px #2A331833}.btn.s:hover{box-shadow:inset 0 0 0 2px var(--violet)}
+.btn:disabled{opacity:.45;cursor:default}
+main.wrap{padding-block:36px 80px}main{display:grid;gap:44px}
+h2{font-size:28px;line-height:1.15;font-weight:700;margin-bottom:18px}
+.list{display:grid;gap:24px}
+.card,.login{background:var(--paper);border-radius:22px;box-shadow:var(--card);padding:24px;display:grid;gap:14px}
+.card h3{font-size:24px;line-height:1.2}.mute{color:var(--mute);font-size:15px}
+dl{display:grid;gap:10px}dt{font-weight:700;font-size:15px}
+.proof{background:var(--lilac);border-radius:16px;padding:16px 18px;display:grid;gap:8px;font-size:16px}
+.proof ul{padding-inline-start:20px}
+.warn{background:var(--sand2);border-radius:14px;padding:10px 14px;font-weight:600;font-size:15px}
+a.open{color:var(--violet);font-weight:700;font-size:18px;text-underline-offset:4px}
+.do{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.do .btn{white-space:nowrap}
+label{font-weight:600}label.c{display:flex;gap:10px;align-items:center;min-height:44px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--violet);flex:none}
+select,input[type=password]{display:block;min-height:48px;border:2px solid #2A331833;border-radius:14px;background:#fff;padding:0 14px;margin-top:4px;max-width:100%}
+.row{border-top:1px solid #2A331826;padding:12px 0;font-size:16px}.row a{color:var(--violet);font-weight:600}
+summary{cursor:pointer;font-weight:700;font-size:20px;padding:10px 0}
+.msg{font-weight:600;color:var(--violet)}
+@media(max-width:560px){.card,.login{padding:18px}.do label{flex:1 0 100%}.do select{width:100%}.do .btn{flex:1}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="logo" href="../index.html">מגיע לי</a><h1>חדר האישורים</h1>
+<p class="state" id="state" aria-live="polite">כאן מאשרים את מה שהסוכנים מצאו, לפני שזה עולה לאתר.</p>
+<div class="acts" id="acts" hidden><button class="btn" type="button" id="run">להפעיל סבב עכשיו</button><button class="btn s" type="button" id="pause">להשהות את המוקד</button></div>
+<p class="msg" id="msg" role="alert"></p></div></div>
+<main class="wrap">
+<form class="login" id="login"><label>הסיסמה של חדר האישורים<input type="password" id="key" autocomplete="current-password" required></label><div><button class="btn" type="submit">כניסה</button></div></form>
+<div id="room" hidden style="display:grid;gap:44px">
+<section><h2 id="pt"></h2><div class="list" id="pending"></div></section>
+<section id="as"><h2>הטבות באתר שצריך להסתכל עליהן</h2><div class="list" id="attention"></div></section>
+<section><details><summary id="ht"></summary><p class="mute">האתרים האלה לא נפתחים לבדיקה האוטומטית. כדאי לפתוח אותם מדי פעם.</p><div id="hand"></div></details>
+<details><summary id="rt"></summary><div id="rejected"></div></details>
+<details><summary>יומן הסבבים</summary><div id="log"></div></details></section>
+</div></main>
+<script src="../data/desk-sync.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), API = DeskSync.api();
+let key = '', data = null, timer = 0;
+// הטקסטים מגיעים מאתרים חיצוניים, ולכן נכנסים רק בתור טקסט
+function el(tag, props = {}, ...kids){ const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter(k => k != null)); return n; }
+const link = (u, t) => { let ok; try { ok = new URL(u).protocol === 'https:'; } catch {} return ok ? el('a', {href:u, target:'_blank', rel:'noopener noreferrer', className:'open', textContent:t}) : el('span', {textContent:t}); };
+const when = s => new Date(s).toLocaleString('he-IL', {day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit'});
+const dmy = s => s.split('-').reverse().map(Number).join('/');
+const ERR = {password:'הסיסמה לא נכונה.', rate_limited:'יותר מדי ניסיונות. אפשר לנסות שוב בעוד 10 דקות.', not_configured:'הסיסמה עוד לא הוגדרה בשרת.', daily_limit:'הגענו למספר ההפעלות הידניות להיום.', working:'סבב כבר רץ.', not_found:'ההטבה הזאת כבר לא ברשימה.', expired:'תוקף ההטבה כבר עבר.'};
+const RUNERR = {agent_missing:'הסוכן עוד לא ב-Prod ב-Kotama.', not_configured:'חסר מפתח של Kotama בשרת.', daily_limit:'הגענו לתקרת ההרצות היומית.', empty_answer:'הסוכן החזיר תשובה ריקה פעמיים.', too_long:'הסוכן עבד יותר מ-20 דקות ונעצר.', http_401:'המפתח של Kotama לא התקבל.', http_403:'למפתח של Kotama אין הרשאה לסוכן.', http_402:'נגמר הקרדיט ב-Kotama.'};
+const PHASE = {scout:'הסייר מחפש', critic1:'המבקר בודק, סבב ראשון', critic2:'המבקר בודק, סבב שני'};
+async function call(body){
+  try{
+    const r = await fetch(API + '/desk/admin', {method:'POST', headers:{'content-type':'application/json', authorization:'Bearer ' + encodeURIComponent(key)}, body:JSON.stringify(body), signal:AbortSignal.timeout(60000)});
+    const d = await r.json(); if(!d.ok){ $('msg').textContent = ERR[d.code] || 'משהו השתבש. אפשר לנסות שוב.'; return null; }
+    $('msg').textContent = ''; data = d; render(); return d;
+  }catch{ $('msg').textContent = 'אין חיבור לשרת. אפשר לנסות שוב.'; return null; }
+}
+async function act(btn, body){ const all = document.querySelectorAll('button'); all.forEach(b => b.disabled = true); const d = await call(body); all.forEach(b => b.disabled = false); if(d) render(); }
+const row = (t, d) => d ? el('div', {}, el('dt', {textContent:t}), el('dd', {textContent:d})) : null;
+function offer(b){
+  const read = el('input', {type:'checkbox'}), cat = el('select', {}, ...data.categories.map(c => el('option', {value:c, textContent:c, selected:c === b.category})));
+  const yes = el('button', {type:'button', className:'btn', textContent:'לאשר ולפרסם', disabled:true}), no = el('button', {type:'button', className:'btn s', textContent:'לא לפרסם'});
+  read.onchange = () => { yes.disabled = !read.checked; };
+  yes.onclick = () => act(yes, {action:'approve', id:b.id, category:cat.value}); no.onclick = () => act(no, {action:'reject', id:b.id});
+  return el('article', {className:'card'}, el('div', {}, el('h3', {textContent:b.title}), el('p', {className:'mute', textContent:b.provider + ' · נמצאה ב-' + when(b.at)})), el('p', {textContent:b.summary}),
+    el('dl', {}, row('למי זה מיועד', b.eligibility), row('איך מממשים', b.how_to_claim), row('ימי מילואים', b.min_days && b.min_days + ' לפחות'), row('עד מתי', b.valid_until ? dmy(b.valid_until) : 'לא פורסם תאריך סיום')),
+    b.same_provider.length ? el('p', {className:'warn', textContent:'כבר יש באתר מאותו גוף: ' + b.same_provider.join(', ')}) : null,
+    el('div', {className:'proof'}, el('b', {textContent:'מה המבקר כתב'}), el('ul', {}, ...b.passes.map(p => el('li', {textContent:p.reason || 'עבר'}))), el('b', {textContent:'ציטוטים מהדף'}), el('ul', {}, ...b.quotes.map(q => el('li', {textContent:q})))),
+    link(b.source_url, 'לפתוח את הדף של ההטבה'), el('label', {className:'c'}, read, 'פתחתי את הדף, והתנאים כאן נכונים'),
+    el('div', {className:'do'}, el('label', {}, 'נושא באתר', cat), yes, no));
+}
+function warn(a){
+  const back = el('button', {type:'button', className:'btn s', textContent:a.hidden ? 'להחזיר לאתר' : 'הכול בסדר, להשאיר'}), hide = el('button', {type:'button', className:'btn', textContent:'להסתיר מהאתר'});
+  back.onclick = () => act(back, {action:'restore', id:a.id}); hide.onclick = () => act(hide, {action:'hide', id:a.id});
+  return el('article', {className:'card'}, el('div', {}, el('h3', {textContent:a.title}), el('p', {className:'mute', textContent:a.provider})), el('p', {className:'warn', textContent:(a.hidden ? 'מוסתרת מהאתר. ' : 'עדיין באתר. ') + a.reason}),
+    a.why.length ? el('ul', {}, ...a.why.map(w => el('li', {textContent:w}))) : null, link(a.url, 'לפתוח את הדף של ההטבה'), el('div', {className:'do'}, back, a.hidden ? null : hide));
+}
+function render(){
+  const d = data, k = d.desk; $('login').hidden = true; $('room').hidden = $('acts').hidden = false;
+  $('state').textContent = (k.working ? `${PHASE[k.working.phase]}, בתחום ${k.working.topic}.` : k.paused ? 'המוקד מושהה.' : k.next_at ? `הסבב הבא: ${when(k.next_at)}.` : 'הסבב הראשון יתחיל בדקות הקרובות.') + ` היום רצו ${d.runs_today} הרצות מתוך ${d.runs_max}.`;
+  if(d.error && !k.working) $('msg').textContent = 'הסבב האחרון נעצר: ' + (RUNERR[d.error] || 'תקלה זמנית, המוקד ינסה שוב.');
+  $('run').disabled = !!k.working; $('pause').textContent = k.paused ? 'להמשיך את המוקד' : 'להשהות את המוקד';
+  $('pt').textContent = d.pending.length ? (d.pending.length === 1 ? 'הטבה אחת מחכה לך' : `${d.pending.length} הטבות מחכות לך`) : 'אין כרגע הטבות שמחכות לך';
+  $('pending').replaceChildren(...d.pending.map(offer)); $('as').hidden = !d.attention.length; $('attention').replaceChildren(...d.attention.map(warn));
+  $('ht').textContent = `${d.by_hand.length} הטבות לבדיקה ידנית`; $('hand').replaceChildren(...d.by_hand.map(b => el('div', {className:'row'}, link(b.url, b.title), el('div', {className:'mute', textContent:'נבדקה ב-' + dmy(b.checked_at)}))));
+  $('rt').textContent = `${d.rejected.length} שנפסלו לאחרונה`; $('rejected').replaceChildren(...d.rejected.map(r => el('div', {className:'row'}, link(r.url, r.title), el('div', {textContent:r.why.join(' · ')}))));
+  $('log').replaceChildren(...k.log.map(l => el('div', {className:'row', textContent:`${when(l.at)} · ${l.topic} · ` + (l.kind === 'recheck' ? 'בדיקה חוזרת של הטבה' : `נמצאו: ${l.found}, עברו: ${l.passed}`)})));
+}
+// בזמן סבב מתעדכנים לבד, אבל לא באמצע סימון של הטבה
+setInterval(() => { if(data && data.desk.working && !document.hidden && !document.querySelector('.card input:checked')) call({action:'list'}); }, 30000);
+$('login').onsubmit = async e => { e.preventDefault(); key = $('key').value; if(await call({action:'list'})) $('key').value = ''; };
+$('run').onclick = e => act(e.target, {action:'run'}); $('pause').onclick = e => act(e.target, {action:data.desk.paused ? 'resume' : 'pause'});
+}
+</script>
+</body>
+</html>

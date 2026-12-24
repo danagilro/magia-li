@@ -1,5 +1,6 @@
 // השרת הקטן של מילי. /read-form: תמונה לסוכן ב-Kotama, וחוזרים רק תאריכים. /chat: שאלה ועובדות מאומתות לסוכן, והתשובה נבדקת לפני שהיא חוזרת.
 // המפתח נמצא רק במשתני הסביבה של השרת. לא שומרים תמונות ולא כותבים תוכן ללוג.
+// /desk: מה שהמוקד אישר. /desk/admin: מסך האישור, רק עם הסיסמה DESK_ADMIN_KEY.
 // משתני סביבה: KOTAMA_SLUG, KOTAMA_RUNTIME_KEY, KOTAMA_AGENT, KOTAMA_CHAT_AGENT, ALLOWED_ORIGINS (מופרד בפסיקים)
 import FormReader from '../calculator/form-reader.js';
 import Knowledge from '../chat/knowledge.js';
@@ -8,15 +9,18 @@ import RULES from '../data/rules-2026.js';
 import REFUNDS from '../data/refunds-2026.js';
 import REICHMAN from '../data/reichman-2027.js';
 import '../data/benefits.js';
+import DeskSync from '../data/desk-sync.js';
+import { Desk } from './desk.mjs';
+export { Desk };
 
 const MAX_BYTES = 4 * 1024 * 1024, WINDOW = 10 * 60 * 1000, PER_IP = 10, TOTAL = 200, CHAT_PER_IP = 40, CHAT_TOTAL = 1500;
 let hits = new Map(), totals = {}, since = 0;
 // הגבלת קצב בסיסית בזיכרון. היא מתאפסת כשהשרת עולה מחדש, ולכן לפני כל קריאה לסוכן בצ׳אט יש גם מונה מדויק, ChatBudget.
 function limited(ip, now, path) {
-  const isChat = path === '/chat', key = path + ip;
+  const isChat = path === '/chat', isDesk = path === '/desk/admin', key = path + ip;
   if (now - since > WINDOW) { hits = new Map(); totals = {}; since = now; }
   const n = (hits.get(key) || 0) + 1; hits.set(key, n); totals[path] = (totals[path] || 0) + 1;
-  return n > (isChat ? CHAT_PER_IP : PER_IP) || totals[path] > (isChat ? CHAT_TOTAL : TOTAL);
+  return n > (isDesk ? 120 : isChat ? CHAT_PER_IP : PER_IP) || totals[path] > (isChat ? CHAT_TOTAL : TOTAL);
 }
 function imageType(b) {
   if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return 'image/jpeg';
@@ -66,12 +70,30 @@ export class ChatBudget {
     return Response.json({ ok });
   }
 }
+// המוקד: אובייקט אחד לכל השרת. מה שציבורי נשמר בזיכרון לדקה
+const deskCall = async (env, body) => (await env.DESK.get(env.DESK.idFromName('desk')).fetch('https://desk/', { method: 'POST', body: JSON.stringify(body) })).json();
+let deskCache = { at: 0, v: null };
+async function deskView(env, now) {
+  if (!env.DESK) return null;
+  if (!deskCache.v || Math.abs(now - deskCache.at) > 60000) try { deskCache = { at: now, v: await deskCall(env, { op: 'public' }) }; } catch (e) { console.error('desk error', e.name); }
+  return deskCache.v;
+}
+const digest = async s => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)));
+async function sameKey(a, b) { const [x, y] = await Promise.all([digest(a), digest(b)]); let d = 0; for (let i = 0; i < 32; i++) d |= x[i] ^ y[i]; return d === 0; }
+async function deskAdmin(req, bytes, env, reply, fail) {
+  if (!env.DESK || (env.DESK_ADMIN_KEY || '').length < 12) return fail(503, 'not_configured');
+  if (!await sameKey((req.headers.get('authorization') || '').replace(/^Bearer /, ''), encodeURIComponent(env.DESK_ADMIN_KEY))) return fail(401, 'password');
+  let q; try { q = JSON.parse(new TextDecoder().decode(bytes)); } catch { return fail(400, 'bad_json'); }
+  const s = v => typeof v === 'string' ? v.slice(0, 100) : undefined;
+  const out = await deskCall(env, { op: 'admin', action: s(q?.action), id: s(q?.id), category: s(q?.category) });
+  deskCache = { at: 0, v: null }; return reply(200, out);
+}
 async function chat(bytes, env, fetchImpl, now, reply, fail, ip) {
   let q; try { q = JSON.parse(new TextDecoder().decode(bytes)); } catch { return fail(400, 'bad_json'); }
   const question = Knowledge.mask(typeof q?.question === 'string' ? q.question.trim() : ''), prev = Knowledge.mask(typeof q?.prev === 'string' ? q.prev : '');
   if (!question) return fail(400, 'empty');
   const profile = cleanProfile(q.profile), today = new Date(now).toISOString().slice(0, 10);
-  const docs = Knowledge.build({ rules: RULES, refunds: REFUNDS, benefits: globalThis.BENEFITS_DB, calc: Calc3010, extra: REICHMAN.facts }, profile, today), found = Knowledge.find(question, prev, docs);
+  const docs = Knowledge.build({ rules: RULES, refunds: REFUNDS, benefits: DeskSync.merge(globalThis.BENEFITS_DB, await deskView(env, now)), calc: Calc3010, extra: REICHMAN.facts }, profile, today), found = Knowledge.find(question, prev, docs);
   const direct = Knowledge.direct(question, found, !!profile), plain = why => reply(200, { ok: true, by: 'rules', why, ...direct });
   if (direct.code !== 'facts') return plain('fixed');
   try {
@@ -100,14 +122,16 @@ export async function handle(req, env, { ip = 'unknown', fetchImpl = fetch, now 
   const fail = (status, code) => reply(status, { ok: false, code, periods: [], warnings: [] });
 
   const path = new URL(req.url).pathname;
-  if (path !== '/read-form' && path !== '/chat') return fail(404, 'not_found');
+  if (!['/read-form', '/chat', '/desk', '/desk/admin'].includes(path)) return fail(404, 'not_found');
   if (!okOrigin) return fail(403, 'origin');
-  if (req.method === 'OPTIONS') { headers['access-control-allow-methods'] = 'POST'; headers['access-control-allow-headers'] = 'content-type'; return reply(204, null); }
+  if (req.method === 'OPTIONS') { headers['access-control-allow-methods'] = 'GET, POST'; headers['access-control-allow-headers'] = 'content-type, authorization'; return reply(204, null); }
+  if (path === '/desk') { if (req.method !== 'GET') return fail(405, 'method'); const v = await deskView(env, now); return v ? reply(200, v) : fail(503, 'not_configured'); }
   if (req.method !== 'POST') return fail(405, 'method');
   if (limited(ip, now, path)) return fail(429, 'rate_limited');
   const bytes = await readBody(req);
   if (!bytes) return fail(413, 'too_big');
   if (path === '/chat') return bytes.length > 8192 ? fail(413, 'too_big') : chat(bytes, env, fetchImpl, now, reply, fail, ip);
+  if (path === '/desk/admin') return bytes.length > 2048 ? fail(413, 'too_big') : deskAdmin(req, bytes, env, reply, fail);
   const mime = imageType(bytes);
   if (!mime) return fail(415, 'bad_type');
   if (!/^[a-z0-9-]+$/.test(env.KOTAMA_SLUG || '') || !env.KOTAMA_RUNTIME_KEY || !env.KOTAMA_AGENT) return fail(503, 'not_configured');
@@ -117,4 +141,7 @@ export async function handle(req, env, { ip = 'unknown', fetchImpl = fetch, now 
     return reply(200, FormReader.clean(out, new Date(now).toISOString().slice(0, 10)));
   } catch (e) { console.error('kotama error', e.name); return fail(502, 'reader_failed'); }
 }
-export default { fetch: (req, env) => handle(req, env, { ip: req.headers.get('cf-connecting-ip') || 'unknown' }) };
+export default {
+  fetch: (req, env) => handle(req, env, { ip: req.headers.get('cf-connecting-ip') || 'unknown' }),
+  scheduled: (event, env, ctx) => ctx.waitUntil(deskCall(env, { op: 'tick' }))
+};

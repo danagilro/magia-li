@@ -8,6 +8,8 @@ preview_urls = false
 [vars]
 ALLOWED_ORIGINS = "https://danagilro.github.io"
 KOTAMA_CHAT_AGENT = "mili-chat"
+KOTAMA_SCOUT_AGENT = "benefits_scout"
+KOTAMA_CRITIC_AGENT = "benefits_critic"
 KOTAMA_SLUG = "s-first-project-57b42e"
 
 # מונה מדויק לפני כל קריאה לסוכן. המספרים ב-BUDGET בתוך handler.mjs
@@ -18,3 +20,15 @@ class_name = "ChatBudget"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["ChatBudget"]
+
+# המוקד: מתעורר כל 5 דקות. סבב של הסוכנים מתחיל כל 3 שעות. מסך האישור צריך Secret בשם DESK_ADMIN_KEY, לפחות 12 תווים
+[[durable_objects.bindings]]
+name = "DESK"
+class_name = "Desk"
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Desk"]
+
+[triggers]
+crons = ["*/5 * * * *"]

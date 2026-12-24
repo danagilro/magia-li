@@ -229,6 +229,7 @@ h1,h2,h3,.disp{font-family:'Rubik',sans-serif;font-weight:700;letter-spacing:-.0
 <script src="../calculator/ocr.js"></script>
 <script src="../data/refunds-2026.js"></script>
 <script src="../data/benefits.js"></script>
+<script src="../data/desk-sync.js"></script>
 <script src="../data/reichman-2027.js"></script>
 <script src="../chat/knowledge.js"></script>
 <script>
@@ -483,11 +484,14 @@ const lines = t => t.split(/(?<=[.:])\s(?=[א-ת״"])/).reduce((a,x)=>{ if(a.len
 const dmy = s => s.split('-').reverse().map(Number).join('/');
 const src = d => `<a href="${esc(d.source)}" target="_blank" rel="noopener">למקור</a><span class="tag">נבדק ב-${dmy(d.checked)}</span>${d.unsure?'<span class="tag">דורש אימות</span>':''}`;
 const card = d => `<div class="it"><h4>${esc(d.title)}</h4>${d.mine?`<p><b>${esc(d.mine)}</b></p>`:''}${lines(d.text).map(x=>`<p>${esc(x)}</p>`).join('')}<div class="row">${src(d)}</div></div>`;
+// מה שאושר או הוסתר במוקד, כדי שגם מילי תדע
+const desk = DeskSync.load().then(d => { if(d) window.BENEFITS_DB = DeskSync.merge(window.BENEFITS_DB, d); });
 async function answer(q){
   if(busy) return; busy = true;
   log.querySelectorAll('.chips').forEach(c=>c.remove()); pose('think', 'בודקת במקורות…');
   const out = bubble('<span class="typing"><span></span><span></span><span></span></span>');
   try{
+    await Promise.race([desk, wait(2500)]);
     const docs = MiliKnowledge.build({rules:RULES_2026, refunds:REFUNDS_2026, benefits:BENEFITS_DB, calc:Calc3010, extra:REICHMAN_2027.facts}, profile.days ? profile : null, today());
     const clean = MiliKnowledge.mask(q), found = MiliKnowledge.find(clean, lastQ, docs);
     let r = MiliKnowledge.direct(clean, found, !!profile.days);

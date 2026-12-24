@@ -87,6 +87,8 @@ main{padding:54px 0 80px}
 .live .btn{background:#F3EAFF;color:var(--plum)}.live .btn:hover{background:#fff}
 .live .btn:disabled{opacity:.6;cursor:default}
 .live :focus-visible,.sample :focus-visible{outline-color:#F3EAFF}
+.now{margin:0 0 34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px 30px;background:#ffffff14;border-radius:20px;padding:20px 24px}
+.now dt{font-weight:700;font-size:18px}.now dd{margin:2px 0 0;color:#DCCBF5}
 .runs{display:grid;gap:0}
 .run{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:14px 30px;padding:24px 0;border-top:1px solid #ffffff2e}
 .run h3{font-size:21px;line-height:1.25;font-weight:700}
@@ -171,6 +173,7 @@ footer{padding:28px 0 40px;font-size:15px;color:var(--mute)}
 <section class="live" id="live"><div class="wrap">
 <div class="head"><div><h2>המוקד של מילי</h2><p>סוכן אחד מוצא הטבה. סוכן אחר פותח את המקור בעצמו ובודק, פעמיים. אלה דוגמאות אמיתיות למה שלא עבר, מהמבחן של 24/12/2026.</p></div>
 <button class="btn" type="button" id="play">להציג את הבדיקה שלב אחר שלב</button></div>
+<dl class="now" id="now" hidden></dl>
 <div class="runs" id="runs"></div>
 </div></section>
 
@@ -179,10 +182,11 @@ footer{padding:28px 0 40px;font-size:15px;color:var(--mute)}
 <dialog id="dlg" aria-labelledby="dt"><div class="dw" id="dbody"></div></dialog>
 
 <script src="../data/benefits.js"></script>
+<script src="../data/desk-sync.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
-const db = window.BENEFITS_DB || {sample:false, benefits:[], last_run:null};
+let db = window.BENEFITS_DB || {sample:false, benefits:[], last_run:null};
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const VERDICT = {pass:'עבר', fail:'נכשל', unsure:'לא בטוח'};
 const RESULT = {approved:'אושרה', rejected:'נפסלה', review:'ממתינה לבדיקה של אדם'};
@@ -199,8 +203,9 @@ const today = [now.getFullYear(), String(now.getMonth()+1).padStart(2,'0'), Stri
 const safeUrl = u => { try { const x = new URL(u); return x.protocol === 'https:' ? x.href : null; } catch { return null; } };
 
 // A benefit is shown only if it was approved, every check passed, and it has not expired.
-const live = db.benefits.filter(b => b.status === 'approved' && Array.isArray(b.checks) && b.checks.length > 0
+const showable = () => db.benefits.filter(b => b.status === 'approved' && Array.isArray(b.checks) && b.checks.length > 0
   && b.checks.every(c => c.verdict === 'pass') && (!b.valid_until || b.valid_until >= today));
+let live = showable();
 
 let me = null, type = '', cat = '';
 
@@ -276,9 +281,10 @@ $('play').onclick = async () => {
 
 // ---------- filters and profile ----------
 $('sample').hidden = !db.sample;
-$('cats').append(...['', ...new Set(live.map(b => b.category))].map(c => {
+const drawCats = () => $('cats').replaceChildren(...['', ...new Set(live.map(b => b.category))].map(c => {
   const b = el('button', {type:'button', className:'pill', textContent:c || 'כל הנושאים'}); b.dataset.c = c;
   b.onclick = () => { cat = c; render(); }; return b; }));
+drawCats();
 document.querySelectorAll('#seg button').forEach(b => b.onclick = () => { type = b.dataset.t; render(); });
 const picks = document.querySelectorAll('#me [data-k]');
 const readFlags = () => Object.fromEntries([...picks].map(p => [p.dataset.k, p.getAttribute('aria-pressed') === 'true']));
@@ -294,6 +300,19 @@ $('me').onsubmit = e => {
 };
 $('reset').onclick = () => { me = null; HTMLFormElement.prototype.reset.call($('me')); picks.forEach(p => p.setAttribute('aria-pressed', false)); $('reset').hidden = true; $('err').hidden = true; $('days').removeAttribute('aria-invalid'); $('pic').src = '../mili/peek.webp'; render(); };
 render();
+
+// ---------- what the desk approved or hid since the file was written ----------
+DeskSync.load().then(d => {
+  if(!d) return;
+  if(d.items.length || d.hidden.length){ db = DeskSync.merge(db, d); live = showable(); drawCats(); render(); }
+  const k = d.desk, when = s => new Date(s).toLocaleString('he-IL', {day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit'});
+  const PHASE = {scout:'הסייר מחפש עכשיו', critic1:'המבקר בודק עכשיו, סבב ראשון', critic2:'המבקר בודק עכשיו, סבב שני'};
+  const facts = [k.working ? [PHASE[k.working.phase], 'תחום: ' + k.working.topic] : !k.paused && k.next_at ? ['הסבב הבא', when(k.next_at)] : null,
+    k.log[0] ? ['הסבב האחרון', `${when(k.log[0].at)} · ${k.log[0].topic}` + (k.log[0].kind === 'search' ? ` · נמצאו: ${k.log[0].found}, עברו: ${k.log[0].passed}` : ' · בדיקה חוזרת')] : null,
+    k.pages_ok ? ['התנאים עדיין בדף המקור', `${k.pages_ok} מתוך ${k.live} הטבות, בבדיקה אוטומטית יומית`] : null].filter(Boolean);
+  if(!facts.length) return;
+  $('now').replaceChildren(...facts.map(([t, x]) => el('div', {}, el('dt', {textContent:t}), el('dd', {textContent:x})))); $('now').hidden = false; $('live').hidden = false;
+});
 }
 </script>
 </body>
