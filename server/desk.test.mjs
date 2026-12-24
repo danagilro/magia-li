@@ -49,6 +49,17 @@ await t('כל אחת מאלה עוצרת הטבה', async () => {
   for (const [name, [o, r, url]] of Object.entries(bad)) { const w = world({ runs: [S([o]), run({ reviews: [r] }, PAGE, url)] }); await w.tick(6); const l = await w.admin('list');
     assert.strictEqual(l.pending.length, 0, name); assert.strictEqual(l.rejected.length, 1, name); assert.strictEqual(w.starts.length, 2, name); }
 });
+await t('פיסוק ומעבר שורה לא פוסלים ציטוט, אבל מספר או מילה שונים כן', async () => {
+  const p = 'המחיר כולל 25% הנחה (למעט מלון אחד - 15%), כולל מע"מ.\nלהזמנה למשרתי מילואים: 1.5% ועד 1,500 ₪';
+  for (const q of ['25% הנחה (למעט מלון אחד – 15%), כולל מע״מ. להזמנה', 'למעט מלון אחד 15% כולל מעמ', 'ועד 1,500 ₪ '.padStart(30, ' ').replace(/^ +/, 'למשרתי מילואים: 1.5% ')]) assert(R.onPage(q, p), q);
+  assert(R.onPage('הטבה למילואים עד 31.12.2026', 'הטבה למילואים עד 31.12.2026 10% הנחה')); assert(!R.onPage('הנחה למילואים 10 20 ימים', 'הנחה למילואים 1020 ימים'));
+  for (const q of ['5% הנחה (למעט מלון אחד', '35% הנחה (למעט מלון אחד', 'למשרתי מילואים: 15% ועד', 'למשרתי מילואים: 1.5% ועד 1,50', 'כולל 25% הנחה לכל מלון']) assert(!R.onPage(q, p), q);
+});
+await t('לבדוק שוב: הקישור חוזר לסייר, ועובר שוב שני סבבים', async () => {
+  const w = world({ runs: [S([offer()]), C(review({ verdict: 'fail' })), S([offer()]), C(review()), C(review())] }); await w.tick(4); assert.strictEqual((await w.admin('list')).rejected.length, 1);
+  const l = await w.admin('retry', { id: URL1 }); assert.deepStrictEqual([l.rejected.length, l.retry.length], [0, 1]); await w.admin('run'); await w.tick(5);
+  assert.strictEqual(JSON.parse(w.starts[2].prompt).check[0].url, URL1); assert.strictEqual((await w.admin('list')).pending.length, 1); assert.strictEqual((await w.admin('retry', { id: 'x' })).code, 'not_found');
+});
 await t('נכשלה רק בסבב השני: לא עוברת', async () => {
   const w = world({ runs: [S([offer()]), C(review()), C(review({ verdict: 'unsure' }))] }); await w.tick(6); assert.strictEqual((await w.admin('list')).pending.length, 0);
 });

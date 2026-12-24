@@ -81,11 +81,12 @@ async function deskView(env, now) {
 const digest = async s => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)));
 async function sameKey(a, b) { const [x, y] = await Promise.all([digest(a), digest(b)]); let d = 0; for (let i = 0; i < 32; i++) d |= x[i] ^ y[i]; return d === 0; }
 async function deskAdmin(req, bytes, env, reply, fail) {
-  if (!env.DESK || (env.DESK_ADMIN_KEY || '').length < 12) return fail(503, 'not_configured');
+  if (!env.DESK || !env.DESK_ADMIN_KEY) return fail(503, 'not_configured');
+  if (env.DESK_ADMIN_KEY.length < 12) return fail(503, 'short_password');
   if (!await sameKey((req.headers.get('authorization') || '').replace(/^Bearer /, ''), encodeURIComponent(env.DESK_ADMIN_KEY))) return fail(401, 'password');
   let q; try { q = JSON.parse(new TextDecoder().decode(bytes)); } catch { return fail(400, 'bad_json'); }
   const s = v => typeof v === 'string' ? v.slice(0, 100) : undefined;
-  const out = await deskCall(env, { op: 'admin', action: s(q?.action), id: s(q?.id), category: s(q?.category) });
+  const out = await deskCall(env, { op: 'admin', action: s(q?.action), id: typeof q?.id === 'string' ? q.id.slice(0, 600) : undefined, category: s(q?.category) });
   deskCache = { at: 0, v: null }; return reply(200, out);
 }
 async function chat(bytes, env, fetchImpl, now, reply, fail, ip) {

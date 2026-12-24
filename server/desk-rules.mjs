@@ -10,7 +10,11 @@ const NOT_PROVIDER = ['ynet.co.il', 'mako.co.il', 'walla.co.il', 'ice.co.il', 'i
 export const norm = s => String(s ?? '').normalize('NFKC').replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '').replace(/[״“”]/g, '"').replace(/[׳’‘`´]/g, "'").replace(/[\u05be‐-―]/g, '-').replace(/\s+/g, ' ').trim();
 export const hostOf = u => { try { const x = new URL(u); return x.protocol === 'https:' ? x.hostname.toLowerCase().replace(/^www\./, '') : null; } catch { return null; } };
 export const key = u => { let s = String(u); try { s = decodeURI(s); } catch {} return s.replace(/^https:\/\/(www\.)?/, '').replace(/#.*$/, '').replace(/\/$/, '').toLowerCase(); };
-export const onPage = (q, text) => norm(q).length >= 12 && norm(text).includes(norm(q));
+// משווים אותיות, ספרות, אחוזים ושקלים לפי הסדר. פיסוק, גרשיים, רווחים ומעברי שורה לא נחשבים, אבל נקודה או פסיק בתוך מספר כן
+const bare = s => norm(s).replace(/(\d)[.,](?=\d)/g, '$1\u0001').replace(/(\d)[^\p{L}\p{N}%₪\u0001]+(?=\d)/gu, '$1\u0002').replace(/[^\p{L}\p{N}%₪\u0001\u0002]/gu, '');
+const whole = (text, q) => { for (let i = text.indexOf(q); i >= 0; i = text.indexOf(q, i + 1)) { const a = text[i - 1] || '', b = text[i + q.length] || '', d = /[\d\u0001]/; if (!(d.test(a) && /\d/.test(q[0])) && !(d.test(b) && /\d/.test(q.at(-1)))) return true; } return false; };
+export const onPage = (q, text) => bare(q).length >= 10 && whole(bare(text), bare(q));
+const LABEL = { real: 'הדף שייך לגוף', for_reservists: 'מיועד למילואים', active: 'פעילה היום', terms_match: 'התנאים תואמים', safe: 'בטוחה' };
 export const isDate = d => /^\d{4}-\d{2}-\d{2}$/.test(d || '') && !isNaN(Date.parse(d)) && new Date(d).toISOString().slice(0, 10) === d;
 const claimed = s => [...new Set((norm(s).match(/\d[\d,.]*\s*%|(?:₪|ש"ח)\s*\d[\d,.]*|\d[\d,.]*\s*(?:₪|ש"ח|שקל)/g) || []).map(x => x.replace(/[^\d.]/g, '').replace(/\.$/, '')))];
 const numbers = t => new Set((norm(t).match(/\d[\d,.]*/g) || []).map(x => x.replace(/,/g, '').replace(/\.+$/, '')));
@@ -39,10 +43,10 @@ export function judge(b, r, pages, today) {
   if (!r || typeof r !== 'object') why.push('המבקר לא החזיר תשובה');
   else {
     if (r.verdict !== 'pass') why.push('המבקר: ' + (str(r.reason, 300) || r.verdict));
-    for (const c of CHECKS) if (r.checks?.[c] !== 'pass') why.push(`בדיקה שלא עברה: ${c}`);
+    for (const c of CHECKS) if (r.checks?.[c] !== 'pass') why.push(`לא עבר: ${LABEL[c]}`);
     const quotes = Array.isArray(r.quotes) ? r.quotes.filter(q => typeof q === 'string') : [];
     if (!quotes.length) why.push('המבקר לא צירף ציטוט');
-    for (const q of quotes) if (!onPage(q, all)) why.push('ציטוט של המבקר שלא נמצא בדף: ' + q.slice(0, 60));
+    for (const q of quotes) if (!onPage(q, all)) why.push('ציטוט של המבקר שלא נמצא בדף: ' + q.slice(0, 180));
     if (quotes.length && !quotes.some(q => /מילואי|reserv/i.test(q))) why.push('אין ציטוט שמזכיר מילואים');
   }
   for (const d of [b.valid_until, r?.valid_until_in_source]) if (d) { if (!isDate(d)) why.push('תאריך לא תקין'); else if (d < today) why.push('פג תוקף ב-' + d); }

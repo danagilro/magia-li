@@ -38,6 +38,7 @@ label{font-weight:600}label.c{display:flex;gap:10px;align-items:center;min-heigh
 input[type=checkbox]{width:22px;height:22px;accent-color:var(--violet);flex:none}
 select,input[type=password]{display:block;min-height:48px;border:2px solid #2A331833;border-radius:14px;background:#fff;padding:0 14px;margin-top:4px;max-width:100%}
 .row{border-top:1px solid #2A331826;padding:12px 0;font-size:16px}.row a{color:var(--violet);font-weight:600}
+button.re{border:0;background:none;padding:10px 0;font-weight:700;color:var(--violet);text-decoration:underline;text-underline-offset:4px}
 summary{cursor:pointer;font-weight:700;font-size:20px;padding:10px 0}
 .msg{font-weight:600;color:var(--violet)}
 @media(max-width:560px){.card,.login{padding:18px}.do label{flex:1 0 100%}.do select{width:100%}.do .btn{flex:1}}
@@ -54,6 +55,7 @@ summary{cursor:pointer;font-weight:700;font-size:20px;padding:10px 0}
 <section><h2 id="pt"></h2><div class="list" id="pending"></div></section>
 <section id="as"><h2>הטבות באתר שצריך להסתכל עליהן</h2><div class="list" id="attention"></div></section>
 <section><details><summary id="ht"></summary><p class="mute">האתרים האלה לא נפתחים לבדיקה האוטומטית. כדאי לפתוח אותם מדי פעם.</p><div id="hand"></div></details>
+<p class="warn" id="rq" hidden></p>
 <details><summary id="rt"></summary><div id="rejected"></div></details>
 <details><summary>יומן הסבבים</summary><div id="log"></div></details></section>
 </div></main>
@@ -67,7 +69,7 @@ function el(tag, props = {}, ...kids){ const n = Object.assign(document.createEl
 const link = (u, t) => { let ok; try { ok = new URL(u).protocol === 'https:'; } catch {} return ok ? el('a', {href:u, target:'_blank', rel:'noopener noreferrer', className:'open', textContent:t}) : el('span', {textContent:t}); };
 const when = s => new Date(s).toLocaleString('he-IL', {day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit'});
 const dmy = s => s.split('-').reverse().map(Number).join('/');
-const ERR = {password:'הסיסמה לא נכונה.', rate_limited:'יותר מדי ניסיונות. אפשר לנסות שוב בעוד 10 דקות.', not_configured:'הסיסמה עוד לא הוגדרה בשרת.', daily_limit:'הגענו למספר ההפעלות הידניות להיום.', working:'סבב כבר רץ.', not_found:'ההטבה הזאת כבר לא ברשימה.', expired:'תוקף ההטבה כבר עבר.'};
+const ERR = {password:'הסיסמה לא נכונה.', rate_limited:'יותר מדי ניסיונות. אפשר לנסות שוב בעוד 10 דקות.', not_configured:'הסיסמה עוד לא הוגדרה בשרת.', short_password:'הסיסמה שנשמרה ב-Cloudflare קצרה מדי. צריך לפחות 12 תווים.', daily_limit:'הגענו למספר ההפעלות הידניות להיום.', working:'סבב כבר רץ.', not_found:'ההטבה הזאת כבר לא ברשימה.', expired:'תוקף ההטבה כבר עבר.'};
 const RUNERR = {agent_missing:'הסוכן עוד לא ב-Prod ב-Kotama.', not_configured:'חסר מפתח של Kotama בשרת.', daily_limit:'הגענו לתקרת ההרצות היומית.', empty_answer:'הסוכן החזיר תשובה ריקה פעמיים.', too_long:'הסוכן עבד יותר מ-20 דקות ונעצר.', http_401:'המפתח של Kotama לא התקבל.', http_403:'למפתח של Kotama אין הרשאה לסוכן.', http_402:'נגמר הקרדיט ב-Kotama.'};
 const PHASE = {scout:'הסייר מחפש', critic1:'המבקר בודק, סבב ראשון', critic2:'המבקר בודק, סבב שני'};
 async function call(body){
@@ -91,6 +93,7 @@ function offer(b){
     link(b.source_url, 'לפתוח את הדף של ההטבה'), el('label', {className:'c'}, read, 'פתחתי את הדף, והתנאים כאן נכונים'),
     el('div', {className:'do'}, el('label', {}, 'נושא באתר', cat), yes, no));
 }
+function again(r){ const b = el('button', {type:'button', className:'re', textContent:'לבדוק שוב'}); b.setAttribute('aria-label', 'לבדוק שוב: ' + r.title); b.onclick = () => act(b, {action:'retry', id:r.url}); return b; }
 function warn(a){
   const back = el('button', {type:'button', className:'btn s', textContent:a.hidden ? 'להחזיר לאתר' : 'הכול בסדר, להשאיר'}), hide = el('button', {type:'button', className:'btn', textContent:'להסתיר מהאתר'});
   back.onclick = () => act(back, {action:'restore', id:a.id}); hide.onclick = () => act(hide, {action:'hide', id:a.id});
@@ -105,7 +108,8 @@ function render(){
   $('pt').textContent = d.pending.length ? (d.pending.length === 1 ? 'הטבה אחת מחכה לך' : `${d.pending.length} הטבות מחכות לך`) : 'אין כרגע הטבות שמחכות לך';
   $('pending').replaceChildren(...d.pending.map(offer)); $('as').hidden = !d.attention.length; $('attention').replaceChildren(...d.attention.map(warn));
   $('ht').textContent = `${d.by_hand.length} הטבות לבדיקה ידנית`; $('hand').replaceChildren(...d.by_hand.map(b => el('div', {className:'row'}, link(b.url, b.title), el('div', {className:'mute', textContent:'נבדקה ב-' + dmy(b.checked_at)}))));
-  $('rt').textContent = `${d.rejected.length} שנפסלו לאחרונה`; $('rejected').replaceChildren(...d.rejected.map(r => el('div', {className:'row'}, link(r.url, r.title), el('div', {textContent:r.why.join(' · ')}))));
+  $('rt').textContent = `${d.rejected.length} שנפסלו לאחרונה`; $('rejected').replaceChildren(...d.rejected.map(r => el('div', {className:'row'}, link(r.url, r.title), el('div', {textContent:r.why.join(' · ')}), again(r))));
+  $('rq').hidden = !d.retry.length; $('rq').textContent = 'ייבדקו שוב בסבבים הבאים: ' + d.retry.join(', ');
   $('log').replaceChildren(...k.log.map(l => el('div', {className:'row', textContent:`${when(l.at)} · ${l.topic} · ` + (l.kind === 'recheck' ? 'בדיקה חוזרת של הטבה' : `נמצאו: ${l.found}, עברו: ${l.passed}`)})));
 }
 // בזמן סבב מתעדכנים לבד, אבל לא באמצע סימון של הטבה

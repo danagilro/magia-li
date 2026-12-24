@@ -43,6 +43,11 @@ export class Desk {
       const id = again.shift(), b = (await this.live()).find(x => x.id === id); await this.s.put('recheck', again);
       if (b) return this.start({ kind: 'recheck', phase: 'critic1', topic: b.category, startedAt: now, items: [{ id: b.id, title: b.title, provider: b.provider, summary: b.summary, eligibility: b.eligibility, how_to_claim: b.how_to_claim, valid_until: b.valid_until, source_url: b.source_url, quotes: [b.source_quote], audience: [], passes: [] }] });
     }
+    const retry = await this.get('retry', []);
+    if (retry.length) {
+      const [{ topic, title, url }, ...rest] = retry; await this.s.put('retry', rest);
+      return this.start({ kind: 'search', phase: 'scout', topic, startedAt: now, items: [], found: 0, check: [{ title, url }] });
+    }
     const topic = [...R.TOPICS].sort((a, b) => (last[a] || 0) - (last[b] || 0))[0];
     m.last = { ...last, [topic]: now }; await this.s.put('meta', m);
     return this.start({ kind: 'search', phase: 'scout', topic, startedAt: now, items: [], found: 0 });
@@ -62,7 +67,7 @@ export class Desk {
     await this.s.put('count', { day, n: n + 1, manual: c.day === day ? c.manual || 0 : 0 });
     const today = iso(now).slice(0, 10), scout = job.phase === 'scout';
     const live = scout ? await this.live() : [];
-    const prompt = scout ? JSON.stringify({ category: job.topic, today, existing: [], already_on_site_do_not_return: live.filter(b => b.category === R.CATEGORY[job.topic]).map(b => `${b.provider}: ${b.title}`).slice(0, 40) })
+    const prompt = scout ? JSON.stringify({ category: job.topic, today, existing: [], ...(job.check ? { check: job.check } : {}), already_on_site_do_not_return: live.filter(b => b.category === R.CATEGORY[job.topic]).map(b => `${b.provider}: ${b.title}`).slice(0, 40) })
       : R.criticPrompt(job.items, today);
     try {
       const r = await this.kotama(`agents/${encodeURIComponent(scout ? this.env.KOTAMA_SCOUT_AGENT : this.env.KOTAMA_CRITIC_AGENT)}/run/start`, { user_prompt: prompt, timeout: 900 });
@@ -113,7 +118,7 @@ export class Desk {
   async seen(b, state) { await this.s.put('seen:' + R.key(b.source_url).slice(0, 400), { at: this.clock(), state }); }
   async reject(b, why) {
     await this.seen(b, 'rejected'); const l = await this.get('rejected', []);
-    await this.s.put('rejected', [{ title: b.title, provider: b.provider, url: b.source_url, why: why.slice(0, 3).map(w => short(w)), at: iso(this.clock()) }, ...l].slice(0, 30));
+    await this.s.put('rejected', [{ title: b.title, provider: b.provider, topic: b.topic, url: b.source_url, why: why.slice(0, 3).map(w => short(w, 300)), at: iso(this.clock()) }, ...l].slice(0, 30));
   }
   // הטבה שכבר באתר: מסתירים רק כששני סבבים נפרדים אמרו שהיא לא פעילה. כל ספק אחר מגיע לאדם
   async rechecked(b) {
@@ -173,7 +178,12 @@ export class Desk {
       if (b.valid_until && b.valid_until < today) return { ok: false, code: 'expired' };
       await this.s.put('item:' + id, b); await this.s.delete('pending:' + id); await this.seen(p.item, 'approved');
     } else if (action === 'reject') { if (!p) return { ok: false, code: 'not_found' }; await this.s.delete('pending:' + id); await this.reject(p.item, ['נדחתה על ידי אדם']); }
-    else if (action === 'hide') { const b = (await this.live()).find(x => x.id === id); if (!b) return { ok: false, code: 'not_found' }; await this.flag(b, 'הוסתרה על ידי אדם', [], true); }
+    else if (action === 'retry') {
+      // הסייר מקבל את הקישור כרמז, ואז שוב שני סבבים של המבקר
+      const l = await this.get('rejected', []), x = l.find(r => r.url === id), q = await this.get('retry', []); if (!x) return { ok: false, code: 'not_found' };
+      const topic = x.topic || [...R.TOPICS].sort((a, b) => (m.last?.[b] || 0) - (m.last?.[a] || 0))[0];
+      await this.s.put('retry', [...q, { topic, title: x.title, url: x.url }].slice(-10)); await this.s.put('rejected', l.filter(r => r !== x)); await this.s.delete('seen:' + R.key(x.url).slice(0, 400));
+    } else if (action === 'hide') { const b = (await this.live()).find(x => x.id === id); if (!b) return { ok: false, code: 'not_found' }; await this.flag(b, 'הוסתרה על ידי אדם', [], true); }
     else if (action === 'restore') { await this.s.delete('hidden:' + id); await this.s.delete('attention:' + id); const g = await this.get('page:' + id, null); if (g) await this.s.put('page:' + id, { ...g, miss: 0, seen: false }); }
     else if (action === 'pause' || action === 'resume') { m.paused = action === 'pause'; await this.s.put('meta', m); }
     else if (action === 'run') {
@@ -187,7 +197,7 @@ export class Desk {
     const error = (await this.get('meta', {})).error || null;
     return { ...v, error, runs_today: c.day === today ? c.n : 0, runs_max: LIMITS.runsDay, categories: R.SITE_CATEGORIES,
       pending: (await this.list('pending:')).slice(0, LIMITS.pending).map(({ item: b, at }) => ({ ...b, at, category: R.CATEGORY[b.topic], same_provider: live.filter(x => R.hostOf(x.source_url) === R.hostOf(b.source_url)).map(x => x.title) })),
-      attention: await this.list('attention:'), rejected: await this.get('rejected', []),
+      attention: await this.list('attention:'), retry: (await this.get('retry', [])).map(r => r.title), rejected: await this.get('rejected', []),
       by_hand: live.filter(b => pages.get('page:' + b.id)?.state === 'unreadable').map(b => ({ id: b.id, title: b.title, url: b.source_url, checked_at: b.checked_at })) };
   }
 }
