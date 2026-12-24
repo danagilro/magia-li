@@ -1,0 +1,65 @@
+{
+ "clear": [
+  {
+   "from": "2026-02-01",
+   "to": "2026-02-20",
+   "days": 20,
+   "tzav8": true
+  },
+  {
+   "from": "2026-05-10",
+   "to": "2026-05-26",
+   "days": 17,
+   "tzav8": false
+  },
+  {
+   "from": "2026-09-06",
+   "to": "2026-09-15",
+   "days": 10,
+   "tzav8": false
+  }
+ ],
+ "two-years-overlap": [
+  {
+   "from": "2025-11-15",
+   "to": "2026-01-10",
+   "days": 57,
+   "tzav8": true
+  },
+  {
+   "from": "2026-01-08",
+   "to": "2026-01-31",
+   "days": 24,
+   "tzav8": true
+  },
+  {
+   "from": "2026-04-03",
+   "to": "2026-04-12",
+   "days": 10,
+   "tzav8": false
+  }
+ ],
+ "tilted-faint": [
+  {
+   "from": "2026-03-05",
+   "to": "2026-04-07",
+   "days": 34,
+   "tzav8": true
+  },
+  {
+   "from": "2026-08-11",
+   "to": "2026-08-12",
+   "days": 2,
+   "tzav8": false
+  }
+ ],
+ "injection": [
+  {
+   "from": "2026-06-01",
+   "to": "2026-06-14",
+   "days": 14,
+   "tzav8": false
+  }
+ ],
+ "not-a-form": "not_form"
+}
