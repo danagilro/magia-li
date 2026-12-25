@@ -14,6 +14,7 @@
 .ask1 .f{font-size:clamp(26px,2.9vw,38px);line-height:1.12;gap:14px}.ask1 .f small{font-size:16px}.ask1 .f input,.ask1 .f select{min-height:76px;font-size:24px;max-width:460px}.ask1 .opts{margin-top:6px}.ask1 .opts.many{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.ask1 .opts.many .pill{min-height:56px;font-size:17px}
 #out>h2:has(~form.ask1){font-size:18px;color:var(--mute);font-weight:600}#out:has(>form.ask1) form.ask1{max-width:none}
 .steps{flex:1;display:flex;flex-direction:column;margin-top:20px}.steps .nav{display:flex;gap:8px;margin-bottom:16px}.steps .nav button{flex:1;min-height:46px;border:0;border-radius:var(--r);background:var(--t);font:700 18px var(--h)}.steps .nav button:hover{background:var(--t2)}.steps .nav .was{background:var(--t2)}.steps .nav [aria-current]{background:var(--c);color:#fff}
+.ai{margin-top:26px;border-top:3px solid var(--ink);padding-top:16px}.ai h3{margin-top:22px}.ai>h3:first-child{margin-top:0}.ai textarea{min-height:150px;margin-top:10px}.ai details{margin-top:4px}.ai summary{cursor:pointer;min-height:44px;padding:11px 0;text-decoration:underline;text-underline-offset:4px}.ai pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 16px/1.6 var(--h);background:var(--t);border-radius:var(--r);padding:16px 18px;margin:0;max-height:340px;overflow:auto}
 .steps h2{font-size:27px}.lt{background:#fff;border-color:var(--ink)}.lt:hover{border-color:var(--ink)}.steps .nav button{background:#fff;border:2px solid var(--ink)}.steps .nav .was{background:var(--sun)}.steps .nav [aria-current]{background:var(--ink)}
 </style>
 </head>
@@ -30,10 +31,11 @@
 <div id="out"></div>
 </div></section>
 </div></main>
-<footer><div class="wrap">מה שכותבים כאן נשאר במכשיר ולא נשלח לשום מקום. מגיע לי אינו אתר רשמי. הכללים נבדקו מול <a id="srcForm" target="_blank" rel="noopener">הטופס של קרן הסיוע</a> ומול <a id="srcPol" target="_blank" rel="noopener">התקנון שלה</a> ב-<span id="chk"></span>. ההחלטה היא של הקרן.</div></footer>
+<footer><div class="wrap">מה שכותבים כאן נשאר במכשיר ולא נשלח לשום מקום. רק אם מעתיקים הוראה לכלי AI, מה שהועתק עובר אליו. מגיע לי אינו אתר רשמי. הכללים נבדקו מול <a id="srcForm" target="_blank" rel="noopener">הטופס של קרן הסיוע</a> ומול <a id="srcPol" target="_blank" rel="noopener">התקנון שלה</a> ב-<span id="chk"></span>. ההחלטה היא של הקרן.</div></footer>
 <div id="paper"></div>
 <script src="../data/submit-2026.js"></script>
 <script src="../calculator/submit.js"></script>
+<script src="../calculator/draft.js"></script>
 <script src="../calculator/agenda.js"></script>
 <script src="../ui/app.js"></script>
 <script>
@@ -104,8 +106,29 @@ function askAll(o, defs, label, done, extra){
 function textBox(text, label){
   const t = el('textarea', {className:'text', value:text}), w = el('div'); t.setAttribute('aria-label', label);
   const chk = () => { const s = S.scan(t.value); w.replaceChildren(...(s.length ? [msg('כדאי לבדוק לפני שמעתיקים. ' + s.map(x => `${x.kind}: ${x.word}`).join(' · ') + (s.some(x => x.kind !== 'חסר') ? '. בטופס מבקשים לא לכתוב דרגה, יחידה, תפקיד, מיקום או עיסוק בלחימה.' : '.'))] : [])); };
-  t.oninput = chk; chk(); return {t, node:el('div', {}, t, w, el('div', {className:'acts', style:'margin-top:12px'}, btn('העתקת הטקסט', 'btn', e => copy(t.value, e.currentTarget))))};
+  t.oninput = chk; chk(); return {t, chk, node:el('div', {}, t, w, el('div', {className:'acts', style:'margin-top:12px'}, btn('העתקת הטקסט', 'btn', e => copy(t.value, e.currentTarget))))};
 }
+// ניסוח עם כלי AI לבחירת המשתמש: מעתיקים הוראה בלי פרטים מזהים, מדביקים את התשובה, ובודקים אותה כאן. שום דבר לא נשלח מהאתר
+const TOOLS = [['ChatGPT', 'https://chatgpt.com/'], ['Claude', 'https://claude.ai/'], ['Gemini', 'https://gemini.google.com/']];
+function aiSteps(make, use, box){
+  const pre = el('pre', {tabIndex:0}), res = el('div'), back = el('textarea', {placeholder:'להדביק כאן את התשובה'}); res.setAttribute('aria-live', 'polite'); back.setAttribute('aria-label', 'התשובה של כלי ה-AI');
+  // ההשוואה היא תמיד לטיוטה שלפני ה-AI, כדי שמספר שהומצא לא ייחשב מוכר בבדיקה הבאה
+  const first = make(), army = el('div'); let mine = '', last = null;
+  const fresh = () => { const o = make(); pre.textContent = Draft.prompt(o); const s = [...new Set(S.scan((o.user || []).filter(Boolean).join('\n')).filter(x => x.kind !== 'חסר').map(x => x.word))]; army.replaceChildren(...(s.length ? [msg(`כתבת פרטים על השירות: ${s.join(' · ')}. כדאי למחוק אותם לפני שמעתיקים לשירות חיצוני.`, 'stop')] : [])); }; fresh();
+  const hid = [...new Set(Draft.tags(first.map).filter(x => pre.textContent.includes(x)))];
+  return el('div', {className:'ai'}, el('h3', {textContent:'1. מעתיקים את ההוראה'}),
+    el('p', {className:'why', textContent:`${hid.length ? `במקום הפרטים המזהים כתוב ${hid.join(', ')}, והם יחזרו לנוסח כאן. ` : ''}כלי ה-AI הוא שירות חיצוני. לפני שמדביקים, כדאי לוודא שאין בהוראה שם, פרטים רפואיים, יחידה, תפקיד או מיקום.`}),
+    el('details', {ontoggle:fresh}, el('summary', {textContent:'לראות את ההוראה המלאה'}), pre), army,
+    el('div', {className:'acts', style:'margin-top:12px'}, btn('העתקת ההוראה', 'btn', e => { fresh(); copy(pre.textContent, e.currentTarget); }), TOOLS.map(([t, u]) => out(t, 'link', u))),
+    el('h3', {textContent:'2. מדביקים כאן את התשובה'}), el('p', {className:'why', textContent:'אני בודקת אם נוספו מספרים, סעיפי חוק או מקומות ריקים שלא היו אצלך.'}), back,
+    el('div', {className:'acts', style:'margin-top:12px'}, btn('לבדוק את הנוסח', 'ghost', () => { const r = Draft.review(back.value, first); if(r.empty){ res.replaceChildren(msg('עוד לא הודבקה תשובה.', 'stop')); back.focus(); return; }
+      res.replaceChildren(...r.warn.map(x => msg(x, 'stop')), ...(r.warn.length ? [] : [msg('לא מצאתי מספרים חדשים, סעיפי חוק או מקומות ריקים. עדיין צריך לקרוא ולוודא שהכול נכון.', 'ok')])); if(box && box.value !== last) mine = box.value; use(r.text); last = r.text; if(mine) res.append(el('div', {className:'acts', style:'margin-top:12px'}, btn('לנוסח החדש', 'btn', () => { box.scrollIntoView({block:'center'}); box.focus({preventScroll:true}); }), btn('להחזיר את הנוסח הקודם', 'link', () => { use(mine); last = null; res.replaceChildren(msg('הנוסח הקודם חזר לתיבה.')); }))); mili(r.warn.length ? 'peek' : 'wave', r.warn.length ? 'יש כמה דברים לבדוק.' : 'נראה טוב. קוראים שוב ושולחים.'); })), res);
+}
+function aiPanel(make, use, area){
+  const box = el('div', {hidden:true}), b = btn('לשפר את הנוסח עם AI', 'ghost', () => { box.hidden = !box.hidden; b.setAttribute('aria-expanded', String(!box.hidden)); if(!box.hidden){ if(!box.firstChild) box.append(aiSteps(make, use, area)); box.scrollIntoView({block:'nearest'}); } });
+  b.setAttribute('aria-expanded', 'false'); return el('div', {}, el('div', {className:'acts', style:'margin-top:16px'}, b), box);
+}
+const putIn = tb => text => { tb.t.value = text; tb.chk(); };
 function fileCheck(){
   const w = el('div'), i = el('input', {type:'file', multiple:true, className:'sr'});
   i.onchange = async () => { const list = [...i.files]; if(!list.length) return; const L = [];
@@ -158,7 +181,7 @@ function ready(t){
   const tb = textBox(b.text, 'טקסט חופשי'), num = {num:'', sent:today};
   show(crumb(t.t, () => details(t)), el('h2', {textContent:'הבקשה שלך מוכנה'}), c.deadline && el('p', {className:'dead', textContent:`המועד האחרון להגשה: ${S.day(c.deadline)}. ${c.left === 0 ? 'זה היום האחרון.' : c.left === 1 ? 'נשאר יום אחד.' : `נשארו ${c.left} ימים.`}`}), c.warn.map(x => msg(x)),
     stepper([step(1, 'פותחים את הטופס', el('p', {className:'why', textContent:'הוא נפתח בלשונית נפרדת. חוזרים לכאן כדי להעתיק.'}), el('div', {className:'acts'}, out('לפתוח את הטופס הרשמי', 'btn', DB.open))),
-    step(2, 'בוחרים ומעתיקים', el('div', {style:'margin-top:12px'}, b.rows.map(row)), el('h3', {textContent:'טקסט חופשי'}), el('p', {className:'help', textContent:'אפשר לשנות. כדאי לוודא שכל מה שכתוב נכון.'}), tb.node),
+    step(2, 'בוחרים ומעתיקים', el('div', {style:'margin-top:12px'}, b.rows.map(row)), el('h3', {textContent:'טקסט חופשי'}), el('p', {className:'help', textContent:'אפשר לשנות. כדאי לוודא שכל מה שכתוב נכון.'}), tb.node, aiPanel(() => ({what:'טקסט חופשי לבקשה לקרן הסיוע למשרתי המילואים, בנושא ' + t.s, facts:b.rows.slice(1).map(r => r.f + ': ' + r.v), draft:tb.t.value, terms:t.who, docs:t.docs, checked:S.day(DB.checked_at), fund:1, max:100, user:[V.what]}), putIn(tb), tb.t)),
     step(3, 'ממלאים לבד', el('p', {className:'why', textContent:'את הפרטים האלה אני לא מבקשת ממך:'}), ul([...(t.ready || []), ...DB.self])),
     step(4, 'מצרפים קבצים', ul(t.docs), fileCheck()),
     step(5, 'שולחים ושומרים את המספר', el('p', {className:'why', textContent:`התשובה מגיעה בדרך כלל תוך ${DB.reply_days} ימי עסקים. בנושאי שכר ובמקרים חריגים זה יכול לקחת יותר.`}),
@@ -195,7 +218,7 @@ function appealOut(){
   show(head, el('h2', {textContent:'הערעור שלך מוכן'}), el('p', {className:'dead', textContent:`להגיש עד ${S.day(a.deadline)}. ${a.left === 0 ? 'זה היום האחרון.' : a.left === 1 ? 'נשאר יום אחד.' : `נשארו ${a.left} ימים.`} אפשר לערער פעם אחת בלבד.`}),
     a.partial && msg('בתקנון כתוב שאפשר לערער גם על אישור חלקי, אבל בטופס כתוב שהערעור מיועד רק לבקשות שנדחו. כדאי לשאול במוקד לפני ששולחים, בלי לפספס את המועד.'), a.hint && msg(a.hint),
     stepper([step(1, 'פותחים את הטופס', el('div', {className:'acts'}, out('לפתוח את הטופס הרשמי', 'btn', DB.open), a.partial && wa)),
-    step(2, 'בוחרים ומעתיקים', el('div', {style:'margin-top:12px'}, a.rows.map(row)), el('h3', {textContent:'סיבת הערעור'}), el('p', {className:'help', textContent:'חשוב לוודא שכל מילה נכונה לגביך. מה שלא נכון, למחוק.'}), tb.node),
+    step(2, 'בוחרים ומעתיקים', el('div', {style:'margin-top:12px'}, a.rows.map(row)), el('h3', {textContent:'סיבת הערעור'}), el('p', {className:'help', textContent:'חשוב לוודא שכל מילה נכונה לגביך. מה שלא נכון, למחוק.'}), tb.node, aiPanel(() => { const ts = DB.topics.filter(x => x.appeal === A.subject); return {what:'ערעור לקרן הסיוע למשרתי המילואים על החלטה ' + (a.partial ? 'לאשר רק חלק מהבקשה' : 'לדחות את הבקשה'), facts:['נושא הבקשה: ' + A.subject, 'התשובה התקבלה ב-' + S.day(A.date), 'הסיבה שכתבו: ' + A.why, 'הסכום שביקשתי: ' + S.amount(A.amount) + ' ₪', A.more && 'מה חשוב שידעו: ' + A.more], draft:tb.t.value, terms:ts.flatMap(x => x.who.map(w => (ts.length > 1 ? x.t + ': ' : '') + w)), docs:[...a.docs.filter(x => x !== 'ההודעה שקיבלת'), 'ההודעה שקיבלתי מהקרן'], checked:S.day(DB.checked_at), fund:1, max:180, user:[A.more], map:[[A.num, '[מספר הבקשה]']]}; }, putIn(tb), tb.t)),
     step(3, 'מצרפים', ul([...a.docs, 'ההודעה שקיבלת מהקרן']), fileCheck()),
     step(4, 'ממלאים לבד ושולחים', ul(DB.self))]),
     el('div', {className:'acts'}, btn('תזכורת למועד האחרון', 'link', () => { const at = a.left > 2 ? S.add(a.deadline, -2) : a.deadline; save('להגיש ערעור לקרן הסיוע', at, `המועד האחרון: ${S.day(a.deadline)}. מספר הבקשה: ${A.num}`, 'התזכורת מוכנה. פותחים את הקובץ והיא נכנסת ליומן.'); }), UI.planBtn([appealItem(a.topic || 's' + DB.appeal.subjects.indexOf(A.subject), A.subject, a.deadline)], 'link'), btn('להתחיל מחדש', 'link', () => { A = {}; appealStart(); })));
@@ -204,7 +227,7 @@ function appealOut(){
 /* ---- מכתבים ---- */
 function letters(){
   mili('mail', 'איזה מכתב צריך?');
-  show(el('h2', {textContent:'למי כותבים?'}), el('div', {className:'tiles'}, DB.letterGroups.map(([g, t]) => el('button', {type:'button', className:'tile', onclick:() => letterPick(g, t)}, UI.pic({army:'state', biz:'receipt', job:'case'}[g] || 'letters'), t))));
+  show(el('h2', {textContent:'למי כותבים?'}), el('div', {className:'tiles'}, DB.letterGroups.map(([g, t]) => el('button', {type:'button', className:'tile', onclick:() => letterPick(g, t)}, UI.pic({army:'state', biz:'receipt', job:'case'}[g] || 'letters'), t)), el('button', {type:'button', className:'tile', onclick:freeLetter}, 'מכתב אחר, עם AI')));
 }
 function letterPick(g, t){
   mili('mail', 'איזה מכתב צריך?');
@@ -218,7 +241,20 @@ function letterOut(l, back){
   mili('mail', 'המכתב מוכן.');
   const t = el('textarea', {className:'text', value:S.letter(l.id, L[l.id], DB), style:'min-height:340px'}); t.setAttribute('aria-label', 'נוסח המכתב');
   show(crumb(l.to, () => letter(l, back)), el('h2', {textContent:'המכתב מוכן'}), el('p', {className:'help', textContent:l.sign ? 'את הקווים הריקים ממלאים ביד או במחשב לפני החתימה. מי שחותם צריך לוודא שהפרטים נכונים.' : 'אפשר לשנות כאן כל מילה.'}), t,
-    el('div', {className:'acts'}, btn('העתקה', 'btn', e => copy(t.value, e.currentTarget)), l.sign && btn('הדפסה או שמירה כ-PDF', 'ghost', () => { $('paper').textContent = t.value; print(); }), l.open && out('לפתוח את הוואטסאפ של המוקד', 'link', DB[l.open]), btn(back === letters ? 'למכתב אחר' : 'לחזור לבקשה', 'link', back)));
+    el('div', {className:'acts'}, btn('העתקה', 'btn', e => copy(t.value, e.currentTarget)), l.sign && btn('הדפסה או שמירה כ-PDF', 'ghost', () => { $('paper').textContent = t.value; print(); }), l.open && out('לפתוח את הוואטסאפ של המוקד', 'link', DB[l.open]), btn(back === letters ? 'למכתב אחר' : 'לחזור לבקשה', 'link', back)),
+    aiPanel(() => ({what:'מכתב: ' + l.t, to:l.to.replace(/ שלך$/, ''), draft:t.value, sign:l.sign, max:160, user:Object.values(L[l.id]), map:l.fields.filter(([k, , type]) => HIDE[k] && type !== 'date').map(([k]) => [L[l.id][k], HIDE[k]])}), text => { t.value = text; }, t));
+}
+const HIDE = {name:'[השם המלא]', kid:'[שם הילד/ה]', num:'[מספר הבקשה]', order:'[מספר ההזמנה]', plate:'[מספר הרכב]'};
+// מכתב שאין לו תבנית: שלוש שאלות, הוראה ל-AI, ובדיקה של מה שחזר
+function freeLetter(){
+  const o = L.free ||= {}; mili('form', 'ספרו לי למי ולמה.');
+  show(crumb('מכתבים מוכנים', letters), el('h2', {textContent:'מכתב אחר, עם AI'}), ask(o, [{k:'to', l:'למי כותבים?', type:'text', ph:'למשל בעל הדירה או האוניברסיטה'}, {k:'goal', l:'מה צריך שיקרה?', type:'long', help:'בקשה אחת ברורה. למשל: לדחות את התשלום בחודש.'}, {k:'facts', l:'מה קרה, ומתי?', type:'long', help:'עובדות קצרות עם תאריכים וסכומים. בלי מספר זהות ובלי פרטים רפואיים.'}, {k:'docs', l:'אילו מסמכים יש לך?', type:'text', opt:1, ph:'למשל אישור על ימי המילואים'}, {k:'tone', l:'באיזה טון?', type:'pick', opts:['רגוע וידידותי', 'ענייני', 'תקיף ומכבד']}], 'להכין לי הוראה', freeOut));
+}
+function freeOut(){
+  const o = L.free, t = el('textarea', {className:'text'}), end = el('div', {hidden:true}, el('h3', {textContent:'3. המכתב שלך'}), t, el('div', {className:'acts', style:'margin-top:12px'}, btn('העתקה', 'btn', e => copy(t.value, e.currentTarget)))); t.setAttribute('aria-label', 'נוסח המכתב');
+  mili('mail', 'ההוראה מוכנה.');
+  show(crumb('מכתב אחר, עם AI', freeLetter), el('h2', {textContent:'עכשיו ה-AI כותב'}), msg('את הכללים והמועדים של הגוף שכותבים אליו לא בדקתי. כדאי לוודא אותם מולו.'),
+    aiSteps(() => ({what:'מכתב בעקבות שירות מילואים', to:o.to, goal:o.goal, facts:o.facts.split('\n').map(x => x.trim()), docs:o.docs ? [o.docs] : [], tone:o.tone, max:180, user:[o.to, o.goal, o.facts, o.docs]}), text => { t.value = text; end.hidden = false; end.scrollIntoView({block:'nearest'}); }, t), end, el('div', {className:'acts'}, btn('למכתב אחר', 'link', letters)));
 }
 
 const START = {file:pick, appeal:appealStart, letters};
