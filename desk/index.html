@@ -7,42 +7,42 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' http://127.0.0.1:8787 https://magia-li-chat.magia-li.workers.dev; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; form-action 'none'; base-uri 'none'">
 <title>חדר האישורים – מגיע לי</title>
 <link rel="icon" href="../mili-avatar.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--sand:#5423CF;--sand2:#F0EAFF;--paper:#fff;--ink:#1E1633;--mute:#5A5470;--violet:#5423CF;--violet2:#6A35EA;--lilac:#F0EAFF;--plum:#1E1633;--card:none}
+:root{color-scheme:light;--r:4px;--sand:#fff;--sand2:#fff;--paper:#fff;--ink:#111;--mute:#595959;--violet:#0B7A43;--violet2:#075C31;--lilac:#F4F4F2;--plum:#111;--card:none;--red:#B3122F;--h:Heebo}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--sand2);color:var(--ink);font:17px/1.6 'Rubik',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--sand2);color:var(--ink);font:17px/1.6 'Heebo',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,dl,dd{margin:0}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--violet);outline-offset:3px}
 .wrap{max-width:860px;margin:0 auto;padding:0 20px}
 .top{background:var(--sand);padding:20px 0 34px}
-.top a.logo{font-family:'Fredoka','Rubik',sans-serif;font-weight:600;font-size:27px;color:var(--violet);text-decoration:none}
+.top a.logo{font-family:'Heebo',sans-serif;font-weight:600;font-size:27px;color:var(--violet);text-decoration:none}
 h1{font-size:clamp(36px,6vw,58px);line-height:1.05;font-weight:900;margin-top:18px}
 .state{margin-top:12px;font-weight:500;font-size:18px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.btn{min-height:48px;border:0;border-radius:999px;background:var(--violet);color:#fff;font-weight:600;padding:0 24px}.btn:hover{background:var(--violet2)}
+.btn{min-height:48px;border:0;border-radius:var(--r);background:var(--violet);color:#fff;font-weight:600;padding:0 24px}.btn:hover{background:var(--violet2)}
 .btn.s{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px #2A331833}.btn.s:hover{box-shadow:inset 0 0 0 2px var(--violet)}
 .btn:disabled{opacity:.45;cursor:default}
 main.wrap{padding-block:36px 80px}main{display:grid;gap:44px}
 h2{font-size:28px;line-height:1.15;font-weight:700;margin-bottom:18px}
 .list{display:grid;gap:24px}
-.card,.login{background:var(--paper);border-radius:22px;box-shadow:var(--card);padding:24px;display:grid;gap:14px}
+.card,.login{background:var(--paper);border-radius:var(--r);box-shadow:var(--card);padding:24px;display:grid;gap:14px}
 .card h3{font-size:24px;line-height:1.2}.mute{color:var(--mute);font-size:15px}
 dl{display:grid;gap:10px}dt{font-weight:700;font-size:15px}
-.proof{background:var(--lilac);border-radius:16px;padding:16px 18px;display:grid;gap:8px;font-size:16px}
+.proof{background:var(--lilac);border-radius:var(--r);padding:16px 18px;display:grid;gap:8px;font-size:16px}
 .proof ul{padding-inline-start:20px}
-.warn{background:var(--sand2);border-radius:14px;padding:10px 14px;font-weight:600;font-size:15px}
+.warn{background:var(--sand2);border-radius:var(--r);padding:10px 14px;font-weight:600;font-size:15px}
 a.open{color:var(--violet);font-weight:700;font-size:18px;text-underline-offset:4px}
 .do{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.do .btn{white-space:nowrap}
 label{font-weight:600}label.c{display:flex;gap:10px;align-items:center;min-height:44px}
 input[type=checkbox]{width:22px;height:22px;accent-color:var(--violet);flex:none}
-select,input[type=password]{display:block;min-height:48px;border:2px solid #2A331833;border-radius:14px;background:#fff;padding:0 14px;margin-top:4px;max-width:100%}
+select,input[type=password]{display:block;min-height:48px;border:2px solid #2A331833;border-radius:var(--r);background:#fff;padding:0 14px;margin-top:4px;max-width:100%}
 .row{border-top:1px solid #2A331826;padding:12px 0;font-size:16px}.row a{color:var(--violet);font-weight:600}
 button.re{border:0;background:none;padding:10px 0;font-weight:700;color:var(--violet);text-decoration:underline;text-underline-offset:4px}
 summary{cursor:pointer;font-weight:700;font-size:20px;padding:10px 0}
 .msg{font-weight:600;color:var(--violet)}
 @media(max-width:560px){.card,.login{padding:18px}.do label{flex:1 0 100%}.do select{width:100%}.do .btn{flex:1}}
-h1,h2,h3,.btn,summary{font-family:'Fredoka','Rubik',sans-serif}.top{color:#fff;border-radius:0 0 36px 36px}.top a.logo,.top .msg{color:#fff}.top .btn{background:#FFC21A;color:#1E1633}.top .btn:hover{background:#FFD35C}.top .btn.s{background:#ffffff26;color:#fff;box-shadow:none}.warn{background:#FFC21A}
+h1,h2,h3,.btn,summary{font-family:'Heebo',sans-serif}.top{border-bottom:3px solid var(--ink)}.top a.logo{color:var(--ink);font-weight:900}.card,.login{border:2px solid var(--ink)}.warn{background:#DDF1E5}
 </style>
 </head>
 <body>

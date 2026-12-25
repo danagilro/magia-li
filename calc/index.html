@@ -7,18 +7,19 @@
 <title>כמה מגיע לי? – מגיע לי</title>
 <meta name="description" content="מצלמים טופס 3010 או כותבים תאריכים, ומילי מחשבת כמה מגיע על המילואים ב-2026.">
 <link rel="icon" href="../mili-avatar.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../ui/app.css">
 <style>
-.per{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;align-items:end;background:var(--t);border-radius:24px;padding:16px;margin-top:12px}.per .f{font-size:16px;gap:5px}.per .f input,.per .f select{min-height:56px;font-size:18px;padding:0 12px}.per .er{grid-column:1/-1;color:#B8123A;font-weight:600}.per .er:empty{display:none}.per button{min-height:56px}
+.per{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;align-items:end;background:var(--t);border-radius:var(--r);padding:16px;margin-top:12px}.per .f{font-size:16px;gap:5px}.per .f input,.per .f select{min-height:56px;font-size:18px;padding:0 12px}.per .er{grid-column:1/-1;color:var(--red);font-weight:600}.per .er:empty{display:none}.per button{min-height:56px}
 .ages{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:9px;margin-top:22px}.ages button{min-height:62px;padding:0}
 .picked{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;min-height:46px}
 .head{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
-.facts{display:flex;flex-wrap:wrap;gap:10px}.facts span{background:var(--t);border-radius:18px;padding:9px 16px;font-size:15px}.facts b{display:block;font:600 24px/1.15 var(--h)}
+.facts{display:flex;flex-wrap:wrap;gap:10px}.facts span{background:var(--t);border-radius:var(--r);padding:9px 16px;font-size:15px}.facts b{display:block;font:700 24px/1.15 var(--h)}
 details.big summary b{margin-inline-start:auto;color:var(--c);white-space:nowrap}details.big p+p{margin-top:8px}
 .mailtext{white-space:pre-wrap;background:var(--t);border:0;min-height:300px;flex:1;margin-top:16px}
 @media(max-width:900px){.per{grid-template-columns:1fr 1fr}.sum{font-size:64px}}
 .toplan{margin-top:0}.toplan button{min-height:48px;font-size:18px;padding:4px 22px}
+.facts span{background:none;border-top:3px solid var(--ink);border-radius:0;padding:8px 0;min-width:130px}.facts{gap:10px 24px}
 </style>
 </head>
 <body class="tool" data-area="money">

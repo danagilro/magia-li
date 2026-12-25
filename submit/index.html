@@ -7,14 +7,15 @@
 <title>מילי מגישה איתי – מגיע לי</title>
 <meta name="description" content="מילי עוברת איתך על הטופס של קרן הסיוע: באיזה נושא לבחור, מה לכתוב ומה לצרף. וגם ערעור על בקשה שנדחתה ומכתבים מוכנים.">
 <link rel="icon" href="../mili-avatar.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../ui/app.css">
 <style>
-.lts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:22px}.lt{min-height:92px;border:3px solid var(--t);border-radius:24px;background:var(--t);padding:12px 18px;text-align:start;transition:transform .25s var(--spring),background-color .2s}.lt:hover{transform:translateY(-4px);background:var(--t2);border-color:var(--v)}.lt b{display:block;font:600 19px/1.25 var(--h)}.lt small{color:var(--mute);font-size:15px}
+.lts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:22px}.lt{min-height:92px;border:2px solid var(--t);border-radius:var(--r);background:var(--t);padding:12px 18px;text-align:start;transition:transform .25s var(--spring),background-color .2s}.lt:hover{transform:none;background:var(--t2);border-color:var(--v)}.lt b{display:block;font:700 19px/1.25 var(--h)}.lt small{color:var(--mute);font-size:15px}
 .ask1 .f{font-size:clamp(26px,2.9vw,38px);line-height:1.12;gap:14px}.ask1 .f small{font-size:16px}.ask1 .f input,.ask1 .f select{min-height:76px;font-size:24px;max-width:460px}.ask1 .opts{margin-top:6px}.ask1 .opts.many{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.ask1 .opts.many .pill{min-height:56px;font-size:17px}
 #out>h2:has(~form.ask1){font-size:18px;color:var(--mute);font-weight:600}#out:has(>form.ask1) form.ask1{max-width:none}
-.steps{flex:1;display:flex;flex-direction:column;margin-top:20px}.steps .nav{display:flex;gap:8px;margin-bottom:16px}.steps .nav button{flex:1;min-height:46px;border:0;border-radius:15px;background:var(--t);font:700 18px var(--h)}.steps .nav button:hover{background:var(--t2)}.steps .nav .was{background:var(--t2)}.steps .nav [aria-current]{background:var(--c);color:#fff}
-.steps h2{font-size:27px}</style>
+.steps{flex:1;display:flex;flex-direction:column;margin-top:20px}.steps .nav{display:flex;gap:8px;margin-bottom:16px}.steps .nav button{flex:1;min-height:46px;border:0;border-radius:var(--r);background:var(--t);font:700 18px var(--h)}.steps .nav button:hover{background:var(--t2)}.steps .nav .was{background:var(--t2)}.steps .nav [aria-current]{background:var(--c);color:#fff}
+.steps h2{font-size:27px}.lt{background:#fff;border-color:var(--ink)}.lt:hover{border-color:var(--ink)}.steps .nav button{background:#fff;border:2px solid var(--ink)}.steps .nav .was{background:var(--sun)}.steps .nav [aria-current]{background:var(--ink)}
+</style>
 </head>
 <body class="tool" data-area="back">
 <main id="main"><div class="wrap">

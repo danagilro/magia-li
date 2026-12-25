@@ -33,7 +33,7 @@
   }
   function confetti() {
     if (calm) return; const c = el('canvas', { className: 'conf' }); c.setAttribute('aria-hidden', 'true'); document.body.append(c); const W = c.width = innerWidth, H = c.height = innerHeight, g = c.getContext('2d');
-    const col = ['#6A35EA', '#0FA862', '#FA4267', '#1493EE', '#FFC21A', '#fff'], P = Array.from({ length: 150 }, (_, i) => ({ x: i % 2 ? W : 0, y: H * .75, vx: (i % 2 ? -1 : 1) * (4 + Math.random() * 15) * W / 1300, vy: -(9 + Math.random() * 16), r: Math.random() * 6, w: 7 + Math.random() * 9, c: col[i % 6] }));
+    const col = ['#0B7A43', '#111', '#0B7A43', '#9BD3B3', '#111', '#0B7A43'], P = Array.from({ length: 150 }, (_, i) => ({ x: i % 2 ? W : 0, y: H * .75, vx: (i % 2 ? -1 : 1) * (4 + Math.random() * 15) * W / 1300, vy: -(9 + Math.random() * 16), r: Math.random() * 6, w: 7 + Math.random() * 9, c: col[i % 6] }));
     const t0 = performance.now(); (function f(t) { g.clearRect(0, 0, W, H); for (const p of P) { p.x += p.vx; p.vx *= .985; p.y += p.vy; p.vy += .42; p.r += .16; g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-p.w / 2, -p.w / 4, p.w, p.w / 2 * Math.abs(Math.cos(p.r)) + 2); g.restore(); } t - t0 < 3200 ? requestAnimationFrame(f) : c.remove(); })(t0);
   }
   // פס התקדמות בראש הכרטיס. at בין 0 ל-1, או null להסתרה
@@ -67,12 +67,15 @@
     return b;
   }
 
+  // ראש העמוד, זהה בכל האתר. extra: כפתור נוסף בדף הבית
+  function header(area, extra) {
+    const cur = (l, on) => { if (on) l.setAttribute('aria-current', 'true'); return l; };
+    const nav = el('nav', { className: 'areas' }, AREAS.map(a => cur(el('a', { href: up + a.href, textContent: a.s }), a.id === area))); nav.setAttribute('aria-label', 'תחומים');
+    return el('header', { className: 'bar0' }, el('div', {}, el('a', { className: 'ml', href: up || './', textContent: 'מגיע לי' }), nav, extra, el('a', { className: 'all', href: up + '#tools', textContent: 'כל הכלים' }), cur(el('a', { className: 'mine', href: up + 'plan/', textContent: 'הלו״ז שלי' }), area === 'me')));
+  }
   function shell() {
     const b = document.body; if (!b.classList.contains('tool')) return;
-    const area = b.dataset.area, ml = el('a', { className: 'ml', href: up, textContent: 'מגיע לי' });
-    b.prepend(el('header', { className: 'bar0' }, el('a', { className: 'home', href: up }, pic('home'), 'הביתה'), ml,
-      el('nav', { className: 'areas' }, AREAS.map(a => { const l = el('a', { href: up + a.href, textContent: a.s }); if (a.id === area && b.dataset.nav !== 'none') l.setAttribute('aria-current', 'true'); return l; }), (() => { const l = el('a', { href: up + 'plan/', textContent: 'הלו״ז שלי' }); if (area === 'me') l.setAttribute('aria-current', 'true'); return l; })())));
-    b.querySelector('.areas').setAttribute('aria-label', 'תחומים');
+    b.prepend(header(b.dataset.nav === 'none' ? '' : b.dataset.area));
     const foot = b.querySelector('footer .wrap'), intro = b.querySelector('.intro'); if (foot && intro) { const p = el('p'); p.append(...foot.childNodes); intro.append(el('details', { className: 'fine' }, el('summary', { textContent: 'מאיפה המידע, ומה נשמר?' }), p)); foot.closest('footer').remove(); }
     const pic0 = document.getElementById('pic'); if (pic0) new MutationObserver(() => { pic0.classList.remove('pop'); void pic0.offsetWidth; pic0.classList.add('pop'); }).observe(pic0, { attributes: true, attributeFilter: ['src'] });
     if (b.dataset.buddy !== 'none') buddy();
@@ -81,6 +84,6 @@
     let d = null; const open = () => { if (!d) { d = el('dialog', { className: 'talk' }, el('button', { type: 'button', className: 'x', textContent: 'סגירה', onclick: () => d.close() }), el('iframe', { src: up + 'mvp/index.html', title: 'צ׳אט עם מילי' })); d.setAttribute('aria-label', 'צ׳אט עם מילי'); d.onclick = e => { if (e.target === d) d.close(); }; document.body.append(d); } d.showModal(); };
     const n = el('button', { type: 'button', className: 'buddy', onclick: open }, el('span', { textContent: 'לשאול אותי?' }), el('img', { src: up + 'mili/wave.webp', alt: '' })); n.setAttribute('aria-label', 'לפתוח צ׳אט עם מילי'); document.body.append(n);
   }
-  root.UI = { AREAS, TOOLS, el, icon, pic, put, take, count, confetti, progress, enter, more, tabs, up, calm, framed, planGet, planSet, planBtn, now };
+  root.UI = { header, AREAS, TOOLS, el, icon, pic, put, take, count, confetti, progress, enter, more, tabs, up, calm, framed, planGet, planSet, planBtn, now };
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', shell) : shell();
 })(window);
