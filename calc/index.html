@@ -18,6 +18,7 @@
 details.big summary b{margin-inline-start:auto;color:var(--c);white-space:nowrap}details.big p+p{margin-top:8px}
 .mailtext{white-space:pre-wrap;background:var(--t);border:0;min-height:300px;flex:1;margin-top:16px}
 @media(max-width:900px){.per{grid-template-columns:1fr 1fr}.sum{font-size:64px}}
+.toplan{margin-top:0}.toplan button{min-height:48px;font-size:18px;padding:4px 22px}
 </style>
 </head>
 <body class="tool" data-area="money">
@@ -31,6 +32,7 @@ details.big summary b{margin-inline-start:auto;color:var(--c);white-space:nowrap
 <script src="../calculator/rights.js"></script>
 <script src="../calculator/form-reader.js"></script>
 <script src="../calculator/ocr.js"></script>
+<script src="../calculator/agenda.js"></script>
 <script src="../ui/app.js"></script>
 <script>
 {
@@ -84,6 +86,10 @@ const ASK = [
   ['wave', 'עוד רגע יש מספר!', () => { const K = [...A.childrenAges], p = el('div', {className:'picked'}), go = btn('', 'btn', () => put1('childrenAges', K)), draw = () => { p.replaceChildren(...K.map((a, i) => { const b = btn(`גיל ${a} ✕`, 'cp', () => { K.splice(i, 1); draw(); }); b.setAttribute('aria-label', `להסיר ילד או ילדה בגיל ${a}`); return b; })); go.textContent = K.length ? 'לראות כמה מגיע' : 'אין ילדים'; }; draw();
     return [el('h2', {textContent:'יש ילדים? באיזה גיל?'}), el('p', {className:'help', textContent:'לוחצים על הגיל של כל ילד וילדה. גילים זהים? לוחצים פעמיים.'}), el('div', {className:'ages'}, Array.from({length:19}, (_, a) => btn(String(a), 'pill', () => { if(K.length < 15){ K.push(a); draw(); } }))), p, el('div', {className:'acts'}, go)]; }]];
 function ask(){ if(Q >= ASK.length) return result(true); const [p, t, f] = ASK[Q]; mili(p, t); show(.25 + Q * .15, () => { if(Q){ Q--; ask(); } else back0(); }, f()); }
+// לו״ז: אותם מזהים כמו במסך הלו״ז, כדי שהוספה פעמיים לא תכפיל
+// טופס 101 ממלאים רק בתחילת השנה הבאה, ולכן הוא לא מקבל יום לפני כן
+const TAX = `טופס 101 הוא הטופס שממלאים אצל המעסיק בתחילת כל שנה, ולפיו מחשבים את המס בתלוש. שכירים מצרפים אליו אישור מצה״ל בתחילת ${YEAR + 1}. עצמאים מצרפים את האישור לדוח השנתי.`;
+const toPlan = r => ({id:'right-' + r.id, title:'לבקש: ' + r.t, note:r.id === 'tax' ? TAX : r.how, href:'calc/', ...(r.id === 'tax' ? {start:`${YEAR + 1}-01-03`} : {})});
 const back0 = () => dates(rows, true);
 
 function item(r){
@@ -97,13 +103,13 @@ function result(fresh){
   show(null, () => { Q = ASK.length - 1; ask(); }, el('div', {className:'head'}, el('div', {}, el('h2', {style:'font-size:22px', textContent:`עשוי להיכנס לחשבון על 2026 · ${A.days} ימים`}), big),
       el('div', {className:'facts'}, el('span', {}, 'ארנק ושוברים', el('b', {textContent:A.tier || A.days < 10 ? ils(sumOf(L, 'wallet')) : 'לפי מדרג'})), sumOf(L, 'tax') > 0 && el('span', {}, 'זיכוי במס, עד', el('b', {textContent:ils(sumOf(L, 'tax'))})), next && el('span', {}, `עוד ${next.d - A.days === 1 ? 'יום אחד' : next.d - A.days + ' ימים'}, ונפתח`, el('b', {textContent:next.t}))))
     , !A.tier && el('p', {className:'msg', textContent:'בלי מדרג היחידה זה סכום חלקי. סכומים שתלויים במדרג לא נכללו.'}),
-    tabs([[`צריך לבקש (${act.length})`, act.length && act.map(item)], [`נכנס לבד (${auto.length})`, auto.length && [el('p', {className:'help', textContent:'כדאי לוודא שפרטי הבנק באתר המילואים מעודכנים, ולבדוק במאי 2027 שהכסף נכנס.'}), auto.map(item)]], [`החזרים (${ref.length})`, ref.length && [el('p', {className:'help', textContent:'אלה תקרות להחזר על הוצאות, עם קבלה. לא סכום שמגיע לבד.'}), ref.map(item), el('div', {className:'acts'}, el('a', {className:'btn', href:'../receipts/', textContent:'לבדוק קבלה'}))]]]),
+    tabs([[`צריך לבקש (${act.length})`, act.length && [el('div', {className:'acts toplan'}, UI.planBtn(act.map(toPlan), 'ghost', act.length === 1 ? 'להוסיף ללו״ז שלי' : 'להוסיף את כולם ללו״ז שלי')), act.map(item)]], [`נכנס לבד (${auto.length})`, auto.length && [el('p', {className:'help', textContent:'כדאי לוודא שפרטי הבנק באתר המילואים מעודכנים, ולבדוק במאי 2027 שהכסף נכנס.'}), auto.map(item)]], [`החזרים (${ref.length})`, ref.length && [el('p', {className:'help', textContent:'אלה תקרות להחזר על הוצאות, עם קבלה. לא סכום שמגיע לבד.'}), ref.map(item), el('div', {className:'acts'}, el('a', {className:'btn', href:'../receipts/', textContent:'לבדוק קבלה'}))]]]),
     el('div', {className:'acts'}, el('a', {className:'link', href:'../missed/', textContent:'מה פספסתי מאז 2023?'}), btn('לחשב מחדש', 'link', () => { A = NEW(); done = new Set(); start(); })));
   if(fresh && cash){ count(big, cash, n => 'כ-' + ils(n)); confetti(); } else big.textContent = 'כ-' + ils(cash);
 }
 function draft(r){
   mili('mail', 'ניסחתי. נשאר לשלוח.'); const t = el('textarea', {className:'mailtext', value:Rights.letter(r, A)}), note = el('div'); t.setAttribute('aria-label', 'נוסח הפנייה');
-  const ready = () => { done.add(r.id); note.replaceChildren(el('div', {className:'acts'}, btn('תזכורת לבדוק תשובה בעוד שבועיים', 'ghost', () => { Rights.remind(r); mili('cal', 'התזכורת מוכנה. פותחים את הקובץ והיא ביומן.'); }))); };
+  const ready = () => { done.add(r.id); note.replaceChildren(el('div', {className:'acts'}, btn('תזכורת לבדוק תשובה בעוד שבועיים', 'ghost', () => { Rights.remind(r); mili('cal', 'התזכורת מוכנה. פותחים את הקובץ והיא ביומן.'); }), UI.planBtn([{id:'answer-right-' + r.id, title:'לבדוק תשובה: ' + r.t, due:Agenda.add(today, 14), fixed:true, check:true, closes:['right-' + r.id]}], 'ghost', 'שלחתי. לבדוק תשובה דרך הלו״ז'))); };
   const cp = btn('להעתיק', 'ghost', async () => { try{ await navigator.clipboard.writeText(t.value); cp.textContent = 'הועתק'; ready(); }catch{ t.select(); cp.textContent = 'סימנתי, אפשר להעתיק'; } });
   show(null, () => result(false), el('h2', {textContent:r.t}), el('p', {className:'help', textContent:`הפנייה מיועדת ל${r.to}. כדאי להשלים את מה שבסוגריים.`}), t, el('div', {className:'acts'}, btn('לפתוח במייל שלי', 'btn', () => { const [a, ...b] = t.value.split('\n'); location.href = 'mailto:?subject=' + encodeURIComponent(a.replace(/^נושא:\s*/, '')) + '&body=' + encodeURIComponent(b.join('\n').trim().replace(/\n/g, '\r\n')); ready(); }), cp), note);
 }

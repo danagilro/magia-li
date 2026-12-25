@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>הלו״ז שלי – מגיע לי</title>
+<meta name="description" content="כל מה שצריך להגיש ולסיים אחרי המילואים, במקום אחד ולפי ימים. מילי מסדרת, והרשימה נשארת בדפדפן שלך.">
+<link rel="icon" href="../mili-avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../ui/app.css">
+<style>
+.nxt{display:grid;grid-template-columns:minmax(0,1fr) minmax(256px,auto);gap:8px 22px;align-items:center;background:var(--t);border-radius:30px;padding:20px 24px}
+.nxt.late{background:#FFE1E7}.nxt h2{font-size:clamp(25px,2.5vw,33px)}.nxt .dead{margin-top:12px;padding:8px 16px;width:fit-content}
+.eye{display:flex;flex-wrap:wrap;gap:2px 14px;font:600 17px var(--h);color:var(--c);margin-bottom:4px}.eye span{color:var(--mute)}
+.ttl{border:0;background:none;padding:0;font:inherit;color:inherit;text-align:start;min-height:44px}.ttl:hover{text-decoration:underline;text-underline-offset:5px}
+.does{display:grid;grid-template-columns:1fr 1fr;gap:8px}.does>:first-child,.does>:last-child:nth-child(even){grid-column:1/-1}.does .btn,.does .ghost{min-height:50px;font-size:18px;padding:4px 10px}.does .ghost{background:#fff}.does .ghost:hover{background:var(--t2)}
+.line0{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 12px}.line0 .tabs{flex:1 1 290px;margin:0!important;padding:4px;border-radius:19px}.line0 .tabs button{min-height:44px;border-radius:15px;font-size:17px;padding:2px 8px}.bars{display:flex;gap:8px}.bars .ghost{min-height:52px;font-size:17px;padding:4px 16px;border-radius:19px}
+.slip .grp{margin-top:6px;font-size:18px}.wk .it{padding:2px 8px;margin-top:6px;border-radius:16px;gap:8px}.wk .it>img{width:38px;height:38px}.wk .tick{width:44px;height:44px}.wk .op{min-height:44px;grid-template-columns:auto;gap:0}.wk .op b{font-size:17px}.wk .op small{font-size:14px;line-height:1.25}
+.it{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;background:var(--t);border-radius:20px;padding:8px 12px;margin-top:10px}.it.late{background:#FFE1E7}
+.tick{width:48px;height:48px;border:3px solid var(--c);border-radius:50%;background:#fff;color:#0000;font:700 22px/1 var(--h);padding:0;transition:transform .25s var(--spring),background-color .2s}.tick:hover{transform:scale(1.1);background:var(--t2);color:var(--c)}.tick[aria-pressed=true]{background:var(--c);color:#fff}
+.it>img{width:46px;height:46px}.op{display:grid;gap:1px;width:100%;min-height:48px;align-content:center;border:0;border-radius:12px;background:none;text-align:start;padding:2px 4px}.op b{font:600 18px/1.25 var(--h)}.op small{font-size:15px;line-height:1.35;color:var(--mute)}.op:hover b{text-decoration:underline;text-underline-offset:4px}
+.was .op b{text-decoration:line-through;color:var(--mute)}.late .op small{color:#8E0D2C;font-weight:600}
+.dayrow{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;padding:5px 0;border-top:2px solid var(--t)}.dayrow:first-child{border-top:0}.slip .dayrow h3{margin:0;padding-top:10px;font-size:17px;line-height:1.2}.dayrow.none h3{padding-top:0}.dayrow h3 small{margin-inline-start:6px;font:500 15px 'Rubik';color:var(--mute)}.dayrow .it:first-child{margin-top:0}.dayrow .free0{color:var(--mute);line-height:1.2;font-size:16px}
+.back0{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:space-between;margin-bottom:14px;margin-top:0}
+.keep{color:var(--mute);font-size:15px;margin-top:18px}
+.mix{display:grid;gap:12px;margin-top:26px}.mix div{height:58px;border-radius:20px;background:var(--t2);padding:0 20px;font:600 18px/58px var(--h);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:mix 1.2s var(--ease) both}.mix :nth-child(odd){--y:70px}.mix :nth-child(even){--y:-70px;background:var(--t)}
+@keyframes mix{0%,20%{transform:translateY(var(--y)) rotate(-1.5deg)}60%{transform:translateY(calc(var(--y)*-.25)) rotate(.6deg)}100%{transform:none}}
+.ex{display:grid;gap:8px;border:0;padding:0;margin:0}.ex div{display:flex;flex-wrap:wrap;gap:10px}.ex legend{font:600 18px var(--h);padding:0 0 8px}.ex .pill{min-height:56px;flex:1 1 180px;font-size:18px}
+@media(max-width:900px){.nxt{grid-template-columns:1fr;padding:18px;gap:16px}.bars{flex:1 1 100%}.bars .ghost{flex:1;padding:6px 10px}}
+@media(max-width:480px){.dayrow{grid-template-columns:1fr;gap:6px}.slip .dayrow h3{padding:0}}
+.sug .tiles{margin-top:12px;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.sug .tile{min-height:138px;font-size:16px;padding:10px;border-radius:24px}.sug .tile img{width:52px;height:52px}.sug .tile small{font-size:14px}
+</style>
+</head>
+<body class="tool" data-area="me">
+<main><div class="wrap">
+<section class="intro"><h1>הלו״ז שלי</h1><p class="lead">כל מה שצריך להגיש ולסיים, במקום אחד ולפי ימים.</p><div class="mili"><img id="pic" src="../mili/wave.webp" alt=""><p class="say" id="say" aria-live="polite">בואו נעשה סדר.</p></div></section>
+<section class="shade"><div class="slip"><div id="out"></div></div></section>
+</div></main>
+<footer><div class="wrap">הרשימה נשמרת רק בדפדפן הזה, במכשיר הזה, ולא נשלחת לשום מקום. מי שמשתמש באותו דפדפן יכול לראות אותה, ואם מוחקים את נתוני הדפדפן היא נמחקת. הימים שמילי קובעת הם הצעה שלנו. המועדים האחרונים מגיעים מהכלים באתר, וכדאי לאמת אותם באתר הרשמי.</div></footer>
+<script src="../data/rules-2026.js"></script>
+<script src="../data/missed-2026.js"></script>
+<script src="../calculator/engine.js"></script>
+<script src="../calculator/rights.js"></script>
+<script src="../calculator/agenda.js"></script>
+<script src="../calculator/study.js"></script>
+<script src="../ui/app.js"></script>
+<script>
+{
+const {el, pic, confetti, progress, enter, tabs, more, put} = UI, {add} = Agenda, $ = id => document.getElementById(id);
+// תאריך שלא קיים (למשל חודש 13) נחשב כאין תאריך
+const num = s => { try{ return typeof s === 'string' ? Agenda.num(s) : null; }catch{ return null; } };
+const today = UI.now(), STUDY = 'magia-study', WAR = MISSED_2026.war_deadline;
+const bdi = t => el('bdi', {textContent:t}), btn = (t, cls, fn) => el('button', {type:'button', className:cls, textContent:t, onclick:fn}), mili = (p, t) => { $('pic').src = `../mili/${p}.webp`; $('say').textContent = t; };
+// לאן מותר לעבור מתוך פריט שמור. כל כתובת אחרת לא מקבלת כפתור
+const PATHS = {'missed/':'לבדוק ולהגיש', 'calc/':'לחשב שוב', 'submit/':'להגיש יחד', 'submit/#appeal':'להכין ערעור', 'submit/#letters':'למכתבים', 'receipts/':'לבדוק קבלה', 'find/':'למצוא קבלה', 'study/':'לתוכנית הלימודים', 'semester/':'להציל סמסטר', 'benefits/':'להנחות', 'benefits/#state':'לזכויות מהמדינה'};
+const DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'], dow = s => new Date(s + 'T00:00:00Z').getUTCDay(), gap = s => num(s) - num(today);
+const dm = s => s.split('-').reverse().map(Number).slice(0, s.slice(0, 4) === today.slice(0, 4) ? 2 : 3).join('/');
+const when = s => gap(s) === 0 ? 'היום' : gap(s) === 1 ? 'מחר' : `יום ${DAYS[dow(s)]}, ${dm(s)}`.replace('יום שבת', 'שבת');
+const left = s => { const n = gap(s); return n < 0 ? 'המועד עבר' : n === 0 ? 'זה היום האחרון' : n === 1 ? 'נשאר יום אחד' : `נשארו ${n} ימים`; };
+const long = m => m % 30 ? `${m} דקות` : m === 30 ? 'חצי שעה' : (m < 120 ? 'שעה' : m < 180 ? 'שעתיים' : `${Math.floor(m / 60)} שעות`) + (m % 60 ? ' וחצי' : '');
+
+/* ---- נתונים ---- */
+// check: "לבדוק תשובה" בתאריך קבוע. fixed בלי check: מבחן או אירוע
+function clean(list){
+  const seen = new Set();
+  return list.filter(x => ['string', 'number'].includes(typeof x.id) && typeof x.title === 'string' && x.title.trim() && !seen.has(String(x.id)) && seen.add(String(x.id))).map(x => { const due = num(x.due) === null ? null : x.due, fixed = x.fixed === true && !!due;
+    return {...x, id:String(x.id), title:x.title.trim().slice(0, 200), due, fixed, check:fixed && x.check === true, on:fixed ? due : num(x.on) === null ? null : x.on, href:typeof x.href === 'string' ? x.href : '', note:typeof x.note === 'string' ? x.note.slice(0, 400) : '', done:x.done === true}; });
+}
+let L = [], S = [], blocked = false, moved = false, tab = 0, live = false;
+function change(fn){ L = fn(blocked ? L : clean(UI.planGet())); blocked = !UI.planSet(L); }
+function sessions(){
+  try{ const o = JSON.parse(localStorage.getItem(STUDY)); return (Array.isArray(o && o.blocks) ? o.blocks : []).filter(b => b && typeof b.key === 'string' && num(b.date) !== null && typeof b.name === 'string' && Number.isFinite(b.min) && b.min > 0 && b.min <= 1440).map(b => ({key:b.key, date:b.date, name:b.name.slice(0, 120), min:b.min, what:typeof b.what === 'string' ? b.what.slice(0, 200) : '', done:b.done === true})); }catch{ return []; }
+}
+// כותבים רק את הסימון, על העותק העדכני, בלי לגעת בשאר השדות של תוכנית הלימודים
+function markSession(b, ok){
+  try{ const o = JSON.parse(localStorage.getItem(STUDY)), x = o.blocks.find(y => y && y.key === b.key && y.date === b.date); if(!x) return false; x.done = ok; localStorage.setItem(STUDY, JSON.stringify(o)); return true; }catch{ return false; }
+}
+function load(){
+  S = sessions(); if(blocked) return; const was = clean(UI.planGet()); moved = was.some(x => !x.done && !x.fixed && x.on && x.on < today);
+  L = Agenda.arrange(was, today); if(L.length && JSON.stringify(L) !== JSON.stringify(was)) blocked = !UI.planSet(L);
+}
+// אירוע בתאריך קבוע: מבחן מתוכנית הלימודים, או משהו שהוספתם לבד ואפשר לסמן ולערוך
+const event = x => x.fixed && !x.check, own = x => x.id.startsWith('own-'), exam = x => event(x) && !own(x);
+const gone = x => x.fixed && !x.check && x.due < today, isLate = x => !x.fixed && !x.done && !!x.due && x.due < today, open = () => L.filter(x => !x.done && !gone(x)), day = x => x.on && x.on > today ? x.on : today;
+const rank = x => !event(x) && !x.check && x.due === today ? 0 : isLate(x) ? 1 : 2; // מה שהיום הוא היום האחרון שלו קודם גם למה שכבר איחרנו בו
+const byDay = (a, b) => rank(a) - rank(b) || day(a).localeCompare(day(b)) || (a.due || '9999').localeCompare(b.due || '9999');
+// הדבר הבא: היום האחרון, מה שעבר לו המועד, מה שקבענו להיום, לימוד של היום, ואז הימים הבאים
+function nextUp(){ const t = open().filter(x => !exam(x)).sort(byDay)[0], s = S.filter(b => !b.done && b.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0]; return t && (!s || rank(t) < 2 || day(t) <= s.date) ? {t} : s ? {s} : null; }
+// לדחות: ליום הכי פנוי עד המועד האחרון, ולכל היותר שבועיים קדימה. מה שכבר נקבע ליום אחר זז ביום אחד. שבת רק כשאין יום אחר
+function postpone(x){
+  if(x.done || event(x) || isLate(x)) return null; const from = day(x), load = d => on(d).filter(v => !v.t || v.t.id !== x.id).length;
+  const C = Array.from({length:14}, (_, i) => add(from, i + 1)).filter(d => x.check || !x.due || d <= x.due), W = C.filter(d => dow(d) !== 6), L0 = W.length ? W : C;
+  return !L0.length ? null : from > today ? L0[0] : L0.reduce((a, d) => load(d) < load(a) ? d : a);
+}
+const notNow = x => postpone(x) && btn(day(x) > today ? 'לדחות ביום' : 'לא היום', 'ghost', () => later(x));
+
+/* ---- מסכים ---- */
+function show(at, ...kids){ progress(at); $('out').replaceChildren(...kids.flat(Infinity).filter(Boolean)); enter($('out')); }
+const crumb = back => el('p', {className:'crumb'}, btn('חזרה', 'link', back), el('span')), KEEP = () => el('p', {className:'keep', textContent:blocked ? 'השמירה חסומה בדפדפן הזה, ולכן הרשימה תיעלם כשסוגרים את הדף.' : 'נשמר רק בדפדפן הזה, במכשיר הזה. לא נשלח לשום מקום.'});
+const home = o => { live = true; (L.some(x => !gone(x)) || S.length) ? main(o) : empty(); if(blocked && L.length && o && o.line) mili('think', 'רשמתי, אבל הדפדפן חוסם שמירה. זה יימחק כשתסגרו את הדף.'); };
+const go = x => { if(!Object.hasOwn(PATHS, x.href)) return; if(x.href === 'submit/' && /^[a-z_]{2,30}$/.test(x.topic || '')) put('magia-file', JSON.stringify({topic:x.topic})); location.href = UI.up + x.href; };
+
+// לבדיקת תשובה אין מה לחשב, ולכן בלי כפתור למחשבון
+const hasTool = x => Object.hasOwn(PATHS, x.href) && !(x.check && x.href === 'calc/'), label = x => x.check && x.href === 'submit/#appeal' ? 'מה עושים עכשיו?' : PATHS[x.href];
+function found(){
+  try{ const p = JSON.parse(sessionStorage.getItem('magia-profile')), Y = RULES_2026.year; if(!p || !(p.days > 0)) return []; const TAX = `טופס 101 הוא הטופס שממלאים אצל המעסיק בתחילת כל שנה, ולפיו מחשבים את המס בתלוש. שכירים מצרפים אליו אישור מצה״ל בתחילת ${Y + 1}. עצמאים מצרפים את האישור לדוח השנתי.`; return Rights.rights(p).filter(r => !r.auto && !Rights.isRefund(r)).map(r => ({id:'right-' + r.id, title:'לבקש: ' + r.t, note:r.id === 'tax' ? TAX : r.how, href:'calc/', ...(r.id === 'tax' ? {start:`${Y + 1}-01-03`} : {})})).filter(r => !L.some(x => x.id === r.id)); }catch{ return []; }
+}
+function tiles(){
+  const T = (icon, t, s, fn) => { const b = btn('', 'tile sm', fn); b.append(pic(icon), t, el('small', {textContent:s})); return b; }, R = found();
+  const put1 = (items, line) => { change(l => Agenda.place(l, items, today)); mili('cal', line); tab = 1; home({line:true}); };
+  return el('div', {className:'tiles'}, today <= WAR && !L.some(x => x.id === 'war-claims' || x.id.startsWith('missed-war-')) && T('missed', 'להגיש בקשות על 2023 עד 2025', `עד ${dm(WAR)}. ${left(WAR)}`, () => put1([{id:'war-claims', title:'להגיש בקשות על 2023 עד 2025', due:WAR, href:'missed/', note:'על רוב הדברים מצו 8 ב-2023 עד 2025 אפשר להגיש לקרן הסיוע רק עד המועד הזה.'}], 'נכנס. זה הכי דחוף עכשיו.')),
+    R.length > 0 && T('form', 'מה שמצאנו בחישוב', R.length === 1 ? 'זכות אחת שצריך לבקש' : `${R.length} זכויות שצריך לבקש`, () => put1(R, 'הכנסתי הכול, ופיזרתי על כמה ימים.')),
+    T('study', 'תוכנית לימודים', S.length ? 'כבר מחוברת ללו״ז' : 'להשלים מה שהפסדתם', () => { location.href = UI.up + 'study/'; }), T('plan', 'להוסיף משהו משלי', 'כל דבר שלא רוצים לשכוח', () => form(null)));
+}
+function empty(){ live = true; mili('wave', 'מה נסדר קודם?'); show(null, el('h2', {textContent:'מה מכניסים ללו״ז?'}), el('p', {className:'help', textContent:'בוחרים דבר אחד, ואני קובעת לו יום.'}), tiles(), KEEP()); }
+function addMore(){ live = false; mili('think', 'מה עוד מחכה לכם?'); show(null, crumb(() => home()), el('h2', {textContent:'מה להוסיף?'}), tiles()); }
+
+const YAY = ['יש! אחד פחות.', 'איזה כיף לסמן וי.', 'אלופים. הלאה.', 'סגרנו את זה.'];
+function finish(v, list){
+  const ok = v.t ? !v.t.done : !v.s.done; let saved = true;
+  if(v.t) change(l => { const n = l.map(x => x.id === v.t.id ? {...x, done:ok, doneOn:ok ? today : null, on:ok || x.fixed ? x.on : null, pin:ok && x.pin === true} : x); return ok ? n : Agenda.arrange(n, today); }); else { saved = markSession(v.s, ok); S = sessions(); }
+  if(!saved) mili('think', 'לא הצלחתי לסמן את זה. אפשר לנסות בתוכנית הלימודים.'); else if(ok){ mili('party', nextUp() || lost().length || open().length ? YAY[Math.floor(Math.random() * YAY.length)] : 'סיימתם הכול. איזה כיף!'); confetti(); } else mili('wave', 'החזרתי לרשימה.');
+  home({line:true, keep:list});
+}
+function later(x){
+  const c = postpone(x); let note = null;
+  if(!c){ mili('think', 'את זה אי אפשר לדחות.'); note = msg(isLate(x) ? 'המועד כבר עבר, אז אין לאן לדחות. כדאי לבדוק אם עוד אפשר, ואם לא, למחוק מהרשימה.' : x.due === today ? 'זה היום האחרון, אז עדיף לא לדחות.' : `המועד האחרון הוא ${dm(x.due)}, ולכן אני לא דוחה את זה עוד.`, 'stop'); }
+  else { change(l => l.map(y => y.id === x.id ? {...y, on:c, pin:true, ...(y.check ? {due:c} : {})} : y)); mili('cal', !x.check && c === x.due ? `העברתי ל${when(c)}. שימו לב, זה כבר היום האחרון.` : `סבבה, ${when(c)}.`); }
+  home({line:true, note});
+}
+const msg = (t, cls = '', ...k) => { const n = el('div', {className:'msg ' + cls}, t, k); n.setAttribute('role', 'status'); return n; };
+
+function row(v, tight){
+  const x = v.t || v.s, title = v.t ? x.title : x.what ? `${x.name}: ${x.what}` : x.name, late = !!v.t && isLate(x), ex = !!v.t && exam(x);
+  const meta = v.s ? `לימוד · ${long(x.min)}` : x.done ? 'בוצע' : late ? `המועד היה ${dm(x.due)}. כדאי לבדוק אם עוד אפשר` : event(x) ? 'בדיוק בתאריך הזה' : x.check ? (x.due < today ? 'הגיע הזמן לבדוק אם ענו' : 'לבדוק אם ענו') : x.due ? tight ? `עד ${dm(x.due)}` : `עד ${dm(x.due)} · ${left(x.due)}` : tight ? '' : x.note || 'בלי מועד אחרון';
+  const t = !ex && btn('✓', 'tick', () => finish(v, true)); if(t){ t.setAttribute('aria-pressed', String(x.done)); t.setAttribute('aria-label', 'עשיתי: ' + title); }
+  return el('div', {className:'it' + (x.done ? ' was' : '') + (late ? ' late' : '')}, t || pic('semester'), el('button', {type:'button', className:'op', onclick:() => v.s ? go({href:'study/'}) : item(x)}, el('b', {}, bdi(title)), (s => s && el('small', {textContent:s}))([v.day && !x.done && !late && when(v.day), meta].filter(Boolean).join(' · '))));
+}
+const lost = () => Study.late(S, today);
+const on = d => [...open().filter(x => day(x) === d).sort(byDay).map(t => ({t})), ...S.filter(b => !b.done && b.date === d).map(s => ({s}))];
+const score = () => { const a = [...L.filter(y => !exam(y) && (y.done || !gone(y))), ...S]; return [a.filter(y => y.done).length, a.length]; };
+function card(n){
+  if(!n && lost().length) return el('div', {className:'nxt'}, el('div', {}, el('h2', {textContent:'הלימודים מחכים לסידור מחדש'}), el('p', {className:'help', textContent:'כמה מפגשים לא קרו. בתוכנית הלימודים אפשר לקבוע להם ימים חדשים.'})), el('div', {className:'does'}, btn(PATHS['study/'], 'btn', () => go({href:'study/'})), btn('להוסיף משהו', 'ghost', addMore)));
+  if(!n) return el('div', {className:'nxt'}, el('div', {}, el('h2', {textContent:open().length ? 'אין כרגע משימות פתוחות' : 'סיימתם הכול!'}), el('p', {className:'help', textContent:'אם יעלה עוד משהו, אני כאן.'})), el('div', {className:'does'}, btn('להוסיף משהו', 'btn', addMore)));
+  const x = n.t || n.s, [ok, all] = score(), late = !!n.t && isLate(x), eye = el('p', {className:'eye'}, (n.t ? day(x) : x.date) > today ? 'הדבר הבא, לא להיום' : 'הדבר הבא', ok > 0 && el('span', {textContent:`${ok} מתוך ${all} כבר מאחוריכם`}));
+  if(n.s) return el('div', {className:'nxt'}, el('div', {}, eye, el('h2', {}, bdi(x.name)), x.what && el('p', {textContent:x.what}), el('p', {className:'dead', textContent:`${when(x.date)} · ${long(x.min)}`})), el('div', {className:'does'}, btn('עשיתי', 'btn', () => finish(n)), btn('לתוכנית הלימודים', 'ghost', () => go({href:'study/'}))));
+  const tool = hasTool(x), calc = x.href === 'calc/', l = when(day(x)), did = btn('עשיתי', tool && !calc ? 'ghost' : 'btn', () => finish(n)), use = tool && btn(label(x), calc ? 'ghost' : 'btn', () => go(x));
+  return el('div', {className:'nxt' + (late ? ' late' : '')}, el('div', {}, eye, el('h2', {}, el('button', {type:'button', className:'ttl', title:'לפרטים, לעריכה ולמחיקה', onclick:() => item(x)}, bdi(x.title))), !x.due && x.note && el('p', {style:'margin-top:6px;font-size:16px;line-height:1.4', textContent:x.note}),
+      el('p', {className:'dead', textContent:late ? `המועד היה ${dm(x.due)}` : x.check ? `לבדוק ${l === 'היום' || l === 'מחר' ? l : 'ב' + l}` : event(x) ? l : x.due ? `עד ${dm(x.due)}. ${left(x.due)}.${day(x) > today && day(x) !== x.due ? ` קבענו ל${l}.` : ''}` : `קבענו ל${l}`}),
+      late && el('p', {style:'margin-top:8px', textContent:'קורה לכולם. כדאי לבדוק אם עוד אפשר, ואם לא, פשוט למחוק.'})),
+    el('div', {className:'does'}, calc ? [did, use] : [use, did], late ? btn('למחוק', 'ghost', () => remove(x)) : notNow(x)));
+}
+function main(o = {}){
+  const n = nextUp(), O = open(), slip = document.querySelector('.slip'), top = slip.scrollTop, act = document.activeElement, at = o.keep ? [...document.querySelectorAll('.tick')].indexOf(act) : -1;
+  const now = on(today), did = [...L.filter(x => x.done && x.doneOn === today).map(t => ({t})), ...S.filter(b => b.done && b.date === today).map(s => ({s}))], old = lost(), rest = S.filter(b => !b.done && b.date > today), end = add(today, 6), after = O.filter(x => day(x) > end).length + rest.filter(b => b.date > end).length;
+  const ended = [...L.filter(x => x.done).map(t => ({t})), ...S.filter(b => b.done).map(s => ({s}))], past = L.filter(x => gone(x) && !x.done);
+  if(!o.line){ const ex = O.find(x => exam(x) && x.due === today), lt = O.filter(isLate).length;
+    ex ? mili('party', 'היום הגדול הגיע. בהצלחה!') : n && n.t && rank(n.t) === 0 ? mili('form', 'למשימה הזאת היום הוא היום האחרון. מתחילים בה.') : lt ? mili('peek', lt === 1 ? 'יש דבר אחד שהמועד שלו עבר. נבדוק מה עוד אפשר.' : 'לכמה דברים עבר המועד. נעבור עליהם יחד.') : moved ? mili('cal', 'מה שלא הספקתם קיבל יום חדש.') : !n && old.length ? mili('think', 'הלו״ז של הלימודים צריך עדכון.') : !n ? mili('party', 'הכול סגור. מגיעה לכם מנוחה.') : !now.length ? mili('wave', 'להיום אין כלום. אפשר לנוח.') : mili('form', now.length === 1 ? 'היום יש רק דבר אחד.' : `היום יש ${now.length} דברים. מתחילים בראשון.`); moved = false; }
+  const hero = n && (n.t || n.s), same = v => hero && (v.t ? v.t === hero : v.s === hero), mine = now.some(same), more0 = now.filter(v => !same(v)); // מה שכבר מופיע למעלה לא חוזר ברשימה של היום
+  const today0 = [old.length > 0 && !!n && msg(old.length === 1 ? 'מפגש לימוד אחד לא קרה. לא נורא, אפשר לסדר מחדש. ' : `${old.length} מפגשי לימוד לא קרו. לא נורא, אפשר לסדר מחדש. `, '', btn('לתוכנית הלימודים', 'link', () => go({href:'study/'}))), more0.length ? more0.map(v => row(v)) : el('p', {className:'help', textContent:mine ? 'חוץ מזה, אין עוד כלום להיום.' : did.length ? 'סיימתם להיום. כל הכבוד!' : 'להיום לא קבענו כלום.'}), did.map(v => row(v)), !L.length && el('div', {className:'sug'}, el('h3', {textContent:'מה עוד מכניסים ללו״ז?'}), tiles())];
+  const week = [Array.from({length:7}, (_, i) => { const d = add(today, i), r = on(d); return el('div', {className:'dayrow' + (r.length ? '' : ' none')}, el('h3', {}, i ? i === 1 ? 'מחר' : DAYS[dow(d)] : 'היום', el('small', {textContent:dm(d)})), el('div', {className:'wk'}, r.length ? r.map(v => row(v, true)) : el('p', {className:'free0', textContent:dow(d) === 6 ? 'שבת, נחים' : 'פנוי'}))); }), after > 0 && el('p', {className:'help', textContent:after === 1 ? 'אחרי השבוע הזה מחכה עוד דבר אחד. רואים אותו ב״הכול״.' : `אחרי השבוע הזה מחכים עוד ${after} דברים. רואים אותם ב״הכול״.`})];
+  const soon = O.filter(x => day(x) <= end).sort(byDay), far = O.filter(x => day(x) > end).sort(byDay), line = t => row({t, day:day(t)});
+  const every = [soon.length > 0 && [el('h3', {className:'grp', textContent:'השבוע'}), soon.map(line)], far.length > 0 && more(`בהמשך (${far.length})`, far.map(line)), !O.length && el('p', {className:'help', textContent:'אין משימות פתוחות.'}), now.concat(rest).some(b => b.s || b.key) && el('div', {className:'it'}, pic('study'), el('button', {type:'button', className:'op', onclick:() => go({href:'study/'})}, el('b', {textContent:'מפגשי לימוד'}), el('small', {textContent:`${rest.length + now.filter(v => v.s).length} לפנינו, בתוכנית הלימודים`}))),
+    ended.length > 0 && more(`מה שכבר עשיתם (${ended.length})`, ended.map(v => row(v))), past.length > 0 && more(`תאריכים שעברו (${past.length})`, past.map(t => el('div', {className:'copyrow'}, el('div', {}, el('b', {}, bdi(t.title)), el('small', {textContent:dm(t.due)})), btn('למחוק', 'cp', () => remove(t)))))];
+  const T = tabs([[mine ? more0.length ? `עוד היום (${more0.length})` : 'היום' : `היום (${now.length})`, today0.flat(Infinity).filter(Boolean)], ['השבוע', week.flat().filter(Boolean)], ['הכול', every.flat(Infinity).filter(Boolean)]]);
+  T[0].setAttribute('aria-label', 'איזה חלק מהלו״ז לראות'); if(tab) T[0].children[tab].click(); [...T[0].children].forEach((b, i) => b.addEventListener('click', () => { tab = i; }));
+  const kids = [card(n), o.note, el('div', {className:'line0'}, T[0], el('div', {className:'bars'}, O.some(x => !x.fixed) && btn('מילי, תסדרי לי', 'ghost', tidy), btn('להוסיף', 'ghost', addMore))), T[1],
+    el('div', {className:'back0 acts', style:'margin:20px 0 0'}, (O.length > 0 || S.some(b => !b.done && b.date >= today)) && btn('לשמור ביומן', 'link', toCal), L.length > 0 && btn('למחוק הכול', 'link', wipe)), KEEP()];
+  const [ok, all] = score(), at0 = ok ? ok / all : null;
+  if(!o.keep) return show(at0, ...kids);
+  // סימון מתוך הרשימה: נשארים באותו מקום, והפוקוס עובר לשורה הבאה
+  progress(at0); T[1].firstChild?.classList.remove('enter'); $('out').classList.remove('enter'); $('out').replaceChildren(...kids.flat().filter(Boolean)); slip.scrollTop = top; const K = [...document.querySelectorAll('.tick')]; (K[Math.min(Math.max(at, 0), K.length - 1)] || T[0].children[tab]).focus({preventScroll:true});
+}
+
+function item(x0){
+  const x = L.find(y => y.id === x0.id); if(!x) return home(); live = false; const ev = event(x), ex = exam(x), late = isLate(x), tool = hasTool(x) && !x.done, calc = x.href === 'calc/';
+  const did = !ex && btn(x.done ? 'להחזיר לרשימה' : 'עשיתי', tool && !calc ? 'ghost' : 'btn', () => finish({t:x})), use = tool && btn(label(x), calc ? 'ghost' : 'btn', () => go(x));
+  mili(late ? 'peek' : 'think', x.done ? 'את זה כבר סגרנו.' : late ? 'בואו נראה מה עוד אפשר.' : 'רוצים לסגור את זה?');
+  show(null, crumb(() => home()), el('h2', {}, bdi(x.title)), !x.done && el('p', {className:'dead', textContent:late ? `המועד היה ${dm(x.due)}. כדאי לבדוק אם עוד אפשר, ואם לא, למחוק.` : ev ? when(x.due) : x.check ? `לבדוק אם ענו: ${when(day(x))}` : x.due ? `עד ${dm(x.due)}. ${left(x.due)}.` : 'בלי מועד אחרון'}),
+    !x.done && !ev && !x.check && el('p', {className:'help', textContent:`קבענו: ${when(day(x))}`}), x.note && el('p', {style:'margin-top:14px', textContent:x.note}),
+    el('div', {className:'acts'}, calc ? [did, use] : [use, did], notNow(x)),
+    el('div', {className:'acts', style:'margin-top:14px'}, !ex && !x.done && btn('לערוך', 'link', () => form(x)), btn('למחוק', 'link', () => remove(x))));
+}
+function remove(x){
+  change(l => l.filter(y => y.id !== x.id)); mili('wave', 'מחקתי.');
+  const back = () => { change(l => l.some(y => y.id === x.id) ? l : Agenda.arrange([...l, x], today)); mili('party', 'הנה, חזר.'); home({line:true}); };
+  if(L.some(y => !gone(y)) || S.length) home({line:true, note:msg('נמחק מהרשימה. ', '', btn('להחזיר', 'link', back))}); else { empty(); $('out').prepend(msg('נמחק מהרשימה. ', '', btn('להחזיר', 'link', back))); }
+}
+function form(x){
+  live = false; let exact = !!x && event(x); mili('form', x ? 'מה לשנות?' : 'כתבו לי, ואני אזכור.');
+  const pickEx = el('fieldset', {className:'ex'}, el('legend', {textContent:'ומה זה התאריך הזה?'}), el('div', {}, btn('עד התאריך הזה', 'pill', () => { exact = false; draw(); }), btn('בדיוק בתאריך הזה', 'pill', () => { exact = true; draw(); })));
+  const t = el('input', {type:'text', maxLength:120, autocomplete:'off', value:x ? x.title : '', placeholder:x ? '' : 'למשל: לחדש ביטוח לרכב'}), d = el('input', {type:'date', value:x && x.due || '', min:today}), er = el('p', {className:'err', hidden:true}), f = el('form', {className:'fields', noValidate:true}, el('label', {className:'f'}, 'מה צריך לעשות?', t),
+    el('label', {className:'f'}, x && x.check ? 'מתי לבדוק?' : 'מתי? לא חובה', d), pickEx, er, el('div', {className:'acts', style:'margin-top:4px'}, el('button', {className:'btn', textContent:x ? 'לשמור' : 'להכניס ללו״ז'}))); er.setAttribute('role', 'alert');
+  const draw = () => { pickEx.hidden = !d.value || !!x && !own(x); [...pickEx.lastChild.children].forEach((b, i) => b.setAttribute('aria-pressed', String(exact === !!i))); }; d.oninput = d.onchange = draw; draw();
+  const bad = (n, m) => { for(const i of [t, d]) i.setAttribute('aria-invalid', String(i === n)); er.hidden = false; er.textContent = m; n.focus(); };
+  f.onsubmit = e => { e.preventDefault(); const title = t.value.trim(), due = d.value || null;
+    if(!title) return bad(t, 'צריך לכתוב מה לעשות.'); if(d.validity && d.validity.badInput || due && num(due) === null) return bad(d, 'התאריך לא תקין.'); if(due && due < today && !(x && x.due === due)) return bad(d, 'התאריך הזה כבר עבר.'); if(x && x.check && !due) return bad(d, 'צריך תאריך לבדיקה.');
+    const id = x ? x.id : 'own-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const fixed = !!due && (x && !own(x) ? x.fixed : exact);
+    change(l => x ? Agenda.arrange(l.map(y => y.id !== id ? y : {...y, title, due, fixed, ...(fixed ? {on:due} : y.due === due && !y.fixed ? {} : {on:null, pin:false})}), today) : Agenda.place(l, [{id, title, due, fixed}], today));
+    const y = L.find(z => z.id === id); mili('cal', y ? fixed ? `נכנס, ${when(due)}.` : `נכנס. קבעתי ל${when(day(y))}.` : 'שמרתי.'); home({line:true}); };
+  show(null, crumb(() => x ? item(x) : home()), el('h2', {textContent:x ? 'לערוך' : 'מה להוסיף?'}), f, KEEP()); t.focus({preventScroll:true});
+}
+function tidy(){
+  live = false; change(l => Agenda.arrange(l, today, true)); const T = L.filter(x => !x.done && !x.fixed), use = {}; for(const x of L) if(!x.done && x.on) use[x.on] = (use[x.on] || 0) + 1;
+  const sat = T.some(x => dow(x.on) === 6), full = T.some(x => use[x.on] > 2), late = T.some(isLate), line = sat || full ? `הדחוף קודם${late ? '' : ', והכול לפני המועד'}. צפוף, אז ${full ? 'יש ימים עם יותר משניים' : 'עד שניים ביום'}${sat ? ', וגם שבת נכנסה' : ''}.` : `הדחוף קודם, עד שניים ביום, שבת חופש, ${late ? 'ומה שעבר לו המועד להיום.' : 'והכול לפני המועד.'}`;
+  const fin = () => { tab = 1; mili('cal', line); home({line:true}); }; if(UI.calm) return fin();
+  mili('think', 'רגע, מסדרת…'); show(null, el('h2', {textContent:'מסדרת לכם את הימים'}), el('div', {className:'mix'}, [...T].sort(byDay).slice(0, 5).map(x => el('div', {}, bdi(x.title))))); setTimeout(fin, 1350);
+}
+function events(){
+  return [...open().map(x => ({id:x.id, date:day(x), title:x.title, note:[x.due && !x.fixed && `המועד האחרון: ${dm(x.due)}`, x.note].filter(Boolean).join('. ')})), ...S.filter(b => !b.done && b.date >= today).map(b => ({id:'study-' + b.key, date:b.date, title:'לימוד: ' + b.name, note:[b.what, long(b.min)].filter(Boolean).join(', ')}))];
+}
+function toCal(){
+  const E = events(); if(!E.length) return; const u = URL.createObjectURL(new Blob([Agenda.ics(E)], {type:'text/calendar'})); el('a', {href:u, download:'magia-li.ics'}).click(); setTimeout(() => URL.revokeObjectURL(u), 5000);
+  mili('cal', 'הקובץ מוכן. פותחים אותו, והכול נכנס ליומן.');
+}
+function wipe(){
+  live = false; mili('peek', 'בטוחים?'); show(null, crumb(() => home()), el('h2', {textContent:'למחוק את כל הלו״ז?'}), el('p', {className:'help', textContent:`הרשימה תימחק מהדפדפן הזה, ואי אפשר להחזיר אותה.${S.length ? ' מפגשי הלימוד נשארים, ומוחקים אותם בתוכנית הלימודים.' : ''}`}),
+    el('div', {className:'acts'}, btn('לא, להשאיר', 'btn', () => home()), btn('כן, למחוק הכול', 'ghost', () => { change(() => []); tab = 0; home({line:true}); })));
+}
+
+// חזרה מכלי אחר או שינוי בלשונית אחרת: מציגים את הרשימה העדכנית
+addEventListener('storage', e => { if(live && (e.key === null || e.key === 'magia-plan' || e.key === STUDY)){ load(); home(); } });
+addEventListener('pageshow', e => { if(e.persisted) location.reload(); });
+document.addEventListener('visibilitychange', () => { if(!document.hidden && live && UI.now() !== today) location.reload(); });
+load(); home();
+}
+</script>
+</body>
+</html>

@@ -129,7 +129,7 @@ async function start(){
   pose('wave', 'היי, אני מילי!');
   await mili('<p>היי, אני <b>מילי</b>, קצינת הת״ש האישית שלך 🪖</p><p>אני בודקת מה מגיע לך מהמילואים, מכינה את הפניות ומזכירה מועדים.</p><p>אפשר <b>לשאול אותי כל שאלה</b> למטה, או להתחיל מהימים שלך ואחשב לך סכום.</p>', 400);
   if(profile.days) await mili(`<p>יש לי את החישוב שלך: ${profile.days} ימים ב-2026.</p>`, 300);
-  chips([...(profile.days ? [['הלוח שלי', openDash, true]] : []), ['📎 להעלות טופס 3010', ()=>$('file').click(), true], ['✏️ להזין תאריכים', manual], ['🧾 לבדוק קבלה', receipts], ['🎓 להציל את הסמסטר', semester], ['📝 להגיש בקשה או ערעור', submit], ['🔎 מה פספסתי מאז 2023?', missed], ...ASK.slice(0,2).map(q=>[q, ()=>answer(q)])]);
+  chips([...(profile.days ? [['הלוח שלי', openDash, true]] : []), ['📎 להעלות טופס 3010', ()=>$('file').click(), true], ['✏️ להזין תאריכים', manual], ['🧾 לבדוק קבלה', receipts], ['🎓 להציל את הסמסטר', semester], ['📚 תוכנית השלמה ללימודים', ()=>go('../study/index.html')], ['🗓️ הלו״ז שלי', ()=>go('../plan/index.html')], ['📝 להגיש בקשה או ערעור', submit], ['🔎 מה פספסתי מאז 2023?', missed], ...ASK.slice(0,2).map(q=>[q, ()=>answer(q)])]);
 }
 function receipts(){ go('../receipts/index.html'); }
 function semester(){ go('../semester/index.html'); }
@@ -342,7 +342,7 @@ async function answer(q){
         : `<p>זה מה שכתוב במקורות:</p><div class="items">${card(a)}</div>${more.map(d=>`<details class="more"><summary>${esc(d.title)}</summary><div class="items">${card(d)}</div></details>`).join('')}`;
       pose('wave', 'עוד שאלה?');
       if(used.some(d=>d.action==='receipts')) next.push(['🧾 לבדוק קבלה', receipts, true]);
-      if(used.some(d=>d.action==='semester')) next.push(['🎓 לבנות לי תוכנית לסמסטר', semester, true]);
+      if(used.some(d=>d.action==='semester')) next.push(['🎓 לבנות לי תוכנית לסמסטר', semester, true], ['📚 תוכנית השלמה ולו״ז', ()=>go('../study/index.html')]);
       if(used.some(d=>d.action==='missed'||d.id==='deadlines')) next.push(['🔎 מה פספסתי מאז 2023?', missed, true]);
       if(used.some(d=>d.action==='find')) next.push(['🔎 למצוא קבלות ישנות', ()=>{ go('../find/index.html'); }, true]);
       const sub = used.find(d=>d.action==='submit');

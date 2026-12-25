@@ -33,6 +33,7 @@
 <div id="paper"></div>
 <script src="../data/submit-2026.js"></script>
 <script src="../calculator/submit.js"></script>
+<script src="../calculator/agenda.js"></script>
 <script src="../ui/app.js"></script>
 <script>
 {
@@ -58,6 +59,16 @@ async function copy(text, b){
 }
 const row = r => { const b = r.copy && btn('העתקה', 'cp', e => copy(r.v, e.currentTarget)); if(b) b.setAttribute('aria-label', 'העתקה: ' + r.f); return el('div', {className:'copyrow'}, el('div', {}, el('small', {textContent:r.f}), el('b', {textContent:r.v || 'חסר'}), r.hint && el('small', {textContent:r.hint})), b); };
 function save(title, date, text, note){ const u = URL.createObjectURL(new Blob([S.ics(title, date, text, Date.now())], {type:'text/calendar'})); el('a', {href:u, download:'magia-li.ics'}).click(); setTimeout(() => URL.revokeObjectURL(u), 5000); mili('cal', note); }
+
+// ללו״ז נכנסים רק הנושא והתאריך. מספר הבקשה והסכום לא נשמרים שם
+const private0 = (key, name) => key === 'therapy' || /רגשי|נפשי/.test(name) ? ['therapy', 'טיפול'] : [key, name]; // סוג הטיפול לא נשמר, גם לא במזהה
+const answerItem = (key0, name0, sent, due, closes = []) => { const [key, name] = private0(key0, name0); return {id:`answer-${key}-${sent}`, title:'לבדוק תשובה מקרן הסיוע: ' + name, due, fixed:true, check:true, href:'submit/#appeal', closes}; };
+const appealItem = (key0, name0, due) => { const [key, name] = private0(key0, name0); return {id:`appeal-${key}-${due}`, title:'להגיש ערעור: ' + name, due, href:'submit/#appeal', note:'אפשר לערער פעם אחת בלבד.'}; };
+// אחרי שליחה נסגרים רק הפריטים של אותו נושא, אותה תקופה ואותה קבלה. שירות שחוצה את סוף 2025 בלי תאריך הוצאה: לא ברור איזו תקופה, ולכן לא סוגרים
+function sentItems(t, v){
+  const own = t.fields.some(f => f.k === 'date') && S.isDate(v.date), from = own ? v.date : v.sf, to = own ? v.date : v.st, era = !S.isDate(from) ? null : to <= DB.war_to ? 'war' : from > DB.war_to ? 'y26' : null;
+  return [era && `missed-${era}-${t.id}`, own && `refund-${t.id}-${v.date}`].filter(Boolean);
+}
 
 // שדה אחד: [מפתח, תווית, סוג, רשות, אפשרויות, דוגמה]
 function field(o, k, label, type = 'text', x = {}){
@@ -150,7 +161,7 @@ function ready(t){
     step(3, 'ממלאים לבד', el('p', {className:'why', textContent:'את הפרטים האלה אני לא מבקשת ממך:'}), ul([...(t.ready || []), ...DB.self])),
     step(4, 'מצרפים קבצים', ul(t.docs), fileCheck()),
     step(5, 'שולחים ושומרים את המספר', el('p', {className:'why', textContent:`התשובה מגיעה בדרך כלל תוך ${DB.reply_days} ימי עסקים. בנושאי שכר ובמקרים חריגים זה יכול לקחת יותר.`}),
-      askAll(num, [{k:'num', l:'מספר הבקשה', opt:1, type:'text'}, {k:'sent', l:'מתי שלחת?', type:'date', max:today}], 'תזכורת ליומן', () => { const due = S.business(num.sent, DB.reply_days); save('לבדוק תשובה מקרן הסיוע: ' + t.t, due, `${num.num ? 'מספר בקשה: ' + num.num + '. ' : ''}אם אין תשובה, אפשר לשאול בוואטסאפ: ${DB.whatsapp}`, `התזכורת מוכנה ל-${S.day(due)}. פותחים את הקובץ והיא נכנסת ליומן.`); }))]),
+      askAll(num, [{k:'num', l:'מספר הבקשה', opt:1, type:'text'}, {k:'sent', l:'מתי שלחת?', type:'date', max:today}], 'תזכורת ליומן', () => { const due = S.business(num.sent, DB.reply_days); save('לבדוק תשובה מקרן הסיוע: ' + t.t, due, `${num.num ? 'מספר בקשה: ' + num.num + '. ' : ''}אם אין תשובה, אפשר לשאול בוואטסאפ: ${DB.whatsapp}`, `התזכורת מוכנה ל-${S.day(due)}. פותחים את הקובץ והיא נכנסת ליומן.`); }, UI.planBtn(() => { if(!S.isDate(num.sent) || num.sent > today){ mili('peek', 'חסר לי תאריך שליחה תקין.'); $('out').querySelector('[data-k="sent"]')?.focus(); return null; } return [answerItem(t.id, t.t, num.sent, S.business(num.sent, DB.reply_days), sentItems(t, v))]; }, 'ghost', 'להוסיף ללו״ז שלי', () => mili('party', 'רשמתי, וסימנתי שהבקשה הוגשה. יש עוד הוצאה באותו נושא? אפשר להחזיר אותה בלו״ז.'))))]),
     el('div', {className:'acts'}, btn('להכין עוד בקשה', 'link', () => { V = {role:V.role, sf:V.sf, st:V.st}; pick(); })));
 }
 
@@ -171,7 +182,7 @@ function appealOut(){
   const a = S.appeal({...A, reason:DB.appeal.reasons.find(r => r.t === A.why)?.k}, DB, today), t = DB.topics.find(x => x.id === a.topic), head = crumb('דחו לי את הבקשה', appealAsk);
   const again = t ? btn('להכין בקשה חדשה', 'btn', () => { go('file', true); prep(t); }) : out('לפתוח את הטופס הרשמי', 'btn', DB.open), wa = out('לשאול בוואטסאפ של המוקד', 'link', DB.whatsapp);
   if(a.route === 'wait'){ mili(a.over ? 'mail' : 'cal', a.over ? 'הגיע הזמן לשאול.' : 'עוד קצת סבלנות.');
-    return show(head, el('h2', {textContent:a.over ? 'עבר הזמן הרגיל. כדאי לשאול' : 'עוד לא עבר הזמן הרגיל'}), el('p', {className:'why', textContent:`זמן הטיפול הרגיל הוא ${DB.reply_days} ימי עסקים, כלומר בערך עד ${S.day(a.due)}. בנושאי שכר, במקרים חריגים ובערעורים זה יכול לקחת יותר.`}), el('div', {className:'acts'}, btn('הודעה מוכנה למוקד', 'btn', () => { L.status = {date:A.date, topic:A.subject}; go('letters', true); letter(DB.letters.find(l => l.id === 'status'), () => { go('appeal', true); appealOut(); }); }))); }
+    return show(head, el('h2', {textContent:a.over ? 'עבר הזמן הרגיל. כדאי לשאול' : 'עוד לא עבר הזמן הרגיל'}), el('p', {className:'why', textContent:`זמן הטיפול הרגיל הוא ${DB.reply_days} ימי עסקים, כלומר בערך עד ${S.day(a.due)}. בנושאי שכר, במקרים חריגים ובערעורים זה יכול לקחת יותר.`}), el('div', {className:'acts'}, btn('הודעה מוכנה למוקד', 'btn', () => { L.status = {date:A.date, topic:A.subject}; go('letters', true); letter(DB.letters.find(l => l.id === 'status'), () => { go('appeal', true); appealOut(); }); }), !a.over && UI.planBtn([answerItem(a.topic || 's' + DB.appeal.subjects.indexOf(A.subject), t ? t.t : A.subject, A.date, a.due)]))); }
   if(a.route === 'docs'){ mili('wave', 'זו לא דחייה!');
     return show(head, el('h2', {textContent:'לא מערערים. מגישים שוב עם המסמכים'}), el('p', {className:'why', textContent:'כשמבקשים להשלים מסמכים, פותחים פנייה חדשה באותו נושא ומצרפים את הכול. ערעור מיועד רק לבקשה שנדחתה.'}), t && t.docs.length ? [el('h3', {textContent:'מה מצרפים בנושא הזה'}), ul(t.docs)] : null, el('div', {className:'acts'}, again)); }
   if(a.route === 'therapy'){ mili('wave', 'יש דרך מהירה יותר.');
@@ -186,7 +197,7 @@ function appealOut(){
     step(2, 'בוחרים ומעתיקים', el('div', {style:'margin-top:12px'}, a.rows.map(row)), el('h3', {textContent:'סיבת הערעור'}), el('p', {className:'help', textContent:'חשוב לוודא שכל מילה נכונה לגביך. מה שלא נכון, למחוק.'}), tb.node),
     step(3, 'מצרפים', ul([...a.docs, 'ההודעה שקיבלת מהקרן']), fileCheck()),
     step(4, 'ממלאים לבד ושולחים', ul(DB.self))]),
-    el('div', {className:'acts'}, btn('תזכורת למועד האחרון', 'link', () => { const at = a.left > 2 ? S.add(a.deadline, -2) : a.deadline; save('להגיש ערעור לקרן הסיוע', at, `המועד האחרון: ${S.day(a.deadline)}. מספר הבקשה: ${A.num}`, 'התזכורת מוכנה. פותחים את הקובץ והיא נכנסת ליומן.'); }), btn('להתחיל מחדש', 'link', () => { A = {}; appealStart(); })));
+    el('div', {className:'acts'}, btn('תזכורת למועד האחרון', 'link', () => { const at = a.left > 2 ? S.add(a.deadline, -2) : a.deadline; save('להגיש ערעור לקרן הסיוע', at, `המועד האחרון: ${S.day(a.deadline)}. מספר הבקשה: ${A.num}`, 'התזכורת מוכנה. פותחים את הקובץ והיא נכנסת ליומן.'); }), UI.planBtn([appealItem(a.topic || 's' + DB.appeal.subjects.indexOf(A.subject), A.subject, a.deadline)], 'link'), btn('להתחיל מחדש', 'link', () => { A = {}; appealStart(); })));
 }
 
 /* ---- מכתבים ---- */

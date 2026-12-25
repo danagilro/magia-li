@@ -53,6 +53,7 @@
 <script src="../data/refunds-2026.js"></script>
 <script src="../data/benefits.js"></script>
 <script src="../calculator/receipts.js"></script>
+<script src="../calculator/agenda.js"></script>
 <script src="../ui/app.js"></script>
 <script>
 {
@@ -145,7 +146,7 @@ function result(all){
     const b = ok[0], big = el('p', {className:'sum'}), few = b.days_left <= 30; mili('party', few ? 'מצאתי! אבל צריך להזדרז.' : 'מצאתי! כדאי להגיש.');
     box.append(el('h2', {className:'verdict', textContent:b.verify ? 'כדאי לוודא עם הקרן ולהגיש' : 'כדאי להגיש'}), big, el('p', {className:'dead', textContent:`להגיש עד ${day(b.deadline)}. ${b.days_left === 0 ? 'זה היום האחרון.' : b.days_left === 1 ? 'נשאר יום אחד.' : `נשארו ${b.days_left} ימים.`}`}));
     const n = [...b.notes, 'אם כבר קיבלת החזר על אותו נושא באותה שנה, הסכום יכול להיות קטן יותר.'];
-    box.append(el('div', {className:'acts'}, btn('מילי, תגישי איתי', 'btn', () => withMili(b)), el('a', {className:'ghost', href:b.submit, target:'_blank', rel:'noopener', textContent:'להגשה באתר המילואים'}), btn('תזכורת ליומן', 'link', () => remind(b))),
+    box.append(el('div', {className:'acts'}, btn('מילי, תגישי איתי', 'btn', () => withMili(b)), el('a', {className:'ghost', href:b.submit, target:'_blank', rel:'noopener', textContent:'להגשה באתר המילואים'}), btn('תזכורת ליומן', 'link', () => remind(b)), UI.planBtn([toPlan(b)], 'link')),
       ...UI.tabs([['למה מגיע לי', el('p', {textContent:`${b.title}: ${b.why}.`})], ['מה לצרף', el('ul', {}, ...b.docs.map(d => el('li', {textContent:d})))], ['כדאי לדעת', el('ul', {}, ...n.map(d => el('li', {textContent:d})))], ok.length > 1 && ['עוד מסלולים', [el('p', {className:'help', textContent:'על אותה הוצאה אפשר לקבל החזר פעם אחת, אז בוחרים מסלול.'}), ...ok.slice(1).map(r => el('div', {className:'route'}, el('b', {textContent:r.title}), el('b', {textContent:'עד ' + ils(r.amount)}), el('span', {textContent:`${r.why}. להגיש עד ${day(r.deadline)}.${r.verify ? ' כדאי לוודא עם הקרן שטיפול מ-2026 מתאים.' : ''}`})))]]]));
     UI.count(big, b.amount, n => 'עד ' + ils(n)); if(!exp.party){ exp.party = true; UI.confetti(); }
   } else if(maybe.length){
@@ -160,9 +161,15 @@ function result(all){
   if(!exp.logged){ exp.logged = el('li'); $('list').prepend(exp.logged); $('done').hidden = false; }
   exp.logged.replaceChildren(el('span', {textContent:`${label}, ${day(exp.date)}`}), el('b', {textContent: ok.length ? 'עד ' + ils(ok[0].amount) : maybe.length ? 'חסר פרט' : 'אין החזר'}));
 }
+// ללו״ז: בלי סכום, ובטיפול גם בלי הסוג שלו
+function toPlan(b){
+  const th = fileTopic(b) === 'therapy', d = exp.date.slice(0, 4) === today.slice(0, 4) ? day(exp.date).split('/').slice(0, 2).join('/') : day(exp.date);
+  return {id:`refund-${th ? 'therapy' : b.id}-${exp.date}`, title:`להגיש לקרן הסיוע: ${th ? 'טיפול' : b.title} (קבלה מ-${d})`, due:b.deadline, href:'submit/', topic:fileTopic(b)};
+}
 // מעבר למסך ההגשה עם הנושא, הסכום והתאריך. נשמר רק בלשונית הזאת, ולא בכתובת
+const fileTopic = r => r.id.startsWith('mental') || ['emotional','couple','combined'].includes(r.id) ? 'therapy' : r.id === 'tutoring' ? 'students' : r.id;
 function withMili(r){
-  const t = r.id.startsWith('mental') || ['emotional','couple','combined'].includes(r.id) ? 'therapy' : r.id === 'tutoring' ? 'students' : r.id;
+  const t = fileTopic(r);
   try{ sessionStorage.setItem('magia-file', JSON.stringify({topic:t, amount:exp.amount, date:exp.date})); }catch{}
   location.href = '../submit/';
 }

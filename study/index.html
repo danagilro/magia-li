@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>תוכנית השלמה – מגיע לי</title>
+<meta name="description" content="פספסתם שיעורים בגלל מילואים? אומרים למילי מה פספסתם וכמה זמן יש, ומקבלים לו״ז השלמה עד המבחן.">
+<link rel="icon" href="../mili-avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../ui/app.css">
+<style>
+.stick{position:sticky;bottom:-34px;z-index:3;background:#fff;margin:14px 0 -34px;padding:10px 0 34px}.stick .err{flex:1 0 100%;line-height:1.35}.crs input,.crs select,.offr input{scroll-margin:20px 0 170px}
+.bar{gap:4px 14px;margin-top:10px;padding-top:8px}.bar .btn,.bar .ghost{min-height:52px;font-size:17px;padding:6px 18px;border-radius:18px}.bar .link{font-size:16px}.bar .help{flex:1 0 100%;margin:0;font-size:15px;line-height:1.4}
+/* קורסים */
+.crss{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-top:18px;align-items:start}
+.crs{background:var(--t);border-radius:28px;padding:16px 18px 8px}.crs .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 20px}
+.crs .f,.offr .f{font-size:16px;gap:5px;align-content:start}.crs .f input,.crs .f select,.offr .f input{min-height:56px;font-size:19px;padding:0 14px}
+.lab{font:600 16px var(--h);margin-bottom:5px}
+.stp{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:8px;align-items:center}.stp input,.stp output{width:100%;min-height:56px;border:0;border-radius:20px;background:#fff;text-align:center;font:700 30px var(--h);display:grid;place-items:center}
+.pm{min-width:44px;min-height:44px;border:0;border-radius:16px;background:var(--c);color:#fff;font:600 26px/1 var(--h);padding:0;transition:transform .2s var(--spring),background-color .2s}.pm:hover{background:color-mix(in srgb,var(--c),#000 18%)}.pm:active{transform:scale(.88)}.pm:disabled{opacity:.35;cursor:default}.stp .pm{min-height:56px;border-radius:20px}
+.lvl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.lvl button{min-height:56px;border:0;border-radius:18px;background:#fff;font:600 17px var(--h);padding:0 4px;transition:background-color .2s}.lvl button:hover{background:var(--t2)}.lvl [aria-pressed=true]{background:var(--c)!important;color:#fff}
+.crs details{margin-top:6px}.crs summary{cursor:pointer;font-weight:600;color:var(--c);min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:5px}.crs .foot{display:flex;justify-content:space-between;align-items:start;gap:12px}.crs .foot details{flex:1}
+.addc{min-height:64px;margin-top:14px;border:3px dashed var(--v);border-radius:24px;background:none;color:var(--c);font:600 19px var(--h);flex:none}.addc:hover{background:var(--t)}
+/* שעות ביום */
+.pre{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.pre .pill{min-height:58px;padding:6px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:12px}
+.day{display:grid;gap:5px 4px;align-items:baseline;grid-template-columns:auto auto;text-align:center;font:600 16px/1.3 var(--h);grid-template-areas:"n v" "b b" "p p" "m m"}.day .v{grid-area:v;text-align:start;font-size:20px;color:var(--c)}.day .n{grid-area:n;text-align:end}.day .p{grid-area:p}.day .m{grid-area:m}
+.tube{grid-area:b;position:relative;height:clamp(44px,7vh,120px);border-radius:18px;background:var(--t);overflow:hidden}.tube i{position:absolute;inset:auto 0 0;height:calc(var(--p)*100%);background:var(--v);border-radius:14px;transition:height .45s var(--spring),width .45s var(--spring)}
+.need{margin-top:8px;font-weight:600;line-height:1.4}.need b{display:block;color:#B8123A}
+.offr{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;margin-top:8px}
+/* התוכנית */
+.meter{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:12px;font-weight:600;font-size:16px}.rail{height:16px;border-radius:9px;background:var(--t);overflow:hidden}.rail i{display:block;height:100%;width:calc(var(--p)*100%);border-radius:9px;background:var(--k,var(--v));transition:width .6s var(--ease)}
+.msg .acts{margin-top:10px;gap:10px 18px}.msg .cp{display:inline-flex;align-items:center;justify-content:center}.msg ul{margin-top:4px}
+.wk{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.wk b{font:600 19px var(--h);text-align:center}.wk .nar{display:none}.wk .ghost{flex:none;white-space:nowrap;min-height:46px;font-size:16px;padding:4px 16px;border-radius:16px}.wk .ghost:disabled{opacity:.4;cursor:default}
+.dr{display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px;align-items:center;padding:3px 8px;border-radius:20px}.dr.now{background:var(--t)}.dr .dn{font:600 17px/1.15 var(--h)}.dr .dn small{display:block;font:500 14px 'Rubik';color:var(--mute)}
+.bl{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch}.bl .free{color:var(--mute);font-size:15px;padding:5px 0}.bl .exam{background:var(--sun);border-radius:14px;padding:9px 14px;font-weight:600;font-size:16px}
+.blk{position:relative;min-width:124px;min-height:56px;border:0;border-inline-start:7px solid var(--k);border-radius:14px;background:color-mix(in srgb,var(--k) 15%,#fff);padding:6px 10px;padding-inline-end:38px;text-align:start;line-height:1.25;transition:transform .25s var(--spring),background-color .2s}.blk:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--k) 25%,#fff)}
+.blk{max-width:100%;overflow-wrap:break-word}.blk.long{min-width:min(100%,240px)}.blk b{display:block;font:600 16px/1.2 var(--h)}.blk small{font-size:14px;display:block}
+.blk::after{content:"";position:absolute;top:8px;inset-inline-end:8px;width:24px;height:24px;border-radius:50%;border:3px solid var(--k);background:#fff;display:grid;place-items:center;font:700 14px/1 'Rubik';color:#fff}.blk[aria-pressed=true]::after{content:"✓";background:var(--k)}.blk[aria-pressed=true] b{text-decoration:line-through}.blk.hop{animation:hop .5s var(--spring)}
+@keyframes hop{40%{transform:scale(1.07) rotate(-1.5deg)}}
+.gap{min-width:0;margin-inline-start:-6px}
+.spark{position:fixed;z-index:60;width:11px;height:11px;border-radius:3px;pointer-events:none}
+.cc{border-radius:24px;background:var(--t);padding:14px 18px;margin-top:10px;display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:6px 22px;align-items:center}.cc:first-of-type{margin-top:12px}.cc h3{margin:0;display:flex;gap:10px;align-items:center}.cc h3 i{width:18px;height:18px;border-radius:50%;background:var(--k);flex:none}.cc p{font-size:16px}.cc .rail{background:#fff;margin-top:8px}.cc .stp{grid-template-columns:48px minmax(0,1fr) 48px}.cc .stp output{font-size:20px;min-height:48px}.cc .stp .pm{min-height:48px}
+.cc .link{padding:0;min-height:44px;font-size:15px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}.prow .btn{min-height:58px}.prow select{min-height:58px}.prm{min-height:240px;margin-top:14px}
+@media(max-width:900px){
+.days{grid-template-columns:1fr;gap:6px}.day{grid-template-areas:"n b m v p";grid-template-columns:62px minmax(0,1fr) 44px 38px 44px;align-items:center;gap:6px;text-align:start}.day .n{text-align:start}.day .v{text-align:center;font-size:19px}.tube{height:34px;border-radius:12px}.tube i{inset:0 auto 0 auto;inset-inline-start:0;height:auto;width:calc(var(--p)*100%)}
+.offr{grid-template-columns:minmax(0,1fr)}.offr .link{justify-self:start}.stick{bottom:0;margin-bottom:0;padding-bottom:8px}.bar{position:static}.dr{grid-template-columns:54px minmax(0,1fr);padding:5px 4px}.wk .ghost{padding:4px 10px}.wk b{font-size:16px}.wk .wide{display:none}.wk .nar{display:inline}.prow{grid-template-columns:minmax(0,1fr)}.blk{min-width:112px}.cc{grid-template-columns:1fr}.stick .btn{flex:1}.msg .cp{width:auto}
+}
+</style>
+</head>
+<body class="tool" data-area="study">
+<main><div class="wrap">
+<section class="intro"><h1>תוכנית השלמה</h1><p class="lead">פספסתם שיעורים? אומרים לי מה וכמה זמן יש, ואני פורסת הכול עד המבחן.</p><div class="mili"><img id="pic" src="../mili/form.webp" alt=""><p class="say" id="say" aria-live="polite">מה פספסתם? נסגור את זה יחד.</p></div></section>
+<section class="shade"><div class="slip"><div id="out"></div></div></section>
+</div></main>
+<footer><div class="wrap">התוכנית נשמרת רק בדפדפן הזה, במכשיר הזה. שום דבר לא נשלח. במכשיר משותף כדאי למחוק בסוף. כמות השעות היא הערכה שלנו, לא כלל רשמי של מוסד הלימודים, ואפשר לשנות אותה בכל קורס.</div></footer>
+<script src="../calculator/study.js"></script>
+<script src="../calculator/agenda.js"></script>
+<script src="../ui/app.js"></script>
+<script>
+{
+/*LOGIC*/
+const KEY = 'magia-study', MAX = 10, H8 = 8, FAR = 365, LEVELS = [['easy', 'קל'], ['mid', 'בינוני'], ['hard', 'קשה']], MATS = [['rec', 'הקלטות'], ['sum', 'סיכומים'], ['none', 'כלום']];
+const DN = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'], PRE = [['קצת', [1, 1, 1, 1, 1, 1, 0]], ['רגיל', [2, 2, 2, 2, 2, 2, 0]], ['הרבה', [4, 4, 4, 4, 4, 3, 0]]];
+const dnum = s => { try { return typeof s === 'string' ? Study.num(s) : null; } catch { return null; } }, inR = (v, a, b) => typeof v === 'number' && v >= a && v <= b;
+const newId = () => 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const course = (o = {}) => ({id:newId(), name:'', missed:1, len:1.5, mat:'rec', level:'mid', exam:'', ...o});
+const blank = () => ({courses:[course()], week:[...PRE[1][1]], off:[], blocks:[], builtAt:null});
+const goodOff = p => dnum(p.from) !== null && dnum(p.to) !== null && p.to >= p.from;
+// כל מה שנקרא מהדפדפן נבדק. ערך פגום לא מפיל את הדף
+function clean(raw, soft){
+  let v; try{ v = JSON.parse(raw); }catch{ return null; } if(!v || typeof v !== 'object' || !Array.isArray(v.courses)) return null;
+  const ids = new Set(), courses = v.courses.filter(c => c && typeof c.id === 'string' && /^[\w-]{1,60}$/.test(c.id) && !ids.has(c.id) && ids.add(c.id) && typeof c.name === 'string' && (soft || c.name.trim())).slice(0, MAX).map(c => {
+    const o = {id:c.id, name:(soft ? c.name : c.name.trim()).slice(0, 60), missed:inR(c.missed, 0, 60) ? Math.round(c.missed) : 1, len:inR(c.len, .5, 6) ? c.len : 1.5, mat:MATS.some(m => m[0] === c.mat) ? c.mat : 'rec', level:LEVELS.some(m => m[0] === c.level) ? c.level : 'mid', exam:dnum(c.exam) === null ? '' : c.exam};
+    if(inR(c.hours, .5, 500)) o.hours = c.hours; return o; });
+  if(!courses.length) return null; const by = new Map(courses.map(c => [c.id, c]));
+  const week = Array.isArray(v.week) && v.week.length === 7 && v.week.every(h => inR(h, 0, H8)) ? v.week.map(h => Math.round(h * 2) / 2) : [...PRE[1][1]];
+  const some = s => dnum(s) === null ? '' : s, off = (Array.isArray(v.off) ? v.off : []).filter(p => p && (soft || goodOff(p))).slice(0, 40).map(p => ({from:some(p.from), to:some(p.to), ...(p.src === 'semester' && {src:p.src})}));
+  const blocks = (Array.isArray(v.blocks) ? v.blocks : []).filter(b => b && by.has(b.id) && typeof b.key === 'string' && b.key.length < 80 && dnum(b.date) !== null && inR(b.min, 30, 1440) && b.min % 30 === 0).map(b => ({key:b.key, date:b.date, id:b.id, name:by.get(b.id).name, min:b.min, what:typeof b.what === 'string' ? b.what.slice(0, 200) : '', done:b.done === true}));
+  return {courses, week, off, blocks, builtAt:typeof v.builtAt === 'string' ? v.builtAt : null};
+}
+function prefill(raw, today){
+  let v; try{ v = JSON.parse(raw); }catch{ return {courses:[], off:[], service:false}; } const seen = new Set(), cs = Array.isArray(v) ? v : v && Array.isArray(v.courses) ? v.courses : [], off = v && Array.isArray(v.off) ? v.off : [];
+  return {service:!!v && Array.isArray(v.off), courses:cs.filter(c => c && typeof c.name === 'string' && c.name.trim()).map(c => ({name:c.name.trim().slice(0, 60), exam:dnum(c.exam) !== null && c.exam > today && dnum(c.exam) <= dnum(today) + FAR ? c.exam : ''})).filter(c => !seen.has(c.name) && seen.add(c.name)),
+    off:off.filter(p => p && goodOff(p) && p.to >= today).slice(0, 20).map(p => ({from:p.from, to:p.to, src:'semester'}))};
+}
+// המנוע סופר רק כמה זמן כבר בוצע. כאן זוכרים גם מה בוצע, כדי ששיעור שדילגו עליו לא ייעלם מהתוכנית ומפתחות לא יחזרו פעמיים
+function relabel(courses, blocks){
+  for(const c of courses){
+    const l = Study.load(c), got = new Set(), mine = blocks.filter(b => b.id === c.id), from = b => +(/-(\d{1,4})$/.exec(b.key) || [0, 0])[1];
+    for(const b of mine.filter(b => b.done).sort((x, y) => from(x) - from(y))) for(let u = from(b), n = b.min / 30; n > 0; u++) if(!got.has(u)){ got.add(u); n--; }
+    const free = []; for(let u = 0; u < l.total; u++) if(!got.has(u)) free.push(u);
+    for(const b of mine.filter(b => !b.done)){
+      const us = free.splice(0, b.min / 30); if(!us.length) continue; b.key = `${c.id}-${us[0]}`;
+      const runs = []; for(const u of us){ const r = runs.at(-1); r && r[0] + r[1] === u ? r[1]++ : runs.push([u, 1]); }
+      b.what = [...new Set(runs.map(([u, n]) => Study.label(l, u, n)))].join(', ');
+    }
+  }
+  return blocks;
+}
+// אם כל המפגשים של היום הסתיימו, העבודה הבאה מתחילה מחר
+const startOf = (s, today) => { const l = s.blocks.filter(b => b.date === today); return l.length && l.every(b => b.done) ? Study.iso(dnum(today) + 1) : today; };
+function make(s, today){
+  const by = new Map(s.courses.map(c => [c.id, c])), done = s.blocks.filter(b => b.done && by.has(b.id)).map(b => ({...b, name:by.get(b.id).name, date:b.date > today ? today : b.date}));
+  return {...s, blocks:relabel(s.courses, Study.build({courses:s.courses, week:s.week, off:s.off, done, start:startOf(s, today)}, today).blocks), builtAt:today};
+}
+// המצב נגזר תמיד מהבלוקים, כך שהוא נכון גם כשחוזרים אחרי שבוע
+function facts(s, today){
+  const m = l => l.reduce((a, b) => a + b.min, 0) / 60, cs = s.courses.map(c => { const mine = s.blocks.filter(b => b.id === c.id), l = Study.load(c), total = l.total / 2, d = m(mine.filter(b => b.done)), past = !!c.exam && c.exam <= today; return {c, total, catchUp:l.catchUp / 2, did:d, past, miss:past ? 0 : Math.max(0, total - m(mine))}; });
+  const open = s.blocks.filter(b => !b.done), did = m(s.blocks.filter(b => b.done)), left = m(open), miss = cs.filter(x => x.miss > 0), lack = miss.reduce((a, x) => a + x.miss, 0);
+  return {cs, did, left, lack, all:did + left + lack, end:open.reduce((a, b) => b.date > a ? b.date : a, ''), miss, past:cs.filter(x => x.past), late:Study.late(s.blocks, today)};
+}
+/*END*/
+const {el, enter, progress} = UI, $ = id => document.getElementById(id), now = UI.now;
+const btn = (t, cls, fn, k) => { const b = el('button', {type:'button', className:cls, textContent:t, onclick:fn}); if(k) b.dataset.k = k; return b; }, aria = (n, o) => { for(const k in o) n.setAttribute(k, o[k]); return n; }, css = (n, k, v) => { n.style.setProperty(k, v); return n; };
+const mili = (p, t) => { const s = `../mili/${p}.webp`; if($('pic').getAttribute('src') !== s) $('pic').src = s; $('say').textContent = t; };
+const day = s => s.split('-').reverse().map(Number).join('/'), short = s => day(s).replace(/\/\d+$/, ''), n1 = h => String(Math.round(h * 10) / 10);
+const hrs = h => h === .5 ? 'חצי שעה' : h === 1 ? 'שעה' : h === 1.5 ? 'שעה וחצי' : h === 2 ? 'שעתיים' : h === 2.5 ? 'שעתיים וחצי' : n1(h) + ' שעות';
+const COL = ['#0A5DB0', '#C41C45', '#06713F', '#6A35EA', '#A84300', '#0B727B', '#B0188C', '#745C00', '#44546A', '#7A3B1D'], colOf = id => COL[Math.max(0, S.courses.findIndex(c => c.id === id)) % COL.length];
+const read = () => { try{ return clean(localStorage.getItem(KEY)); }catch{ return null; } };
+const bdi = n => el('bdi', {textContent:n}), wrap = n => '\u2068' + n + '\u2069', DRAFT = 'magia-study-draft';
+let S = blank(), step = 1, snap = null, saved = true, view = '', note = '';
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); saved = true; }catch{ saved = false; } };
+// טיוטה עד שבונים, כדי שרענון לא ימחק את מה שמילאו
+const core = s => JSON.stringify([s.courses.map(c => [c.id, c.name, c.missed, c.len, c.mat, c.level, c.exam, c.hours]), s.week, s.off.map(p => [p.from, p.to])]), bare = s => JSON.stringify({...s, courses:s.courses.map(c => ({...c, id:''}))}), noDraft = () => { try{ sessionStorage.removeItem(DRAFT); }catch{} };
+const draft = () => { if(view !== 'form') return; bare(S) === bare(blank()) || snap && core(S) === core(clean(snap)) ? noDraft() : UI.put(DRAFT, JSON.stringify({...S, blocks:[], step})); };
+for(const e of ['input', 'change', 'click']) $('out').addEventListener(e, draft);
+function show(v, at, ...kids){ view = v; progress(at); $('out').replaceChildren(...kids.flat(Infinity).filter(Boolean)); enter($('out')); }
+const errLine = () => aria(el('p', {className:'err', hidden:true}), {role:'alert'});
+const say = (n, t) => { n.hidden = !t; n.textContent = t || ''; return !t; };
+
+// 1. מה פספסתם
+function pickLevel(c, touch){ const box = aria(el('div', {className:'lvl'}), {role:'group', 'aria-label':'כמה הקורס קשה'}); box.append(...LEVELS.map(([v, t]) => aria(btn(t, '', e => { if(c.level !== v){ c.level = v; touch(); } [...box.children].forEach(b => b.setAttribute('aria-pressed', String(b === e.target))); }), {'aria-pressed':String(c.level === v)}))); return box; }
+function card(c, i, draw){
+  const touch = () => { delete c.hours; }, name = el('input', {type:'text', value:c.name, dir:c.name ? 'auto' : 'rtl', maxLength:60, autocomplete:'off', placeholder:'למשל סטטיסטיקה', oninput:e => { c.name = e.target.value; e.target.dir = c.name ? 'auto' : 'rtl'; e.target.removeAttribute('aria-invalid'); }});
+  const num = el('input', {type:'text', inputMode:'numeric', maxLength:2, value:c.missed, autocomplete:'off'}), set = v => { c.missed = Math.max(0, Math.min(60, v)); touch(); zero(); }, hint = el('p', {className:'help', style:'margin-top:4px;font-size:15px', textContent:'0? נתכנן רק חזרה ותרגול.'}), zero = () => { hint.hidden = c.missed > 0; };
+  aria(num, {'aria-label':'כמה שיעורים פספסתם'}); num.oninput = () => { const v = num.value.replace(/\D/g, ''); num.value = v; if(v && +v !== c.missed) set(+v); }; num.onblur = () => { num.value = c.missed; }; num.onfocus = () => num.select(); zero();
+  const st = d => aria(btn(d > 0 ? '+' : '−', 'pm', () => { set(c.missed + d); num.value = c.missed; }), {'aria-label':d > 0 ? 'עוד שיעור' : 'פחות שיעור'});
+  const exam = el('input', {type:'date', value:c.exam, min:now(), max:Study.iso(dnum(now()) + FAR), oninput:e => { c.exam = e.target.value; e.target.removeAttribute('aria-invalid'); }});
+  const len = el('select', {onchange:e => { c.len = +e.target.value; touch(); }}, [...new Set([1, 1.5, 2, 2.5, 3, 4, c.len])].sort((a, b) => a - b).map(h => el('option', {value:h, textContent:hrs(h)}))); len.value = String(c.len);
+  const mat = el('select', {onchange:e => { c.mat = e.target.value; touch(); }}, MATS.map(([v, t]) => el('option', {value:v, textContent:t}))); mat.value = c.mat;
+  return aria(el('div', {className:'crs'}, el('div', {className:'in'}, el('label', {className:'f'}, 'שם הקורס', name), el('div', {}, el('p', {className:'lab', textContent:'כמה שיעורים פספסתם?'}), el('div', {className:'stp'}, st(1), num, st(-1)), hint),
+      el('label', {className:'f'}, 'תאריך המבחן, אם יש', exam), el('div', {}, el('p', {className:'lab', textContent:'כמה הקורס קשה?'}), pickLevel(c, touch))),
+    el('div', {className:'foot'}, el('details', {open:c.mat !== 'rec' || c.len !== 1.5}, el('summary', {textContent:'עוד פרטים'}), el('div', {className:'in', style:'padding-bottom:10px'}, el('label', {className:'f'}, 'ממה אפשר להשלים?', mat), el('label', {className:'f'}, 'כמה נמשך שיעור?', len))),
+      S.courses.length > 1 && aria(btn('להסיר', 'link', () => { S.courses.splice(i, 1); draw(); $('out').querySelector('.addc').focus(); }), {'aria-label':`להסיר את ${c.name.trim() || 'קורס ' + (i + 1)}`}))), {role:'group', 'aria-label':`קורס ${i + 1}`});
+}
+function courses(){
+  step = 1;
+  mili('form', note || 'מה פספסתם? נסגור את זה יחד.');
+  const box = el('div', {className:'crss'}), er = errLine(), add = btn('עוד קורס', 'addc', () => { S.courses.push(course()); draw(); box.lastChild.querySelector('input').focus(); });
+  const draw = () => { box.replaceChildren(...S.courses.map((c, i) => card(c, i, draw))); add.hidden = S.courses.length >= MAX; };
+  const next = () => {
+    const t = now(), names = S.courses.map(c => c.name.trim()), bad = (i, sel, m) => { say(er, m); const f = box.children[i].querySelector(sel); f.setAttribute('aria-invalid', 'true'); f.focus(); };
+    let i = names.findIndex(n => !n); if(i >= 0) return bad(i, 'input', 'חסר שם לקורס.'); i = names.findIndex((n, k) => names.indexOf(n) !== k); if(i >= 0) return bad(i, 'input', 'יש שני קורסים עם אותו שם. כדאי להבדיל ביניהם.');
+    i = S.courses.findIndex(c => c.exam && (dnum(c.exam) === null || dnum(c.exam) > dnum(t) + FAR)); if(i >= 0) return bad(i, 'input[type=date]', 'תאריך המבחן צריך להיות בשנה הקרובה.');
+    if(S.courses.every(c => c.exam && c.exam <= t)) return bad(0, 'input[type=date]', 'כל המבחנים שכתבתם כבר היו, או שהם היום. צריך לפחות מבחן אחד שעוד לפנינו, או בלי תאריך.');
+    S.courses.forEach((c, k) => { c.name = names[k]; }); note = ''; time();
+  };
+  draw(); show('form', .25, snap && el('p', {className:'crumb'}, btn('חזרה לתוכנית', 'link', () => { S = clean(snap) || blank(); snap = null; note = ''; plan(); }), el('span')), el('h2', {textContent:'מה פספסתם?'}), el('p', {className:'help', textContent:'כרטיס לכל קורס. בלי תאריך מבחן, אפרוס על ארבעה שבועות.'}), box, add,
+    el('div', {className:'acts stick'}, er, btn('המשך', 'btn', next))); draft();
+}
+
+// 2. כמה זמן יש
+function time(){
+  step = 2;
+  mili('cal', 'תהיו כנים. גם שעה ביום זה טוב.');
+  const live = aria(el('p', {className:'sr'}), {'aria-live':'polite'}), total = el('span'), warn = aria(el('b'), {'aria-live':'polite'}), er = errLine(), days = el('div', {className:'days'}), pre = aria(el('div', {className:'pre'}), {role:'group', 'aria-label':'קצב מוכן'}), upd = [];
+  const srv = () => { const l = S.off.filter(p => p.src && goodOff(p)).map(p => `${short(p.from)} עד ${short(p.to)}`); return !l.length ? '' : ` בלי ימי המילואים, ${l.slice(0, 2).join(' וגם ')}${l.length === 3 ? ', ועוד תקופה' : l.length > 3 ? `, ועוד ${l.length - 2} תקופות` : ''}.`; };
+  const all = () => { upd.forEach(f => f()); const sum = S.week.reduce((a, b) => a + b, 0), need = facts(S, now()).cs.filter(x => !x.past).reduce((a, x) => a + Math.max(0, x.total - x.did), 0); total.textContent = `בחרתם ${sum ? hrs(sum) : '0 שעות'} בשבוע. לפי ההערכה שלנו, צריך בערך ${hrs(need)}.${srv()}`; clearTimeout(timer); timer = setTimeout(test, 120); [...pre.children].forEach((b, i) => b.setAttribute('aria-pressed', String(PRE[i][1].every((h, k) => h === S.week[k])))); };
+  // ניסיון יבש: אומרים כבר כאן אם זה לא יספיק
+  let timer = 0; const test = () => { let t = ''; try{ const F = facts(make({...S, off:S.off.filter(goodOff)}, now()), now()), live = F.cs.filter(x => !x.past); if(F.miss.length) t = live.length === 1 && live[0].c.exam ? (F.left ? `עד המבחן יש רק ${hrs(F.left)}. כדאי להוסיף.` : 'עד המבחן אין אף שעה פנויה. כדאי להוסיף.') : `זה לא יספיק לכול: צריך עוד ${hrs(F.lack)}.`; }catch{} if(warn.textContent !== t) warn.textContent = t; };
+  pre.append(...PRE.map(([t, w]) => { const b = btn(t, 'pill', () => { S.week = [...w]; all(); live.textContent = total.textContent; mili(t === 'הרבה' ? 'party' : 'cal', t === 'קצת' ? 'לאט ובטוח. גם ככה מגיעים.' : t === 'רגיל' ? 'קצב טוב. עם שבת לנוח.' : 'וואו. רק לא לשכוח לנשום.'); }); b.append(el('small', {textContent:n1(w.reduce((a, b) => a + b, 0)) + ' שעות בשבוע'})); return b; }));
+  days.append(...DN.map((d, i) => {
+    const v = el('span', {className:'v'}), tube = aria(el('div', {className:'tube'}, el('i')), {'aria-hidden':'true'}), label = i === 6 ? 'שבת' : 'יום ' + d, step = x => { S.week[i] = Math.max(0, Math.min(H8, S.week[i] + x)); all(); live.textContent = `${label}: ${S.week[i] ? hrs(S.week[i]) : 'בלי לימודים'}`; };
+    const p = aria(btn('+', 'pm p', () => step(.5)), {'aria-label':`${label}, עוד חצי שעה`}), m = aria(btn('−', 'pm m', () => step(-.5)), {'aria-label':`${label}, פחות חצי שעה`});
+    upd.push(() => { v.textContent = n1(S.week[i]); css(tube, '--p', S.week[i] / H8); }); return aria(el('div', {className:'day'}, el('span', {className:'n', textContent:d}), tube, v, p, m), {role:'group', 'aria-label':label});
+  }));
+  const offs = el('div'), drawOff = () => offs.replaceChildren(...S.off.map((p, i) => el('div', {className:'offr'}, [['from', 'מתאריך'], ['to', 'עד, כולל']].map(([k, t]) => el('label', {className:'f'}, t, el('input', {type:'date', value:p[k], oninput:e => { p[k] = e.target.value; delete p.src; all(); }}))), aria(btn('להסיר', 'link', () => { S.off.splice(i, 1); drawOff(); all(); addO.focus(); }), {'aria-label':`להסיר תקופה ${i + 1}`}))));
+  const addO = btn(S.off.length ? 'עוד תקופה' : 'להוסיף תאריכים', 'link', () => { S.off.push({from:'', to:''}); drawOff(); addO.textContent = 'עוד תקופה'; offs.lastChild.querySelector('input').focus(); }), more = UI.more('יש ימים בלי לימודים?', el('p', {className:'help', style:'margin:0', textContent:'למשל עוד צו, חתונה או חופש. לא אשבץ שם כלום.'}), offs, addO); more.open = S.off.length > 0; drawOff();
+  const go = () => {
+    const off = S.off.filter(p => p.from || p.to); if(!S.week.some(h => h > 0)) return say(er, 'צריך לפחות חצי שעה באחד הימים.');
+    if(off.some(p => dnum(p.from) === null || dnum(p.to) === null)){ more.open = true; return say(er, 'בימים בלי לימודים צריך גם תאריך התחלה וגם סיום.'); } if(off.some(p => p.to < p.from)){ more.open = true; return say(er, 'יש תקופה שמסתיימת לפני שהיא מתחילה.'); }
+    S.off = off; try{ S = make(S, now()); }catch(e){ console.error(e); return say(er, 'משהו בתאריכים לא הסתדר. כדאי לבדוק אותם שוב.'); }
+    save(); snap = null; plan(true);
+  };
+  all(); show('form', .7, el('p', {className:'crumb'}, btn('חזרה', 'link', courses), el('span')), el('h2', {textContent:'כמה זמן יש לכם?'}), el('p', {className:'need'}, total, warn), pre, days, live, more, el('div', {className:'acts stick'}, er, btn('לבנות לי תוכנית', 'btn', go))); test(); draft();
+}
+
+// 3. התוכנית
+const keep = (box, fn) => { const k = box.contains(document.activeElement) && document.activeElement.dataset.k; fn(); if(k){ const n = [...box.querySelectorAll('[data-k]')].find(x => x.dataset.k === k && !x.disabled) || box.querySelector('[tabindex="-1"]'); n?.focus({preventScroll:true}); } };
+function sparks(node){ if(UI.calm) return; const r = node.getBoundingClientRect(); for(let i = 0; i < 14; i++){ const s = aria(el('span', {className:'spark', style:`left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px;background:${['#FFC21A', '#1493EE', '#0FA862', '#FA4267'][i % 4]}`}), {'aria-hidden':'true'}), a = i / 14 * Math.PI * 2, d = 50 + Math.random() * 60; document.body.append(s); s.animate([{transform:'none', opacity:1}, {transform:`translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) rotate(260deg) scale(.4)`, opacity:0}], {duration:750, easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish = () => s.remove(); } }
+const rail = (label, k) => { const i = el('i'), r = aria(el('div', {className:'rail'}, i), {role:'progressbar', 'aria-label':label, 'aria-valuemin':0, 'aria-valuemax':100}); if(k) css(r, '--k', k); return [r, p => { p = Math.max(0, Math.min(1, p || 0)); css(i, '--p', p); r.setAttribute('aria-valuenow', Math.round(p * 100)); }]; };
+function plan(fresh){
+  noDraft();
+  const h = el('h2'), notes = el('div'), wk = el('div'), by = el('div'), acts = el('div', {className:'acts stick bar'}), [rl, setRail] = rail('כמה מהתוכנית כבר מאחוריכם'), did = el('span');
+  let at = null, bar = null; const toTab = i => { bar.children[i].click(); bar.children[i].focus(); };
+  const again = () => { S = make(S, now()); save(); at = null; draw(); };
+  function head(){
+    const F = facts(S, now()), t = now(), over = !F.left && !F.miss.length;
+    h.textContent = over ? (F.did ? 'סיימתם הכול!' : 'אין כרגע מה לתכנן') : !F.left ? 'חסר זמן בלו״ז' : F.end < t ? 'בואו נסדר את זה מחדש': F.miss.length ? 'יש תוכנית, אבל חסר זמן' : `${F.did ? 'עוד' : 'יש תוכנית!'} ${hrs(F.left)}, עד ${short(F.end)}`;
+    setRail(F.all ? F.did / F.all : 0); did.textContent = `${n1(F.did)} מתוך ${n1(F.all)} שעות` + (F.lack ? `, ${F.did ? 'עוד ' : ''}${n1(F.left)}${F.did ? '' : ' מהן'} ${F.left === 1 ? 'משובצת' : 'משובצות'}` : '');
+    notes.replaceChildren(...[
+      F.late.length && el('div', {className:'msg'}, el('b', {textContent:'לא הספקתם הכול? לא נורא.'}), ` ${F.late.length === 1 ? 'מפגש אחד נשאר' : F.late.length + ' מפגשים נשארו'} מאחור. אסדר מהיום, ומה שסיימתם נשאר.`, el('div', {className:'acts'}, btn('לסדר מחדש', 'cp', () => { again(); mili(...(facts(S, now()).miss.length ? ['think', 'סידרתי מהיום, אבל עדיין צפוף.'] : ['party', 'סידרתי מהיום. ממשיכים.'])); h.tabIndex = -1; h.focus({preventScroll:true}); }))),
+      F.miss.length && !F.late.length && el('div', {className:'msg stop'}, 'השעות שיש לא מספיקות. מה שלא נכנס: ', [...F.miss].sort((a, b) => b.miss - a.miss).slice(0, 3).map((x, i) => [i ? ', ' : '', bdi(x.c.name), ` (${hrs(x.miss)})`]), F.miss.length === 4 ? ' ועוד קורס אחד' : F.miss.length > 4 && ` ועוד ${F.miss.length - 3} קורסים`, '.', el('div', {className:'acts'}, btn('להוסיף שעות', 'cp', () => { edit(); time(); }), btn('לקצר קורס', 'cp', () => toTab(1)), el('a', {className:'link', href:'../semester/', textContent:'לבדוק זכויות במבחנים'}))),
+      F.past.length && el('p', {className:'msg'}, `${F.past.length === 1 ? 'המבחן הזה כבר היה, או שהוא היום' : 'המבחנים האלה כבר היו, או שהם היום'}, ולכן לא שיבצתי ${F.past.length === 1 ? 'לו' : 'להם'} זמן: `, F.past.map((x, i) => [i ? ', ' : '', bdi(x.c.name), ` (${short(x.c.exam)})`]), '.'),
+      !saved && el('p', {className:'msg stop', textContent:'הדפדפן חוסם שמירה, אז התוכנית תיעלם כשתסגרו. כדאי לשמור אותה ביומן.'})].filter(Boolean)); return F;
+  }
+  function week(){
+    const t = now(), n = dnum(t), open = S.blocks.filter(b => !b.done && b.date >= t).map(b => dnum(b.date)).sort((a, b) => a - b);
+    if(at === null) at = n + (open.length ? Math.floor((open[0] - n) / 7) * 7 : 0);
+    const ds = [n, ...S.blocks.map(b => dnum(b.date)), ...S.courses.filter(c => c.exam).map(c => dnum(c.exam))], lo = Math.min(...ds), hi = Math.max(...ds), W = Array.from({length:7}, (_, i) => Study.iso(at + i)), big = Math.max(120, ...W.map(d => S.blocks.filter(b => b.date === d).reduce((a, b) => a + b.min, 0)));
+    const title = aria(el('b', {tabIndex:-1, }, at === n ? [el('span', {className:'wide', textContent:`הימים הקרובים · ${short(W[0])} עד ${short(W[6])}`}), el('span', {className:'nar', textContent:'השבוע הקרוב'})] : `${short(W[0])} עד ${short(W[6])}`), {'aria-live':'polite'}), mv = (x, txt, k) => { const b = btn(txt, 'ghost', () => { at += x; keep(wk, week); }, k); b.disabled = x < 0 ? at <= lo : at + 6 >= hi; return b; };
+    const at0 = d => ({d, bs:S.blocks.filter(b => b.date === d), ex:S.courses.filter(c => c.exam === d), off:S.off.some(p => d >= p.from && d <= p.to)}), rows = [];
+    // כמה ימים רצופים בלי לימודים הם שורה אחת
+    for(const x of W.map(at0)){ const p = rows.at(-1), rest = x.off && !x.bs.length && !x.ex.length; if(rest && p && p.rest) p.to = x.d; else rows.push({...x, rest, to:x.d}); }
+    wk.replaceChildren(el('div', {className:'wk'}, mv(-7, 'הקודם', 'prev'), title, mv(7, 'הבא', 'next')), ...rows.map(({d, bs, ex, rest, to}) => {
+      const sum = bs.reduce((a, b) => a + b.min, 0), name = DN[Study.dow(dnum(d))];
+      return el('div', {className:'dr' + (d === t ? ' now' : '')}, el('p', {className:'dn'}, d === t ? 'היום' : name, el('small', {textContent:to > d ? `${short(d)} עד ${short(to)}` : d === t ? `${name} ${short(d)}` : short(d)})), el('div', {className:'bl'}, ex.map(c => el('span', {className:'exam'}, 'מבחן: ', bdi(c.name))), bs.map(block), bs.length > 0 && sum < big && css(el('span', {className:'gap'}), 'flex', `${big - sum} 1 0px`), !bs.length && !ex.length && el('span', {className:'free', textContent:rest ? 'בלי לימודים' : d < t ? '' : 'פנוי'})));
+    }), el('p', {className:'help', textContent:'סיימתם מפגש? לוחצים עליו. לחיצה נוספת מבטלת. התוכנית נשמרת רק בדפדפן הזה, במכשיר הזה.'}));
+  }
+  function block(b){
+    const n = aria(el('button', {type:'button', className:'blk' + (b.what.length > 32 ? ' long' : '')}, el('b', {}, bdi(b.name)), el('small', {textContent:`${hrs(b.min / 60)} · ${b.what}`}), el('span', {className:'sr', textContent:', סיימתי'})), {'aria-pressed':String(b.done)}); css(css(n, '--k', colOf(b.id)), 'flex', `${b.min} 1 0px`);
+    n.onclick = () => {
+      b.done = !b.done; save(); n.setAttribute('aria-pressed', String(b.done)); n.classList.remove('hop'); const F = head(); byCourse(); if(!b.done){ mili('form', 'ביטלתי את הסימון.'); return; }
+      void n.offsetWidth; n.classList.add('hop'); sparks(n); const t = now(), mine = S.blocks.filter(x => x.date === t);
+      if(!F.left && !F.miss.length){ UI.confetti(); mili('party', 'סיימתם הכול! איזה תותחים.'); } else if(b.date === t && mine.every(x => x.done)) mili('party', 'זהו להיום. לכו לנוח.'); else mili('party', ['יפה! עוד אחד מאחור.', 'ככה עושים את זה.', 'מתקדמים יפה.'][S.blocks.filter(x => x.done).length % 3]);
+    }; return n;
+  }
+  function byCourse(){ keep(by, () => {
+    const t = now(); by.replaceChildren(el('p', {className:'help', style:'margin:0', textContent:'השעות הן הערכה שלנו. אתם מכירים את הקורס יותר טוב, אז אפשר לשנות.'}), ...facts(S, t).cs.map(({c, total, catchUp, did, past}) => {
+      const k = colOf(c.id), [r, set] = rail(`ההתקדמות ב${c.name}`, k), left = c.exam ? dnum(c.exam) - dnum(t) : 0, min = Math.max(.5, did); set(did / total);
+      const ch = x => { c.hours = Math.max(min, Math.min(500, total + x)); again(); mili('think', `${wrap(c.name)}: ${hrs(c.hours)}. סידרתי מחדש.`); }, pm = x => { const b = aria(btn(x > 0 ? '+' : '−', 'pm', () => ch(x), c.id + x), {'aria-label':`${c.name}, ${x > 0 ? 'עוד שעה' : 'פחות שעה'}`}); b.disabled = x < 0 ? total <= min : total >= 500; return b; };
+      return css(el('div', {className:'cc'}, el('div', {}, el('h3', {}, el('i'), bdi(c.name)), el('p', {textContent:!c.exam ? 'בלי תאריך מבחן' : past ? (left ? `המבחן היה ב-${short(c.exam)}` : 'המבחן היום') : `מבחן ב-${short(c.exam)}, ${left === 1 ? 'מחר' : `בעוד ${left} ימים`}`}), el('p', {textContent:[catchUp && `${hrs(catchUp)} להשלמת שיעורים`, total > catchUp && `${hrs(total - catchUp)} לתרגול וחזרה`].filter(Boolean).join(', ')}), r, el('p', {textContent:`${n1(did)} מתוך ${n1(total)} שעות מאחוריכם`})),
+        !past && el('div', {}, el('p', {className:'lab', textContent:'סך השעות לקורס'}), el('div', {className:'stp'}, pm(1), el('output', {textContent:n1(total)}), pm(-1)), c.hours !== undefined && btn('חזרה להערכה של מילי', 'link', () => { delete c.hours; again(); }, c.id + 'r'))), '--k', k);
+    }));
+  }); }
+  const draw = () => { head(); week(); byCourse(); };
+  function calendar(){
+    const t = now(), ev = [...S.blocks.filter(b => !b.done && b.date >= t).map(b => ({id:'study-' + b.key, date:b.date, title:`${b.name}, ${hrs(b.min / 60)}`, note:b.what})), ...S.courses.filter(c => c.exam && c.exam >= t).map(c => ({id:examId(c), date:c.exam, title:'מבחן: ' + c.name}))];
+    if(!ev.length){ mili('think', 'אין כרגע מה לשמור ביומן.'); return; } const u = URL.createObjectURL(new Blob([Agenda.ics(ev)], {type:'text/calendar'})); el('a', {href:u, download:'magia-li-study.ics'}).click(); setTimeout(() => URL.revokeObjectURL(u), 5000); mili('cal', 'הקובץ מוכן. פותחים אותו, והכול ביומן.');
+  }
+  const exams = S.courses.filter(c => c.exam && c.exam > now()).map(c => ({id:examId(c), title:'מבחן: ' + c.name, due:c.exam, fixed:true, href:'study/'}));
+  const tabs = UI.tabs([['לפי ימים', wk], ['לפי קורס', by], ['פרומפט למורה AI', prompt()]]); bar = tabs[0]; draw(); bar.addEventListener('click', () => { const ai = bar.children[2].getAttribute('aria-pressed') === 'true'; acts.hidden = notes.hidden = ai; }); const late = facts(S, now()).late.length;
+  show('plan', null, h, el('div', {className:'meter'}, rl, did), notes, tabs, acts); acts.append(...[saved && el('p', {className:'help', textContent:'המפגשים כבר מחכים במסך הלו״ז שלי.'}), exams.length ? UI.planBtn(exams, 'btn', 'להוסיף את המבחנים ללו״ז') : el('a', {className:'btn', href:'../plan/', textContent:'לפתוח את הלו״ז שלי'}), btn('לשמור ביומן', 'ghost', calendar), btn('לשנות פרטים', 'link', () => { edit(); courses(); }), btn('למחוק הכול', 'link', wipe)].filter(Boolean));
+  const F = facts(S, now()); if(late) mili('wave', 'לא נורא, קורה לכולם. נסדר מחדש?'); else if(F.miss.length) mili('think', 'צפוף. יש כמה דרכים לפתור.'); else if(fresh){ mili('party', 'יש תוכנית! שיעור אחרי שיעור.'); UI.confetti(); } else mili(F.left ? 'wave' : 'party', F.left ? 'טוב שחזרתם. ממשיכים?' : F.did ? 'הכול מאחוריכם. כל הכבוד!' : 'רוצים להוסיף קורס?');
+}
+// אותו מזהה בלו״ז שלי וביומן, כדי שמבחן לא יופיע פעמיים
+const examId = c => 'exam-' + c.name.replace(/[\uD800-\uDFFF]/g, '').replace(/\s+/g, '-');
+const edit = () => { snap = JSON.stringify(S); S = clean(snap); };
+const text = n => `אני רוצה להשלים שיעור שפספסתי בקורס "${wrap(n)}". אשמח לעזרה כמו ממורה פרטי סבלני.
+
+1. לפני הכול, לבקש ממני את חומר השיעור: סיכום, מצגת, תמלול או צילום של הלוח. לא להתחיל להסביר לפני ששלחתי. אם החומר חלקי, לומר לי מה חסר.
+2. לשאול אותי מה כבר מוכר לי בנושא, וכמה זמן יש לי עכשיו.
+3. לחלק את השיעור לחלקים קצרים, ולהסביר כל חלק בעברית פשוטה, עם דוגמה אחת.
+4. אחרי כל חלק, לשאול אותי שאלה אחת ולחכות לתשובה. אם טעיתי, להסביר אחרת ולנסות שוב לפני שממשיכים.
+5. בסוף, לתת לי חמש שאלות תרגול ברמה של מבחן, אחת אחת, ולבדוק את התשובות שלי.
+6. לסיים בסיכום של חצי עמוד: מה הכי חשוב לזכור, ומה כדאי לי לחזק.
+
+להסתמך על החומר ששלחתי. אם משהו לא מופיע בו, לציין שזה ידע כללי. אם אין לך תשובה בטוחה, לכתוב "אני לא יודע" ולא לנחש, ולהציע לי מה לשאול את המרצה.
+
+נתחיל: איזה חומר לשלוח לך?`;
+function prompt(){
+  const t = aria(el('textarea', {className:'prm', value:text(S.courses[0].name)}), {'aria-label':'הפרומפט, אפשר לערוך'}), s = el('select', {onchange:() => { t.value = text(S.courses[+s.value].name); cp.textContent = 'להעתיק'; }}, S.courses.map((c, i) => el('option', {value:i, textContent:wrap(c.name)})));
+  const cp = btn('להעתיק', 'btn', async () => { try{ await navigator.clipboard.writeText(t.value); cp.textContent = 'הועתק ✓'; mili('party', 'עכשיו מדביקים, ומצרפים את החומר.'); }catch{ t.focus(); t.select(); cp.textContent = 'סימנתי, אפשר להעתיק'; } });
+  return el('div', {}, el('p', {className:'help', style:'margin:0 0 12px', textContent:'מעתיקים ל-ChatGPT, ל-Claude או ל-Gemini, ומצרפים את חומר השיעור שלכם. גם AI טועה, אז כדאי להשוות לחומר.'}), el('div', {className:'prow'}, el('label', {className:'f'}, 'איזה קורס?', s), cp), t);
+}
+function wipe(){
+  mili('think', 'בטוחים? אין דרך לשחזר.'); show('wipe', null, el('h2', {textContent:'למחוק את תוכנית ההשלמה?'}), el('p', {className:'help', textContent:'הקורסים, השעות וכל מה שסימנתם יימחקו מהדפדפן הזה. מבחנים שהוספתם ללו״ז שלכם יישארו שם.'}),
+    el('div', {className:'acts'}, btn('כן, למחוק', 'btn', () => { try{ localStorage.removeItem(KEY); }catch{} S = blank(); snap = null; noDraft(); note = 'נמחק. אפשר להתחיל מחדש.'; courses(); }), btn('לא, להשאיר', 'ghost', () => plan())));
+}
+
+function boot(){
+  const old = read(), add = prefill(UI.take('magia-study-in'), now()); let d = null, at = 1; try{ const r = sessionStorage.getItem(DRAFT); d = clean(r, true); at = d && JSON.parse(r).step; }catch{}
+  if(old) S = old; if(d){ if(old && old.blocks.length) snap = JSON.stringify(old); d.blocks = old ? old.blocks.filter(b => d.courses.some(c => c.id === b.id)) : []; S = d; }
+  if(add.courses.length || add.off.length){
+    if(!d && old && old.blocks.length) edit(); const list = d || old ? S.courses.filter(c => c.name.trim() || c.exam) : []; let cut = 0;
+    for(const c of add.courses){ const same = list.find(x => x.name.trim() === c.name); if(same){ if(c.exam && same.exam !== c.exam) same.exam = c.exam; } else if(list.length < MAX) list.push(course(c)); else cut++; }
+    S.courses = list.length ? list : [course()]; if(add.service) S.off = S.off.filter(p => p.src !== 'semester'); /* ימי השירות המעודכנים מחליפים את הקודמים, ומה שהוקלד ביד נשאר */ for(const p of add.off) if(!S.off.some(x => x.from === p.from && x.to === p.to)) S.off.push(p);
+    note = cut ? `אפשר עד ${MAX} קורסים, אז לא הכול נכנס. כמה שיעורים פספסתם?` : add.off.length ? 'הבאתי את הקורסים ואת ימי המילואים. כמה שיעורים פספסתם?' : 'הבאתי את הקורסים. כמה שיעורים פספסתם בכל אחד?'; return courses();
+  }
+  if(d) return at === 2 && S.courses.every(c => c.name.trim()) ? time() : courses();
+  old && old.blocks.length ? plan() : courses();
+}
+boot();
+// הלו״ז שלי או לשונית אחרת עדכנו את התוכנית: מציגים את המצב הנוכחי
+const sync = () => { if(view !== 'plan') return; const v = read(); if(v && v.blocks.length){ S = v; plan(); } else if(saved){ S = blank(); courses(); } };
+addEventListener('storage', e => { if(e.key === KEY || e.key === null) sync(); }); addEventListener('pageshow', e => { if(e.persisted) sync(); });
+}
+</script>
+</body>
+</html>

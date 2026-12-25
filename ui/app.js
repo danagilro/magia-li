@@ -18,6 +18,7 @@
     { a: 'deals', icon: 'state', t: 'מהמדינה', say: 'זכויות שהמדינה נותנת, בלי האותיות הקטנות.', pose: 'peek', href: 'benefits/#state' },
     { a: 'deals', icon: 'desk', t: 'איך בודקים?', say: 'שני סוכנים בודקים כל הנחה לפני שהיא עולה.', pose: 'think', href: 'benefits/#live' },
     { a: 'study', icon: 'semester', t: 'להציל סמסטר', say: 'מבחן נפל על צו? בונים תוכנית.', pose: 'cal', href: 'semester/' },
+    { a: 'study', icon: 'study', t: 'תוכנית השלמה', say: 'פספסתם שיעורים? אני בונה לכם לו״ז.', pose: 'form', href: 'study/' },
     { a: 'study', icon: 'tuition', t: 'שכר לימוד', say: 'יש מענק שמחזיר חלק משכר הלימוד.', pose: 'party', href: 'submit/', set: ['magia-file', '{"topic":"tuition"}'] },
     { a: 'study', icon: 'tutoring', t: 'שיעור פרטי', say: 'השלמתם חומר עם מורה? יש על זה החזר.', pose: 'peek', href: 'submit/', set: ['magia-file', '{"topic":"students"}'] }];
   const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.flat(Infinity).filter(k => k != null && k !== false)); return n; };
@@ -46,7 +47,7 @@
   function enter(host) {
     host.classList.remove('enter'); void host.offsetWidth; host.classList.add('enter'); const s = host.closest('.slip'); if (s) s.scrollTop = 0;
     if (first) { first = false; return; } const h = host.querySelector('h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
-    if (s) { const r = s.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * .55) s.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }); }
+    if (s) { const r = s.getBoundingClientRect(); if (r.top < (parseFloat(getComputedStyle(s).scrollMarginTop) || 0) || r.top > innerHeight * .55) s.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }); }
   }
   const more = (t, ...k) => el('details', { className: 'big' }, el('summary', { textContent: t }), el('div', {}, k));
   // כמה חלקים ארוכים בלשוניות, במקום אחד מתחת לשני. parts: [שם, תוכן]
@@ -56,11 +57,21 @@
     bar.append(...parts.map((p, i) => el('button', { type: 'button', textContent: p[0], onclick: () => go(i) }))); go(0); return parts.length > 1 ? [bar, box] : [box];
   }
 
+  // "הלו״ז שלי": כל כלי יכול להוסיף אליו. נשמר רק בדפדפן הזה, ורק כשלוחצים. דורש calculator/agenda.js
+  const KEY = 'magia-plan', planGet = () => { try { const l = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(l) ? l.filter(x => x && x.id && x.title) : []; } catch { return []; } };
+  const planSet = l => { try { localStorage.setItem(KEY, JSON.stringify(l)); return true; } catch { return false; } };
+  const now = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jerusalem' });
+  function planBtn(items, cls = 'ghost', text = 'להוסיף ללו״ז שלי', added) {
+    const b = el('button', { type: 'button', className: cls, textContent: text }); let ok = false; b.setAttribute('aria-live', 'polite');
+    b.onclick = () => { if (ok) { location.href = up + 'plan/'; return; } const l0 = typeof items === 'function' ? items() : items; if (!l0 || !l0.length) return; const l = l0.map(x => ({ ...x, title: x.title.replace(/טיפול\s+(?:רגשי|נפשי|זוגי)(?:,?\s*(?:או\s+)?(?:רגשי|נפשי|זוגי))*/g, 'טיפול') })); /* בלי פירוט רפואי ברשימה שנשמרת */ ok = planSet(root.Agenda.place(planGet(), l, now())); b.textContent = ok ? 'נוסף ✓ לפתוח את הלו״ז' : 'השמירה חסומה בדפדפן הזה'; if (ok && added) added(); };
+    return b;
+  }
+
   function shell() {
     const b = document.body; if (!b.classList.contains('tool')) return;
     const area = b.dataset.area, ml = el('a', { className: 'ml', href: up, textContent: 'מגיע לי' });
     b.prepend(el('header', { className: 'bar0' }, el('a', { className: 'home', href: up }, pic('home'), 'הביתה'), ml,
-      el('nav', { className: 'areas' }, AREAS.map(a => { const l = el('a', { href: up + a.href, textContent: a.s }); if (a.id === area && b.dataset.nav !== 'none') l.setAttribute('aria-current', 'true'); return l; }))));
+      el('nav', { className: 'areas' }, AREAS.map(a => { const l = el('a', { href: up + a.href, textContent: a.s }); if (a.id === area && b.dataset.nav !== 'none') l.setAttribute('aria-current', 'true'); return l; }), (() => { const l = el('a', { href: up + 'plan/', textContent: 'הלו״ז שלי' }); if (area === 'me') l.setAttribute('aria-current', 'true'); return l; })())));
     b.querySelector('.areas').setAttribute('aria-label', 'תחומים');
     const foot = b.querySelector('footer .wrap'), intro = b.querySelector('.intro'); if (foot && intro) { const p = el('p'); p.append(...foot.childNodes); intro.append(el('details', { className: 'fine' }, el('summary', { textContent: 'מאיפה המידע, ומה נשמר?' }), p)); foot.closest('footer').remove(); }
     const pic0 = document.getElementById('pic'); if (pic0) new MutationObserver(() => { pic0.classList.remove('pop'); void pic0.offsetWidth; pic0.classList.add('pop'); }).observe(pic0, { attributes: true, attributeFilter: ['src'] });
@@ -70,6 +81,6 @@
     let d = null; const open = () => { if (!d) { d = el('dialog', { className: 'talk' }, el('button', { type: 'button', className: 'x', textContent: 'סגירה', onclick: () => d.close() }), el('iframe', { src: up + 'mvp/index.html', title: 'צ׳אט עם מילי' })); d.setAttribute('aria-label', 'צ׳אט עם מילי'); d.onclick = e => { if (e.target === d) d.close(); }; document.body.append(d); } d.showModal(); };
     const n = el('button', { type: 'button', className: 'buddy', onclick: open }, el('span', { textContent: 'לשאול אותי?' }), el('img', { src: up + 'mili/wave.webp', alt: '' })); n.setAttribute('aria-label', 'לפתוח צ׳אט עם מילי'); document.body.append(n);
   }
-  root.UI = { AREAS, TOOLS, el, icon, pic, put, take, count, confetti, progress, enter, more, tabs, up, calm, framed };
+  root.UI = { AREAS, TOOLS, el, icon, pic, put, take, count, confetti, progress, enter, more, tabs, up, calm, framed, planGet, planSet, planBtn, now };
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', shell) : shell();
 })(window);

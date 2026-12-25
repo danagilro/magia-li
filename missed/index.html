@@ -30,6 +30,7 @@
 <script src="../calculator/submit.js"></script>
 <script src="../data/missed-2026.js"></script>
 <script src="../calculator/missed.js"></script>
+<script src="../calculator/agenda.js"></script>
 <script src="../ui/app.js"></script>
 <script>
 {
@@ -83,6 +84,11 @@ function ask(k){
   show(crumb('עוד פרט אחד', back), el('h2', {textContent:x.t}), x.h && el('p', {className:'help', textContent:x.h}), x.num ? numForm([{k, l:'מספר ימים', max:Math.min(365, num(A).tz)}], 'המשך', () => { trail.push(k); next(); }, idk) : el('div', {className:'opts'}, (x.o || YN).map(([t, v]) => btn(t, 'pill', () => put(v))), idk));
 }
 const file = topic => { save(true); try{ sessionStorage.setItem('magia-file', JSON.stringify({topic})); }catch{} location.href = '../submit/'; };
+// ללו״ז: פריט אחד לכל נושא ותקופה, עם המועד המוקדם מביניהם. בלי סכומים, בלי תשובות ובלי סוג הטיפול
+function toPlan(list){
+  const by = {}; for(const x of list){ const id = `missed-${x.era}-${x.topic}`, t = x.topic === 'therapy' ? 'טיפול' : (SUBMIT_2026.topics.find(y => y.id === x.topic) || {}).t || x.title, war = x.era === 'war'; if(!by[id]) by[id] = {id, title:`להגיש בקשה: ${t} (${war ? '2023 עד 2025' : '2026'})`, due:war ? x.deadline : null, href:'submit/', topic:x.topic, note:war ? '' : 'ברוב הנושאים מגישים עד שנה מהאירוע.', ...(war ? {replaces:['war-claims']} : {})}; else if(war && x.deadline < by[id].due) by[id].due = x.deadline; }
+  return Object.values(by);
+}
 const card = r => el('div', {className:'found'}, el('h3', {textContent:r.title}), el('p', {className:'amt', textContent:r.sum}), r.verdict === 'maybe' && el('p', {className:'q', textContent:r.miss.length ? 'כדאי לברר: ' + r.miss.join(', ') + '.' : 'כדאי לבדוק את התנאים:'}), r.notes.map(x => el('small', {textContent:x})), r.deadline && r.deadline !== DB.war_deadline && el('small', {textContent:`להגיש עד ${S.day(r.deadline)}.`}), btn('להכין את הבקשה', 'cp', () => file(r.topic)), btn('אין לי מסמכים', 'link', () => { save(true); try{ sessionStorage.setItem('magia-find', ['maternity','idle','spouse_idle','abroad'].includes(r.topic) ? 'spouse_loss' : r.topic === 'babysitter_lion' ? 'babysitter' : r.topic); }catch{} location.href = '../find/'; }));
 function result(){
   save(true); const r = Missed.run(num(A), P, DB), war = r.good.filter(x => x.era === 'war' && x.deadline >= today), y26 = r.good.filter(x => x.era === 'y26'), n = war.length + y26.length, over = left < 0;
@@ -90,7 +96,7 @@ function result(){
   const later = r.more.map(m => ({...m, r:m.r.filter(x => x.era === 'y26' || x.deadline >= today)})).filter(m => m.r.length);
   show(crumb('התוצאות שלך', () => trail.length ? back() : pick(9)), el('h2', {textContent:n ? `${n === 1 ? 'מצאתי דבר אחד' : `מצאתי ${n} דברים`} שכדאי לבקש או לבדוק` : P.length ? 'לפי מה שסימנת, לא מצאתי מה לבקש' : 'הנה מה שאפשר לבקש לפי ימי השירות שלך'}),
     n && el('p', {className:'help', textContent:'אם כבר קיבלת החזר על אותו דבר, לא מגישים שוב. הסכומים הם תקרות, וההחזר לא גבוה ממה ששילמת.'}),
-    n && el('div', {className:'acts', style:'margin-top:16px'}, btn('להעתיק את הרשימה', 'ghost', async e => { const b = e.currentTarget, t = [...war.map(x => `${x.title}: ${x.sum}. להגיש עד ${S.day(x.deadline)}.`), ...y26.map(x => `${x.title} (2026): ${x.sum}. `)].join('\n'); let ok = true; try{ await navigator.clipboard.writeText(t); }catch{ ok = false; } b.textContent = ok ? 'הועתק' : 'לא הועתק'; setTimeout(() => { b.textContent = 'להעתיק את הרשימה'; }, 1800); }), war.length && !over && btn('תזכורת ליומן', 'link', () => remind(war))),
+    n && el('div', {className:'acts', style:'margin-top:16px'}, UI.planBtn(toPlan([...war, ...y26])), btn('להעתיק את הרשימה', 'ghost', async e => { const b = e.currentTarget, t = [...war.map(x => `${x.title}: ${x.sum}. להגיש עד ${S.day(x.deadline)}.`), ...y26.map(x => `${x.title} (2026): ${x.sum}. `)].join('\n'); let ok = true; try{ await navigator.clipboard.writeText(t); }catch{ ok = false; } b.textContent = ok ? 'הועתק' : 'לא הועתק'; setTimeout(() => { b.textContent = 'להעתיק את הרשימה'; }, 1800); }), war.length && !over && btn('תזכורת ליומן', 'link', () => remind(war))),
     UI.tabs([war.length && [`מ-2023 עד 2025 (${war.length})`, [!over && el('p', {className:'dead', textContent:`להגיש עד ${S.day(DB.war_deadline)}, אלא אם כתוב אחרת. ${days(left)}`}), el('div', {className:'cards', style:'margin-top:16px'}, war.map(card))]],
     y26.length && [`מ-2026 (${y26.length})`, [el('p', {className:'dead', textContent:'ברוב הנושאים מגישים עד שנה מהאירוע.'}), el('div', {className:'cards', style:'margin-top:16px'}, y26.map(card))]],
     

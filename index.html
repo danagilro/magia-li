@@ -19,7 +19,7 @@ body{background:#fff}
 .zone.l{align-items:flex-end}.zone.l ul{justify-content:flex-end}
 .zone ul{max-width:calc(100% - var(--disc)*.3)}
 .zone.b ul{max-width:calc(100% - var(--disc)*.42)}
-.zone.b{--ic:clamp(74px,14.6vh,150px)}[data-area=back]{--ic:clamp(58px,10.6vh,112px)}
+.zone.b{--ic:clamp(74px,14.6vh,150px)}[data-area=back]{--ic:clamp(58px,10.6vh,112px)}@media(min-width:901px){.zone[data-area=study]{--ic:clamp(56px,11.4vh,116px)}.zone[data-area=study] ul{max-width:calc(100% - var(--disc)*.2);column-gap:clamp(4px,.6vw,14px)}.zone[data-area=study] .t{min-width:var(--ic)}.zone[data-area=study] .t b{font-size:clamp(14px,2vh,18px);padding:.5em .65em}}
 .t{display:grid;justify-items:center;gap:4px;text-decoration:none;min-width:calc(var(--ic) + 10px)}
 .t i{display:block;animation:float 4.2s ease-in-out infinite;animation-delay:var(--d)}
 .t img{display:block;width:var(--ic);height:var(--ic);filter:drop-shadow(0 12px 9px #0003);transition:transform .4s var(--spring)}
@@ -34,7 +34,7 @@ body{background:#fff}
 .bub::after{content:"";position:absolute;bottom:-11px;left:50%;translate:-50%;border:12px solid #0000;border-top-color:var(--sun);border-bottom:0}
 .logo{position:absolute;z-index:6;top:0;left:50%;transform:translateX(-50%);background:#fff;border-radius:0 0 28px 28px;padding:8px 22px 12px;display:flex;align-items:center;gap:18px}
 .logo h1{font-size:clamp(28px,4.2vh,38px);line-height:1;color:#5423CF;font-weight:700}
-.logo a,.logo button{border:0;background:none;padding:10px 0;font-weight:600;font-size:15px;text-decoration:none}.logo a:hover,.logo button:hover{text-decoration:underline;text-underline-offset:4px}
+.logo a,.logo button{border:0;background:none;padding:10px 0;font-weight:600;font-size:15px;text-decoration:none}.logo .mine{background:var(--sun);border-radius:99px;padding:8px 16px;font:600 17px var(--h)}.logo a:hover,.logo button:hover{text-decoration:underline;text-underline-offset:4px}
 .ask{position:absolute;z-index:6;left:50%;bottom:20px;transform:translateX(-50%);width:min(680px,calc(100% - 60px));background:#fff;border-radius:30px;padding:9px;display:flex;gap:8px;box-shadow:0 0 0 10px #ffffff40,0 24px 40px -10px #0004}
 .ask input{flex:1;border:0;background:none;min-height:clamp(48px,7.4vh,60px);padding:0 20px;font:600 clamp(18px,2.7vh,23px) var(--h)}.ask input::placeholder{color:var(--mute);opacity:1}.ask input:focus{outline:0}.ask:focus-within{box-shadow:0 0 0 6px var(--sun),0 24px 40px -10px #0004}
 .ask .btn{min-height:0;padding:4px 26px;box-shadow:none;border-radius:22px}
@@ -47,7 +47,7 @@ body{background:#fff}
 .stage{height:auto;min-height:100dvh;display:flex;flex-direction:column;padding:8px;gap:8px;overflow:visible;--ic:74px;--disc:190px}
 [data-area=back]{--ic:64px}
 .logo,.disc,.bub,.ask{position:relative;inset:auto;transform:none;margin:0}
-.logo{order:0;justify-content:center;padding:6px 0}.bub{order:1;align-self:center}.disc{order:2;align-self:center;height:170px;margin-top:-4px}.ask{order:3;width:100%;box-shadow:inset 0 0 0 3px #DDD0FF;border-radius:26px;padding:6px}.ask input{min-height:52px;padding:0 12px}.ask .btn{min-height:52px;padding:6px 18px}
+.logo{order:0;justify-content:center;flex-wrap:wrap;gap:4px 14px;padding:6px 0}.logo h1{order:-1;flex-basis:100%;text-align:center}.bub{order:1;align-self:center}.disc{order:2;align-self:center;height:170px;margin-top:-4px}.ask{order:3;width:100%;box-shadow:inset 0 0 0 3px #DDD0FF;border-radius:26px;padding:6px}.ask input{min-height:52px;padding:0 12px}.ask .btn{min-height:52px;padding:6px 18px}
 .zone{order:4;border-radius:30px;padding:18px 14px;gap:12px}.zone.l{align-items:stretch}.zone h2{font-size:30px}
 .zone ul,.zone.b ul{max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 4px}.t{min-width:0}.t b{font-size:15px;padding:.5em .6em}
 .tour{position:fixed;top:auto;bottom:14px;z-index:30}
@@ -56,7 +56,7 @@ body{background:#fff}
 </head>
 <body data-area="money">
 <main class="stage" id="stage">
-<div class="logo"><button type="button" id="tourBtn">סיור קצר</button><h1>מגיע לי</h1><a href="about/">מי זו מילי?</a></div>
+<div class="logo"><button type="button" id="tourBtn">סיור קצר</button><h1>מגיע לי</h1><a href="about/">מי זו מילי?</a><a class="mine" href="plan/">הלו״ז שלי</a></div>
 <p class="bub" id="say" aria-live="polite">היי, אני מילי! מה צריך היום?</p>
 <button class="disc" id="disc" type="button" aria-label="מילי. לחצו עליי"><img id="pic" src="mili/wave.webp" alt="מילי, דסקית עם כומתה, מנופפת לשלום"></button>
 <form class="ask" id="ask" autocomplete="off"><label class="sr" for="q">לשאול את מילי</label><input id="q" maxlength="400" placeholder="מה קרה? ספרו למילי"><button class="btn">שאלה</button></form>
