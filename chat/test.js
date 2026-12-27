@@ -24,6 +24,11 @@ t('"כמה מגיע לי" אחרי נושא אחר, ומספר ימים בתוך
   assert.strictEqual(K.find('כמה מגיע לי על זה?', 'יש החזר על בייביסיטר?', docs)[0].id, 'refund-babysitter');
   assert.strictEqual(K.direct('כמה אני מקבל על 40 ימי מילואים?', K.find('כמה אני מקבל על 40 ימי מילואים?', null, docs), false).code, 'need_days');
 });
+t('"כמה מגיע לי" עם פרטים על מי ששואל: סכום כולל, ולא נושא', () => {
+  for (const q of ['כמה כסף מגיע לי אם עשיתי 45 ימי מילואים ואני לוחם?', 'כמה מגיע ללוחם שעשה 60 ימים?', 'אני סטודנט ועשיתי 50 ימי מילואים, כמה מגיע לי?', 'יש לי 2 ילדים ועשיתי 50 ימים, מה מגיע לי?', 'עשיתי 45 ימי מילואים, כמה כסף אני אמור לקבל?', 'כמה זה יוצא 45 ימי מילואים?', 'אילו זכויות יש לי?', 'כמה משלמים על מילואים?']) {
+    assert.strictEqual(K.direct(q, K.find(q, null, docs), false).code, 'need_days', q); assert.strictEqual(K.find(q, null, me)[0].id, 'mine', q); }
+  for (const [q, id] of Object.entries({ 'כמה מגיע לי על טיפול נפשי ללוחם?': 'refund-mental_war', 'כמה מגיע לי על בייביסיטר?': 'refund-babysitter', 'כמה מגיע לי על הילדים אם עשיתי 45 ימים?': 'family', 'מה מגיע לסטודנט?': 'tuition', 'מה מגיע לי אם ילדתי?': 'birth', 'הבוס לא משלם לי על המילואים': 'salary' })) assert.strictEqual(K.find(q, null, docs)[0].id, id, q);
+});
 t('בדיקת התשובה: מספר, קישור או מקור שלא נשלחו נדחים', () => {
   const f = K.find('איך מקבלים שובר נופש', null, me), ok = a => K.verify({ answer: a, used: ['vacation'] }, f);
   assert(ok('שובר נופש מגיע מ-45 ימים. לפי הפרטים שלך כ-3,055 ₪.').ok);

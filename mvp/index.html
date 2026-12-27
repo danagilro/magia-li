@@ -343,7 +343,7 @@ async function answer(q){
       out.innerHTML = '<p><b>אני כאן, וחשוב לי שתדבר/י עכשיו עם מישהו שיכול לעזור.</b></p><p>ער״ן, בכל שעה: <a href="tel:1201">1201</a><br>נט״ל, לנפגעי טראומה: <a href="tel:1800363363">1-800-363-363</a><br>בסכנה מיידית: <a href="tel:101">101</a></p>';
       pose('peek', 'לא לבד');
     } else if(r.code==='need_days'){
-      out.innerHTML = '<p>כדי לחשב סכום אני צריכה את ימי המילואים שלך ב-2026.</p>'; pose('form', 'כמה ימים היו לך?');
+      out.innerHTML = '<p>כדי לחשב סכום מדויק אני צריכה את תאריכי המילואים שלך ב-2026.</p>'; pose('form', 'כמה ימים היו לך?');
       next.push(['להזין תאריכים', manual, true], ['להעלות טופס 3010', ()=>$('file').click()]);
     } else if(r.code==='unknown'){
       out.innerHTML = '<p>אין לי על זה תשובה שנבדקה, ואני לא רוצה לנחש.</p><p>אפשר לברר ב<a href="https://www.miluim.idf.il/" target="_blank" rel="noopener">אתר המילואים</a> או במוקד <a href="tel:1111">1111</a>, שלוחה 4. אפשר גם לנסח לי את השאלה אחרת.</p>'; pose('peek', 'לא מנחשת');
