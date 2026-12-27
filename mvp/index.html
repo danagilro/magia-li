@@ -317,6 +317,10 @@ const src = d => `<a href="${esc(d.source)}" target="_blank" rel="noopener">למ
 const card = d => `<div class="it"><h4>${esc(d.title)}</h4>${d.mine?`<p><b>${esc(d.mine)}</b></p>`:''}${lines(d.text).map(x=>`<p>${esc(x)}</p>`).join('')}<div class="row">${src(d)}</div></div>`;
 // מה שאושר או הוסתר במוקד, כדי שגם מילי תדע
 const desk = DeskSync.load().then(d => { if(d) window.BENEFITS_DB = DeskSync.merge(window.BENEFITS_DB, d); });
+// מהתשובה ישר לבקשה: כל עובדה על החזר או מענק מובילה לנושא שלה ב"מילי מגישה איתי", עד שני נושאים
+const TOPIC = {birth:'maternity', tuition:'tuition', 'refund-tutoring':'students', 'refund-mental':'therapy', 'refund-mental_war':'therapy', 'refund-emotional':'therapy', 'refund-couple':'therapy', 'refund-combined':'therapy'};
+const topicsOf = used => [...new Set(used.map(d=>TOPIC[d.id] || d.id.replace(/^refund-/, '')))].map(id=>SUBMIT_2026.topics.find(t=>t.id===id)).filter(t=>t && t.id!=='other').slice(0, 2);
+function prepare(topic){ try{ sessionStorage.setItem('magia-file', JSON.stringify({topic})); }catch{} submit(); }
 async function answer(q){
   if(busy) return; busy = true;
   log.querySelectorAll('.chips').forEach(c=>c.remove()); pose('think', 'בודקת במקורות…');
@@ -347,7 +351,9 @@ async function answer(q){
       out.innerHTML = r.answer ? `<p>${esc(r.answer)}</p><div class="items">${used.map(d=>`<div class="it"><h4>${esc(d.title)}</h4><div class="row">${src(d)}</div></div>`).join('')}</div>`
         : `<p>זה מה שכתוב במקורות:</p><div class="items">${card(a)}</div>${more.map(d=>`<details class="more"><summary>${esc(d.title)}</summary><div class="items">${card(d)}</div></details>`).join('')}`;
       pose('wave', 'עוד שאלה?');
-      if(used.some(d=>d.action==='receipts')) next.push(['לבדוק קבלה', receipts, true]);
+      const ready = topicsOf(r.answer ? used : used.slice(0, 1));
+      ready.forEach(t=>next.push([t.ext ? 'מילי, מה צריך להגיש?' : ready.length > 1 ? `מילי, תכיני לי בקשה: ${t.t}` : 'מילי, תכיני לי את הבקשה', ()=>prepare(t.id), true]));
+      if(used.some(d=>d.action==='receipts')) next.push(['לבדוק קבלה', receipts, !ready.length]);
       if(used.some(d=>d.action==='semester')) next.push(['לבנות לי תוכנית לסמסטר', semester, true], ['תוכנית השלמה ולו״ז', ()=>go('../study/index.html')]);
       if(used.some(d=>d.action==='missed'||d.id==='deadlines')) next.push(['מה פספסתי מאז 2023?', missed, true]);
       if(used.some(d=>d.action==='find')) next.push(['למצוא קבלות ישנות', ()=>{ go('../find/index.html'); }, true]);
