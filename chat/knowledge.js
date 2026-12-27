@@ -143,7 +143,7 @@
   function verify(out, found) {
     if (!out || typeof out !== 'object' || typeof out.answer !== 'string') return { ok: false, why: 'shape' };
     // "לא מצאתי בעובדות" הוא ניסוח פנימי. המשתמש לא מכיר את העובדות שנשלחו
-    const answer = out.answer.trim().replace(/(^|[\s,(])(?:ב|מה|מתוך ה)עובדות(?: שלי| שנשלחו| שקיבלתי)?(?=[\s,.:;)]|$)/g, '$1').replace(/ {2,}/g, ' ').replace(/ ([,.:;])/g, '$1').trim(), used = Array.isArray(out.used) ? [...new Set(out.used)] : [];
+    const answer = out.answer.trim().replace(/(^|[\s,(])(?:(?:לפי|על פי|על סמך) ה?|בהתאם ל)עובד(?:ות|ה)(?: (?:הזאת|הזו|האלה|האלו|שלי|שנשלחו|שקיבלתי|שברשותי|שיש לי))?(?! ש)(?=[\s,.:;)]|$),? ?/g, '$1').replace(/(^|[\s,(])(?:ב|מה|מתוך ה)עובדות(?: שלי| שנשלחו| שקיבלתי)?(?=[\s,.:;)]|$)/g, '$1').replace(/ {2,}/g, ' ').replace(/ ([,.:;])/g, '$1').trim(), used = Array.isArray(out.used) ? [...new Set(out.used)] : [];
     if (!answer || answer.length > 900) return { ok: false, why: 'length' };
     if (!used.length || !used.every(id => found.some(d => d.id === id))) return { ok: false, why: 'used' };
     if (/https?:|www\.|<|\]\(/i.test(answer)) return { ok: false, why: 'link' };

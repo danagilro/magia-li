@@ -49,6 +49,8 @@ function cleanProfile(p) {
   return days ? { days, tier: RULES.tiers.includes(p.tier) ? p.tier : null, combat: p.combat === true, student: p.student === true, prevTzav8Days: int(p.prevTzav8Days, 817),
     childrenAges: Array.isArray(p.childrenAges) ? p.childrenAges.filter(a => Number.isInteger(a) && a >= 0 && a < 100).slice(0, 15) : [] } : null;
 }
+// כמה זמן מחכים לתשובת הצ׳אט. הדף מחכה 3 שניות יותר (mvp/index.html)
+const CHAT_WAIT = 35000;
 async function runAgent(env, name, body, fetchImpl, ms) {
   const r = await fetchImpl(`https://${env.KOTAMA_SLUG}.kotama.run/api/v1/prod/agents/${encodeURIComponent(name)}/run`, {
     method: 'POST', signal: AbortSignal.timeout(ms), headers: { 'content-type': 'application/json', 'X-API-Key': env.KOTAMA_RUNTIME_KEY, 'X-Kotama-Auth': 'api_key' }, body: JSON.stringify(body) });
@@ -106,10 +108,10 @@ async function chat(bytes, env, fetchImpl, now, reply, fail, ip) {
   if (!/^[a-z0-9-]+$/.test(env.KOTAMA_SLUG || '') || !env.KOTAMA_RUNTIME_KEY || !env.KOTAMA_CHAT_AGENT) return plain('not_configured');
   try {
     const facts = found.map(d => ({ id: d.id, title: d.title, text: d.text, ...(d.mine ? { personal: d.mine } : {}), ...(d.unsure ? { note: 'דורש אימות מול אתר המילואים' } : {}) }));
-    const body = { user_prompt: JSON.stringify({ question, previous_question: prev, facts }), timeout: 20 }, t0 = Date.now();
-    let out = await runAgent(env, env.KOTAMA_CHAT_AGENT, body, fetchImpl, 25000);
+    const body = { user_prompt: JSON.stringify({ question, previous_question: prev, facts }), timeout: 30 }, t0 = Date.now();
+    let out = await runAgent(env, env.KOTAMA_CHAT_AGENT, body, fetchImpl, CHAT_WAIT);
     // לפעמים המודל מחזיר תשובה ריקה. מנסים פעם אחת נוספת, רק אם נשאר זמן
-    const left = 25000 - (Date.now() - t0);
+    const left = CHAT_WAIT - (Date.now() - t0);
     if (!out && left > 9000) out = await runAgent(env, env.KOTAMA_CHAT_AGENT, body, fetchImpl, left);
     const v = Knowledge.verify(out, found);
     if (!v.ok) console.warn('answer rejected', v.why);

@@ -334,7 +334,7 @@ async function answer(q){
     let r = MiliKnowledge.direct(clean, found, !!profile.days);
     if(API && r.code==='facts'){
       try{ const {days, tier, combat, student, childrenAges, prevTzav8Days} = profile;
-        const x = await (await fetch(API+'/chat', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({question:clean, prev:lastQ, profile:days?{days,tier,combat,student,childrenAges,prevTzav8Days}:null}), signal:AbortSignal.timeout(28000)})).json();
+        const x = await (await fetch(API+'/chat', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({question:clean, prev:lastQ, profile:days?{days,tier,combat,student,childrenAges,prevTzav8Days}:null}), signal:AbortSignal.timeout(38000)})).json();
         const v = x.ok && x.by==='kotama' && MiliKnowledge.verify(x, found); if(v && v.ok) r = {code:'facts', answer:v.answer, used:v.used};
       }catch(e){ console.warn('chat:', e && e.name); }
     } else await wait(350);
