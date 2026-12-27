@@ -23,4 +23,7 @@ t('שם שנכתב בטקסט החופשי מוסתר וחוזר', () => {
   const D = require('./draft.js'); assert.deepStrictEqual(D.names('שלום, שמי דני לדוגמה ואני סטודנט. קוראים לי דנה.'), ['דני לדוגמה', 'דנה']); assert.deepStrictEqual(D.names('שמי דני ואני גר בחיפה'), ['דני']); assert.deepStrictEqual(D.names('שילמתי בשם הילד, רשמי מאוד'), []);
   const o = { what: 'מכתב', facts: ['שמי דני לדוגמה, ושילמתי 50 ₪'], map: [['דני לדוגמה', '[השם המלא]']] }; assert(!D.prompt(o).includes('דני')); assert(D.review('אני [השם המלא], שילמתי 50 ₪', o).text.includes('דני לדוגמה'));
 });
+t('שמות נפוצים מוסתרים גם בלי "שמי", ומשפט רגיל לא', () => { const D = require('./draft.js');
+  assert.deepStrictEqual(D.names('אני דני לוי. המפקד יוסי כהן אישר, ואשתי דנה נשארה בבית'), ['דני לוי', 'יוסי כהן', 'דנה']); assert.deepStrictEqual(D.names('My name is Dan Levi and I served'), ['Dan Levi']);
+  assert.deepStrictEqual(D.names('שמי מופיע בקבלה. אשתי עבדה מהבית, הילדים היו בגן, שילמתי לשמרטפית כל יום'), []); });
 console.log(`\n${n} קבוצות בדיקה עברו`);

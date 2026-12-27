@@ -82,7 +82,9 @@
     const g = group(input, R), courses = input.courses.map(c => ({ name: c.name, credits: c.credits, exam: exam(c, g.group, input, R, g.runs, today), work: work(c, input, R, g.runs, today) }));
     const G = g.group, rights = ['הקלטות של כל השיעורים, או עזרה פעילה מצוות הקורס כשאין הקלטה', 'להמשיך לקורס הבא גם בלי שנבחנת בקורס הקדם בגלל השירות'];
     if (G >= 1) rights.push('2 נ״ז על 10 ימי מילואים ב-12 חודשים, אם היית בלימודים באותו זמן', 'דחיית מטלות שמועדן בשבוע שלפני מועד מיוחד');
-    if (count(g.runs, R.semesters[input.semester].from, R.semesters[input.semester].to) >= R.exam.period_total) rights.push('10 ימי מילואים לפחות בתוך תקופת הבחינות, גם לא ברצף: אפשר לבחור מועד מיוחד אחד נוסף');
+    // תקופת הבחינות לפי המועדים שהוזנו, מהראשון עד האחרון
+    const ds = input.courses.flatMap(c => [c.a, c.b, c.c]).filter(Boolean).sort();
+    if (ds.length && count(g.runs, ds[0], ds[ds.length - 1]) >= R.exam.period_total) rights.push('10 ימי מילואים לפחות בתוך תקופת הבחינות, גם לא ברצף: אפשר לבחור מועד מיוחד אחד נוסף');
     if (G >= 2) rights.push(`פטור של עד ${R.exempt[G]} נ״ז מקורסים שאינם חובה, ועד ${R.exempt.degree_max} בכל התואר (8 במשפטים)`, input.cs ? (G >= 3 ? 'הציון הגבוה מבין שני המועדים בכל הקורסים' : 'הציון הגבוה מבין שני המועדים בשני קורסים שבוחרים לפני תקופת הבחינות') : 'הערכה חלופית ב-3 בחינות לפחות, מתוך הקורסים שבית הספר פרסם', `המרת ציון ל״עובר״ בעד ${R.pass[G]} קורסים`, 'פחות מטלות, ושבוע נוסף בלי חובת נוכחות אחרי החזרה', 'ביטול קורס מאוחר בלי חיוב');
     if (G >= 2 && input.cs) rights.push('מועד שלישי בקורסי חובה. שימו לב: הציון השלישי קובע, גם אם הוא נמוך יותר');
     if (G >= 3) rights.push('תוספת זמן של 25% בבחינות', ...(input.cs ? [] : ['הציון הטוב מבין שני המועדים']), 'פטור מנוכחות עד סוף הסמסטר');
@@ -92,13 +94,20 @@
     return { ...g, courses, rights, convert: convert(input, G, R), study: study(courses, g.runs, today), deadlines: deadlines.sort((a, b) => a.date.localeCompare(b.date)), clashes: courses.reduce((n, c) => n + c.exam.dates.filter(d => d.blocked).length + (c.work && c.work.status !== 'ok' ? 1 : 0), 0) };
   }
   // לוח מבחנים מטקסט או מצילום: בכל שורה שם קורס ותאריכים
+  // מספר בלי "נ״ז": כשיש שניים, האחרון הוא הנ״ז. 1 או 2 צמוד לשם ("סטטיסטיקה 2") הוא חלק מהשם
+  function bareCredits(rest) {
+    const all = [...rest.matchAll(/(?:^|[\s|,\t])([1-9](?:\.5)?)(?=$|[\s|,\t])/g)], m = all[all.length - 1];
+    return !m || all.length === 1 && +m[1] <= 2 && /[א-תa-z] ?$/i.test(rest.slice(0, m.index + 1)) && !/[|,\t]/.test(m[0]) ? null : m;
+  }
   function parseSchedule(text) {
     const RE = /(?<!\d)(\d{1,2})[./-](\d{1,2})[./-](\d{4}|\d{2})(?!\d)/g, out = [];
     for (const raw of String(text || '').replace(/[\u200e\u200f\u202a-\u202e]/g, '').split('\n')) {
       const d = [...raw.matchAll(RE)].map(m => `${m[3].length === 2 ? '20' + m[3] : m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`).filter(x => num(x) !== null).sort().slice(0, 3); if (!d.length) continue;
-      const rest = raw.replace(RE, ' '), cr = rest.match(/(?:^|\s)(\d(?:\.5)?)\s*(?:נ["״']?ז|נק)/) || rest.match(/(?:^|[\s|,\t])([1-9](?:\.5)?)(?=$|[\s|,\t])/);
-      const name = rest.replace(/מועד\s*[אבג]['׳]?/g, ' ').replace(/\d{1,2}:\d{2}/g, ' ').replace(/נ["״']?ז|נק["׳']?/g, ' ').replace(cr ? cr[1] : /$^/, ' ').replace(/[|,;\t_]+/g, ' ').replace(/\s[-–]\s|\s{2,}/g, ' ').replace(/^[\s\-–:.]+|[\s\-–:.]+$/g, '').trim();
+      const rest = raw.replace(RE, ' '), cr = rest.match(/(?:^|\s)(\d(?:\.5)?)\s*(?:נ["״']?ז|נק)/) || bareCredits(rest);
+      const name = (cr ? rest.slice(0, cr.index) + ' ' + rest.slice(cr.index + cr[0].length) : rest).replace(/מועד\s*[אבג]['׳]?/g, ' ').replace(/\d{1,2}:\d{2}/g, ' ').replace(/נ["״']?ז|נק["׳']?/g, ' ').replace(/[|,;\t_]+/g, ' ').replace(/\s[-–]\s|\s{2,}/g, ' ').replace(/^[\s\-–:.]+|[\s\-–:.]+$/g, '').trim();
       if (name.replace(/[^א-תa-z]/gi, '').length < 2) continue;
+      // נשאר בשם שבר של תאריך: הקריאה של השורה השתבשה, ולכן לא סומכים על אף תאריך בה
+      if (/\d\/|\/\d/.test(name)) { const n = name.replace(/\S*(?:\d\/|\/\d)\S*/g, ' ').replace(/\s+/g, ' ').trim(); if (n.length > 1) out.push({ name: n.slice(0, 60), credits: null, bare: false, a: '', b: '', c: '', doubt: true }); continue; }
       out.push({ name: name.slice(0, 60), credits: cr ? +cr[1] : null, bare: !!cr && !/נ["״']?ז|נק/.test(cr[0]), a: d[0], b: d[1] || '', c: d[2] || '' });
     }
     // "סטטיסטיקה 1" ו"סטטיסטיקה 2": אם בלי המספר השמות זהים, המספר הוא חלק מהשם ולא נ״ז

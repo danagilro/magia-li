@@ -42,4 +42,11 @@ t('מועדים שכבר עברו: לא ממליצים עליהם, ומסמני�
 t('מטלה בשירות של 13 ימים: מזכירים גם את סעיף 12 הימים', () => { const w = d => P([run('2026-12-20', d)], [C('x', { due: '2026-12-22' })]).courses[0].work.text; assert(w(13).includes('12 ימים')); assert(!w(12).includes('12 ימים')); });
 t('סטטיסטיקה 1 וסטטיסטיקה 2 הם שני קורסים', () => { const r = S.parseSchedule('סטטיסטיקה 1 01/02/2027\nסטטיסטיקה 2 05/02/2027\nמימון 3 09/02/2027'); assert.deepStrictEqual(r.map(c => [c.name, c.credits]), [['סטטיסטיקה 1', null], ['סטטיסטיקה 2', null], ['מימון', 3]]); });
 t('קלט פגום נדחה', () => { assert.throws(() => P([{ from: '2027-02-30', to: '2027-03-01' }])); assert.throws(() => P([{ from: '2027-02-10', to: '2027-02-01' }])); assert.throws(() => P([])); });
+t('לוח עם מספר בשם ועמודת נ״ז, ושורה שנקראה משובש', () => {
+  const p = x => S.parseSchedule(x).map(c => [c.name, c.credits, c.a]);
+  assert.deepStrictEqual(p('סטטיסטיקה 1\t4\t01/02/2027\nסטטיסטיקה 2\t4\t08/02/2027'), [['סטטיסטיקה 1', 4, '2027-02-01'], ['סטטיסטיקה 2', 4, '2027-02-08']]);
+  assert.deepStrictEqual(p('סטטיסטיקה 2 08/02/2027'), [['סטטיסטיקה 2', null, '2027-02-08']]); assert.deepStrictEqual(p('סדנה\t2\t08/02/2027'), [['סדנה', 2, '2027-02-08']]);
+  const [c] = S.parseSchedule('סטטיסטיקה 2 /08/0272027 25/02/2027'); assert.deepStrictEqual([c.name, c.a, c.b, c.doubt], ['סטטיסטיקה 2', '', '', true]);
+});
+t('שני אירועים באותו שם מקבלים מזהים שונים ביומן', () => { const u = require('./agenda.js').ics([{ id: 'x', date: '2027-01-06', title: 'א' }, { id: 'x', date: '2027-02-01', title: 'א' }]).match(/UID:.*/g); assert.strictEqual(new Set(u).size, 2); });
 console.log(`\n${n} קבוצות בדיקה עברו`);

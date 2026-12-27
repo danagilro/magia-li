@@ -34,8 +34,10 @@
   const bytes = c => { const n = c.codePointAt(0); return n < 128 ? 1 : n < 2048 ? 2 : n < 65536 ? 3 : 4; };
   function fold(line) { let out = '', n = 0; for (const c of line) { const b = bytes(c); if (n + b > 75) { out += '\r\n '; n = 1; } out += c; n += b; } return out; }
   function ics(events, stamp) {
-    const d = s => s.replace(/-/g, ''), esc = s => String(s).replace(/[\\,;]/g, '\\$&').replace(/\r?\n/g, '\\n'), at = stamp || new Date().toISOString().replace(/[-:]|\.\d+/g, '');
-    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//magia-li//he', ...events.flatMap(e => ['BEGIN:VEVENT', `UID:${encodeURIComponent(e.id)}@magia-li`, `DTSTAMP:${at}`, `DTSTART;VALUE=DATE:${d(e.date)}`, `DTEND;VALUE=DATE:${d(add(e.date, 1))}`, `SUMMARY:${esc(e.title)}`, ...(e.note ? [`DESCRIPTION:${esc(e.note)}`] : []), 'END:VEVENT']), 'END:VCALENDAR'].map(l => fold(l) + '\r\n').join('');
+    const d = s => s.replace(/-/g, ''), esc = s => String(s).replace(/[\\,;]/g, '\\$&').replace(/\r?\n/g, '\\n'), at = stamp || new Date().toISOString().replace(/[-:]|\.\d+/g, ''), seen = new Map();
+    // שני אירועים שונים עם אותו מזהה היו מוחקים זה את זה ביומן
+    const uid = id => { const n = (seen.get(id) || 0) + 1; seen.set(id, n); return encodeURIComponent(id) + (n > 1 ? '-' + n : ''); };
+    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//magia-li//he', ...events.flatMap(e => ['BEGIN:VEVENT', `UID:${uid(e.id)}@magia-li`, `DTSTAMP:${at}`, `DTSTART;VALUE=DATE:${d(e.date)}`, `DTEND;VALUE=DATE:${d(add(e.date, 1))}`, `SUMMARY:${esc(e.title)}`, ...(e.note ? [`DESCRIPTION:${esc(e.note)}`] : []), 'END:VEVENT']), 'END:VCALENDAR'].map(l => fold(l) + '\r\n').join('');
   }
   const api = { merge, arrange, place, state, order, ics, add, num, iso };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Agenda = api;

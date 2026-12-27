@@ -156,7 +156,7 @@ function pick(){
   show(el('h2', {textContent:'על מה הבקשה?'}), el('div', {className:'tiles'}, DB.groups.map(([g, t]) => el('button', {type:'button', className:'tile', onclick:() => pickTopic(g, t)}, UI.pic(IC[g] || 'submit'), t))),
     el('p', {className:'why', style:'margin-top:22px'}, 'לא יודעים מה לבקש? ', el('a', {href:'../missed/', textContent:'מה פספסתי מאז 2023?'})));
 }
-function pickTopic(g, t){ mili('peek', 'ומה בדיוק?'); show(crumb('להגיש בקשה', pick), el('h2', {textContent:t}), el('div', {className:'opts'}, DB.topics.filter(x => x.g === g).map(x => btn(x.t, 'pill', () => prep(x))))); }
+function pickTopic(g, t){ mili('peek', 'ומה בדיוק?'); show(crumb('להגיש בקשה', pick), el('h2', {textContent:t}), el('div', {className:'opts'}, DB.topics.filter(x => x.g === g).map(x => btn(x.t, 'pill', () => { history.pushState(null, '', location.pathname); prep(x); })))); }
 const FIND = {babysitter_lion:'babysitter', spouse_idle:'spouse_loss', maternity:'spouse_loss', idle:'spouse_loss', abroad:'spouse_loss'};
 const lost = t => btn('חסר לי מסמך, איפה מחפשים?', 'link', () => { try{ sessionStorage.setItem('magia-find', FIND[t.id] || t.id); }catch{} location.href = '../find/'; });
 function prep(t){
@@ -208,11 +208,11 @@ function appealAsk(){
 }
 function appealOut(){
   const a = S.appeal({...A, reason:DB.appeal.reasons.find(r => r.t === A.why)?.k}, DB, today), t = DB.topics.find(x => x.id === a.topic), head = crumb('דחו לי את הבקשה', appealAsk);
-  const again = t ? btn('להכין בקשה חדשה', 'btn', () => { go('file', true); prep(t); }) : out('לפתוח את הטופס הרשמי', 'btn', DB.open), wa = out('לשאול בוואטסאפ של המוקד', 'link', DB.whatsapp);
+  const cls = a.route === 'docs' ? 'link' : 'btn', again = t ? btn('להכין בקשה חדשה', cls, () => { go('file', true); prep(t); }) : out('לפתוח את הטופס הרשמי', cls, DB.open), wa = out('לשאול בוואטסאפ של המוקד', 'link', DB.whatsapp);
   if(a.route === 'wait'){ mili(a.over ? 'mail' : 'cal', a.over ? 'הגיע הזמן לשאול.' : 'עוד קצת סבלנות.');
     return show(head, el('h2', {textContent:a.over ? 'עבר הזמן הרגיל. כדאי לשאול' : 'עוד לא עבר הזמן הרגיל'}), el('p', {className:'why', textContent:`זמן הטיפול הרגיל הוא ${DB.reply_days} ימי עסקים, כלומר בערך עד ${S.day(a.due)}. בנושאי שכר, במקרים חריגים ובערעורים זה יכול לקחת יותר.`}), el('div', {className:'acts'}, btn('הודעה מוכנה למוקד', 'btn', () => { L.status = {date:A.date, topic:A.subject}; go('letters', true); letter(DB.letters.find(l => l.id === 'status'), () => { go('appeal', true); appealOut(); }); }), !a.over && UI.planBtn([answerItem(a.topic || 's' + DB.appeal.subjects.indexOf(A.subject), t ? t.t : A.subject, A.date, a.due)]))); }
   if(a.route === 'docs'){ mili('wave', 'זו לא דחייה!');
-    return show(head, el('h2', {textContent:'לא מערערים. משלימים את המסמכים בבקשה המקורית'}), el('p', {className:'why', textContent:'נכנסים לאזור האישי באתר המילואים, פותחים את "סטטוס בקשות", בוחרים את הבקשה שמחכה להשלמת מסמכים ומצרפים שם. הקרן ממליצה על הדרך הזאת, כי כך הבקשה שומרת על המקום בתור. אם זה לא אפשרי, מגישים בקשה חדשה באותו נושא עם כל המסמכים.'}), t && t.docs.length ? [el('h3', {textContent:'מה מצרפים בנושא הזה'}), ul(t.docs)] : null, el('div', {className:'acts'}, out('לאזור האישי', 'btn', 'https://www.miluim.idf.il/auth'), again)); }
+    return show(head, el('h2', {textContent:'לא מערערים. משלימים את המסמכים בבקשה המקורית'}), el('p', {className:'why', textContent:'נכנסים לאזור האישי באתר המילואים, פותחים את "סטטוס בקשות", בוחרים את הבקשה שמחכה להשלמת מסמכים ומצרפים שם. הקרן ממליצה על הדרך הזאת, כי כך הבקשה שומרת על המקום בתור. רק אם אי אפשר להשלים שם, מגישים בקשה חדשה באותו נושא עם כל המסמכים.'}), t && t.docs.length ? [el('h3', {textContent:'מה מצרפים בנושא הזה'}), ul(t.docs)] : null, el('div', {className:'acts'}, out('לאזור האישי', 'btn', 'https://www.miluim.idf.il/auth'), again)); }
   if(a.route === 'therapy'){ mili('wave', 'יש דרך מהירה יותר.');
     return show(head, el('h2', {textContent:'כאן עדיף לפתוח בקשה חדשה'}), el('p', {className:'why', textContent:'בנושא טיפול רגשי, זוגי או משולב, הקרן עצמה ממליצה לא לערער אלא להגיש שוב, כי כך עונים מהר יותר. חשוב לתקן את מה שכתבו שחסר.'}), el('div', {className:'acts'}, out('לפתוח את טופס הטיפולים', 'btn', DB.therapy))); }
   if(a.route === 'late'){ mili('peek', 'המועד עבר, אבל יש מה לעשות.');
@@ -264,6 +264,8 @@ function freeOut(){
 const START = {file:pick, appeal:appealStart, letters};
 function go(m, quiet){ mode = m; for(const b of $('tabs').children) b.setAttribute('aria-pressed', String(b.dataset.m === m)); history.replaceState(null, '', m === 'file' ? location.pathname : '#' + m); if(!quiet) START[m](); }
 $('tabs').onclick = e => { const m = e.target.dataset.m; if(m) go(m); };
+// "אחורה" בטלפון חוזר לרשימת הנושאים, ולא יוצא מהכלי
+addEventListener('popstate', e => { if(location.hash) return; const t = e.state && DB.topics.find(x => x.id === e.state.topic); if(t){ go('file', true); prep(t); } else go('file'); });
 addEventListener('hashchange', () => { const h = location.hash.slice(1); if(START[h] && h !== mode) go(h); });
 // הגעה מבדיקת הקבלות: הנושא, הסכום והתאריך נשמרים בלשונית הזאת בלבד, ונמחקים אחרי הקריאה
 let from = null, lid = null; try{ lid = sessionStorage.getItem('magia-letter'); sessionStorage.removeItem('magia-letter'); }catch{}
