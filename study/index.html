@@ -7,7 +7,7 @@
 <title>תוכנית השלמה – מגיע לי</title>
 <meta name="description" content="פספסתם שיעורים בגלל מילואים? אומרים למילי מה פספסתם וכמה זמן יש, ומקבלים לו״ז השלמה עד המבחן.">
 <link rel="icon" href="../mili-avatar.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../ui/app.css">
 <style>
 .stick{position:sticky;bottom:-34px;z-index:3;background:#fff;margin:14px 0 -34px;padding:10px 0 34px}.stick .err{flex:1 0 100%;line-height:1.35}.crs input,.crs select,.offr input{scroll-margin:20px 0 170px}
@@ -33,11 +33,11 @@
 .meter{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:12px;font-weight:600;font-size:16px}.rail{height:16px;border-radius:var(--r);background:var(--t);overflow:hidden}.rail i{display:block;height:100%;width:calc(var(--p)*100%);border-radius:var(--r);background:var(--k,var(--v));transition:width .6s var(--ease)}
 .msg .acts{margin-top:10px;gap:10px 18px}.msg .cp{display:inline-flex;align-items:center;justify-content:center}.msg ul{margin-top:4px}
 .wk{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.wk b{font:700 19px var(--h);text-align:center}.wk .nar{display:none}.wk .ghost{flex:none;white-space:nowrap;min-height:46px;font-size:16px;padding:4px 16px;border-radius:var(--r)}.wk .ghost:disabled{opacity:.4;cursor:default}
-.dr{display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px;align-items:center;padding:3px 8px;border-radius:var(--r)}.dr.now{background:var(--t)}.dr .dn{font:700 17px/1.15 var(--h)}.dr .dn small{display:block;font:400 14px 'Heebo';color:var(--mute)}
+.dr{display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px;align-items:center;padding:3px 8px;border-radius:var(--r)}.dr.now{background:var(--t)}.dr .dn{font:700 17px/1.15 var(--h)}.dr .dn small{display:block;font:400 14px 'Rubik';color:var(--mute)}
 .bl{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch}.bl .free{color:var(--mute);font-size:15px;padding:5px 0}.bl .exam{background:var(--sun);border-radius:var(--r);padding:9px 14px;font-weight:600;font-size:16px}
 .blk{position:relative;min-width:124px;min-height:56px;border:0;border-inline-start:7px solid var(--k);border-radius:var(--r);background:color-mix(in srgb,var(--k) 15%,#fff);padding:6px 10px;padding-inline-end:38px;text-align:start;line-height:1.25;transition:transform .25s var(--spring),background-color .2s}.blk:hover{transform:none;background:color-mix(in srgb,var(--k) 25%,#fff)}
 .blk{max-width:100%;overflow-wrap:break-word}.blk.long{min-width:min(100%,240px)}.blk b{display:block;font:700 16px/1.2 var(--h)}.blk small{font-size:14px;display:block}
-.blk::after{content:"";position:absolute;top:8px;inset-inline-end:8px;width:24px;height:24px;border-radius:50%;border:2px solid var(--k);background:#fff;display:grid;place-items:center;font:700 14px/1 'Heebo';color:#fff}.blk[aria-pressed=true]::after{content:"✓";background:var(--k)}.blk[aria-pressed=true] b{text-decoration:line-through}.blk.hop{animation:hop .5s var(--spring)}
+.blk::after{content:"";position:absolute;top:8px;inset-inline-end:8px;width:24px;height:24px;border-radius:50%;border:2px solid var(--k);background:#fff;display:grid;place-items:center;font:700 14px/1 'Rubik';color:#fff}.blk[aria-pressed=true]::after{content:"✓";background:var(--k)}.blk[aria-pressed=true] b{text-decoration:line-through}.blk.hop{animation:hop .5s var(--spring)}
 @keyframes hop{40%{transform:none}}
 .gap{min-width:0;margin-inline-start:-6px}
 .spark{position:fixed;z-index:60;width:11px;height:11px;border-radius:var(--r);pointer-events:none}
@@ -191,7 +191,7 @@ function time(){
 
 // 3. התוכנית
 const keep = (box, fn) => { const k = box.contains(document.activeElement) && document.activeElement.dataset.k; fn(); if(k){ const n = [...box.querySelectorAll('[data-k]')].find(x => x.dataset.k === k && !x.disabled) || box.querySelector('[tabindex="-1"]'); n?.focus({preventScroll:true}); } };
-function sparks(node){ if(UI.calm) return; const r = node.getBoundingClientRect(); for(let i = 0; i < 14; i++){ const s = aria(el('span', {className:'spark', style:`left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px;background:${['#0B7A43', '#111', '#9BD3B3', '#0B7A43'][i % 4]}`}), {'aria-hidden':'true'}), a = i / 14 * Math.PI * 2, d = 50 + Math.random() * 60; document.body.append(s); s.animate([{transform:'none', opacity:1}, {transform:`translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) rotate(260deg) scale(.4)`, opacity:0}], {duration:750, easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish = () => s.remove(); } }
+function sparks(node){ if(UI.calm) return; const r = node.getBoundingClientRect(); for(let i = 0; i < 14; i++){ const s = aria(el('span', {className:'spark', style:`left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px;background:${['#5B2E91', '#24103F', '#CDB4F2', '#56632F'][i % 4]}`}), {'aria-hidden':'true'}), a = i / 14 * Math.PI * 2, d = 50 + Math.random() * 60; document.body.append(s); s.animate([{transform:'none', opacity:1}, {transform:`translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) rotate(260deg) scale(.4)`, opacity:0}], {duration:750, easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish = () => s.remove(); } }
 const rail = (label, k) => { const i = el('i'), r = aria(el('div', {className:'rail'}, i), {role:'progressbar', 'aria-label':label, 'aria-valuemin':0, 'aria-valuemax':100}); if(k) css(r, '--k', k); return [r, p => { p = Math.max(0, Math.min(1, p || 0)); css(i, '--p', p); r.setAttribute('aria-valuenow', Math.round(p * 100)); }]; };
 function plan(fresh){
   noDraft();

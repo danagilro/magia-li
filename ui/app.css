@@ -1,8 +1,8 @@
-/* מגיע לי: לבן, שחור וירוק אחד. קו עבה מתחיל כל חלק, בלי בועות ובלי צללים */
-:root{color-scheme:light;--ink:#111;--mute:#595959;--line:#ddd;--c:#0B7A43;--v:#0B7A43;--t:#F4F4F2;--t2:#E3E3DF;--sun:#DDF1E5;--red:#B3122F;--r:4px;--spring:cubic-bezier(.22,.8,.2,1);--ease:cubic-bezier(.22,.8,.2,1);--h:'Heebo',system-ui,sans-serif}
+/* מגיע לי: סגול מלא, קרם וירוק כומתה. השם הוא הכוכב: ג ו-ע נעלמות, נשארת "מילי" */
+:root{color-scheme:light;--field:#4D2091;--lilac:#CDB4F2;--cream:#F5EEDC;--olive:#56632F;--ink:#24103F;--mute:#5F5470;--line:#DDD2BD;--c:#5B2E91;--v:#5B2E91;--dk:#3D1A78;--t:#F6F0E3;--t2:#E9DFCB;--sun:#EBDFFB;--red:#B3122F;--r:14px;--spring:cubic-bezier(.3,1.4,.5,1);--ease:cubic-bezier(.22,.8,.2,1);--h:'Rubik',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{scrollbar-gutter:stable}
-body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.55 var(--h);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.55 var(--h);-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,p,ul,dl,dd,blockquote{margin:0}h1,h2,h3{font-family:var(--h);text-wrap:balance;letter-spacing:-.02em}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}img{max-width:100%}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
@@ -46,7 +46,7 @@ main .wrap{max-width:1240px;margin:0 auto;padding:36px 28px 80px;display:grid;gr
 
 /* כפתורים */
 .btn,.ghost{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border:2px solid var(--c);border-radius:var(--r);padding:8px 28px;font:700 18px/1.25 var(--h);text-decoration:none;text-align:center;transition:background-color .15s,color .15s,border-color .15s}
-.btn{background:var(--c);color:#fff}.btn:hover{background:#075C31;border-color:#075C31}.btn:active{background:var(--ink);border-color:var(--ink)}
+.btn{background:var(--c);color:#fff}.btn:hover{background:var(--dk);border-color:var(--dk)}.btn:active{background:var(--ink);border-color:var(--ink)}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .ghost{background:#fff;color:var(--ink);border-color:var(--ink)}.ghost:hover{background:var(--ink);color:#fff}
 .link{min-width:44px;min-height:44px;border:0;background:none;color:var(--c);padding:10px 0;font-weight:700;text-decoration:underline;text-underline-offset:5px;text-align:start}
@@ -88,14 +88,14 @@ textarea{padding:14px 16px;font:400 17px/1.6 var(--h);min-height:130px;resize:ve
 .slip .sum{margin-top:12px}
 .verdict{color:var(--c)}
 .dead{background:var(--ink);color:#fff;border-radius:var(--r);padding:12px 18px;margin-top:18px;font-weight:700;align-self:flex-start}
-.msg{border-radius:var(--r);padding:14px 18px;margin-top:12px;background:var(--t);line-height:1.5}.msg.stop{background:#FBE4E8;color:#8E0D2C;font-weight:500}.msg.ok{background:var(--sun);color:#07482A;font-weight:500}
+.msg{border-radius:var(--r);padding:14px 18px;margin-top:12px;background:var(--t);line-height:1.5}.msg.stop{background:#FBE4E8;color:#8E0D2C;font-weight:500}.msg.ok{background:var(--sun);color:#3D1A78;font-weight:500}
 .route{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:14px 0;border-bottom:1px solid var(--line)}.route span{grid-column:1/-1;font-size:16px;color:var(--mute)}
 .tabs{display:flex;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;margin-bottom:22px;flex:none}
 .tabs button{flex:1 1 0;min-height:48px;border:0;border-radius:0;background:#fff;font:700 17px/1.2 var(--h);padding:4px 10px;color:var(--ink);transition:background-color .15s}.tabs button+button{border-inline-start:2px solid var(--ink)}
 .tabs button:hover{background:var(--t2)}.tabs [aria-pressed=true]{background:var(--ink)!important;color:#fff}.tabs button:focus-visible{outline-offset:-5px;outline-color:var(--c)}
 details.big{border-top:1px solid var(--line)}details.big:last-of-type{border-bottom:1px solid var(--line)}details.big summary{cursor:pointer;font:700 19px/1.35 var(--h);padding:15px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}details.big summary::after{content:"+";font-size:26px;line-height:1;color:var(--c);transition:transform .2s}details.big[open] summary::after{transform:rotate(45deg)}details.big[open]{padding-bottom:18px}details.big summary::-webkit-details-marker{display:none}details.big summary:hover{color:var(--c)}
 .copyrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.copyrow div{display:grid}.copyrow small{color:var(--mute);font-size:15px}
-.cp{min-height:44px;border:2px solid var(--c);border-radius:var(--r);background:var(--c);color:#fff;font:700 16px/1.3 var(--h);padding:2px 18px;min-width:88px;text-decoration:none}.cp:hover{background:#075C31;border-color:#075C31}
+.cp{min-height:44px;border:2px solid var(--c);border-radius:var(--r);background:var(--c);color:#fff;font:700 16px/1.3 var(--h);padding:2px 18px;min-width:88px;text-decoration:none}.cp:hover{background:var(--dk);border-color:var(--dk)}
 .done{display:none}
 #paper{display:none}
 
@@ -124,5 +124,31 @@ main .wrap{display:flex;flex-direction:column;align-items:stretch;padding:20px 1
 .buddy{bottom:auto;top:4px;inset-inline:112px auto;width:48px}.buddy img{height:52px;margin:0}.buddy span{display:none}
 }
 @media(max-width:400px){.two,.c2{grid-template-columns:1fr}}
+/* ===== מילי בתוך השם ===== */
+.logo{display:inline-block;position:relative;white-space:nowrap;line-height:1;font-family:'Fredoka','Rubik',sans-serif;font-weight:700;letter-spacing:-.01em;color:var(--lilac)}
+.logo i{display:inline-block;font-style:normal;transition:transform .7s cubic-bezier(.3,1.3,.5,1),opacity .45s,filter .45s}.logo .sp{width:.3em}
+.logo img{position:absolute;left:0;bottom:-.06em;height:1.12em;max-width:none;opacity:0;pointer-events:none;transform:translateY(35%) scale(.5) rotate(-14deg);transition:transform .6s cubic-bezier(.3,1.5,.5,1),opacity .25s}
+.logo.hid .o{opacity:0;filter:blur(.09em);transform:scale(.7)}.logo.hid i:not(.o){transform:translateX(var(--dx,0))}.logo.hid img{opacity:1;transform:none}
+
+/* ראש העמוד על הסגול */
+.bar0{background:var(--field);color:var(--cream);border:0}.bar0 :focus-visible{outline-color:var(--cream)}
+.bar0 .ml .logo{font-size:36px}.bar0 .ml .logo img{height:1.5em;bottom:-.24em}
+.areas a:hover,.bar0 .tb:hover{color:var(--lilac)}.areas [aria-current]::after{background:var(--lilac);border-radius:6px 6px 0 0}
+.bar0 .mine{background:var(--cream);color:var(--field);border-radius:99px}.bar0 .mine:hover,.bar0 .mine[aria-current]{background:var(--lilac);color:var(--ink)}
+
+/* כפתורים עגולים, כרטיס לבן על קרם */
+.btn,.ghost,.cp,button.x{border-radius:99px}.btn:active{background:var(--ink)}
+.slip{background:#fff;border:0;border-radius:30px;padding:30px 34px 34px}
+.prog{height:8px;margin:0 0 22px;border-radius:9px}.prog i{border-radius:9px}
+.tile.over{border-radius:var(--r)}
+dialog.talk{border:0;border-radius:28px;box-shadow:0 24px 70px #24103f66}.buddy span{background:var(--field);border-radius:12px}
+@media(min-width:901px){
+main .wrap{gap:28px;padding-top:28px}
+.intro{background:var(--field);color:var(--cream);border-radius:30px;padding:34px 30px 0;min-height:calc(100vh - 230px);overflow:hidden}
+.intro .lead,.intro .fine{color:#E4D7F7}.intro .mili{border:0;margin-top:auto;padding-top:20px;flex-direction:column-reverse;align-items:center;gap:14px}.intro .say{position:relative;align-self:stretch;background:var(--lilac);color:var(--ink);border-radius:20px;padding:13px 18px;text-align:center}.intro .say:empty{display:none}.intro .say::after{content:"";position:absolute;top:100%;left:50%;border:9px solid transparent;border-top-color:var(--lilac);border-bottom:0;margin-left:-9px}.intro .mili img{height:clamp(170px,32vh,270px);margin-bottom:-4px}
+.intro .soon{background:#6A3DB0;color:#fff}.intro .fine{margin:0 -30px;padding:4px 30px 8px;background:var(--dk);align-self:stretch;max-width:none}.intro a{color:var(--lilac)}.intro .btn,.intro .ghost{border-color:var(--lilac)}
+.intro :focus-visible{outline-color:var(--cream)}
+}
+@media(max-width:900px){.mili{border:0}.bar0 .ml .logo{font-size:29px}.tool .bar0 .ml .logo img{display:none}.slip{border-radius:22px;padding:20px 16px 34px;margin-top:10px}.prog{margin-top:0}.buddy{inset-inline:124px auto}}
 @media print{body>*:not(#paper){display:none!important}#paper{display:block!important;color:#000;white-space:pre-wrap;padding:2cm;font-size:14pt;line-height:1.8}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

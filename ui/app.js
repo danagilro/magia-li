@@ -33,7 +33,7 @@
   }
   function confetti() {
     if (calm) return; const c = el('canvas', { className: 'conf' }); c.setAttribute('aria-hidden', 'true'); document.body.append(c); const W = c.width = innerWidth, H = c.height = innerHeight, g = c.getContext('2d');
-    const col = ['#0B7A43', '#111', '#0B7A43', '#9BD3B3', '#111', '#0B7A43'], P = Array.from({ length: 150 }, (_, i) => ({ x: i % 2 ? W : 0, y: H * .75, vx: (i % 2 ? -1 : 1) * (4 + Math.random() * 15) * W / 1300, vy: -(9 + Math.random() * 16), r: Math.random() * 6, w: 7 + Math.random() * 9, c: col[i % 6] }));
+    const col = ['#5B2E91', '#CDB4F2', '#56632F', '#F5EEDC', '#24103F', '#8A5BD1'], P = Array.from({ length: 150 }, (_, i) => ({ x: i % 2 ? W : 0, y: H * .75, vx: (i % 2 ? -1 : 1) * (4 + Math.random() * 15) * W / 1300, vy: -(9 + Math.random() * 16), r: Math.random() * 6, w: 7 + Math.random() * 9, c: col[i % 6] }));
     const t0 = performance.now(); (function f(t) { g.clearRect(0, 0, W, H); for (const p of P) { p.x += p.vx; p.vx *= .985; p.y += p.vy; p.vy += .42; p.r += .16; g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-p.w / 2, -p.w / 4, p.w, p.w / 2 * Math.abs(Math.cos(p.r)) + 2); g.restore(); } t - t0 < 3200 ? requestAnimationFrame(f) : c.remove(); })(t0);
   }
   // פס התקדמות בראש הכרטיס. at בין 0 ל-1, או null להסתרה
@@ -67,11 +67,21 @@
     return b;
   }
 
+  // השם: ג ו-ע נעלמות, שאר האותיות נצמדות ל"מילי" והיא קופצת משמאל. every: כל כמה זמן, או 0 לפעם אחת ובמעבר עכבר
+  function logo(every) {
+    const L = el('span', { className: 'logo' }, [...'מגיע לי'].map((c, i) => c === ' ' ? el('i', { className: 'sp' }) : el('i', { className: i === 1 || i === 3 ? 'o' : '', textContent: c })), el('img', { src: up + 'mili/wave.webp', alt: '' }));
+    L.setAttribute('role', 'img'); L.setAttribute('aria-label', 'מגיע לי');
+    const fit = () => { let gone = 0; L.querySelectorAll('i').forEach(i => { if (i.matches('.o,.sp')) gone += i.offsetWidth; else i.style.setProperty('--dx', gone + 'px'); }); };
+    let t = 0; const show = on => { clearTimeout(t); fit(); L.classList.toggle('hid', on); if (on || every) t = setTimeout(() => show(!on), on ? 2200 : every); };
+    if (!calm) { t = setTimeout(() => show(true), 1400); if (!every) L.onmouseenter = () => show(true); }
+    addEventListener('resize', fit); return L;
+  }
+
   // ראש העמוד, זהה בכל האתר. extra: כפתור נוסף בדף הבית
   function header(area, extra) {
     const cur = (l, on) => { if (on) l.setAttribute('aria-current', 'true'); return l; };
     const nav = el('nav', { className: 'areas' }, AREAS.map(a => cur(el('a', { href: up + a.href, textContent: a.s }), a.id === area))); nav.setAttribute('aria-label', 'תחומים');
-    return el('header', { className: 'bar0' }, el('div', {}, el('a', { className: 'ml', href: up || './', textContent: 'מגיע לי' }), nav, extra, el('a', { className: 'all', href: up + '#tools', textContent: 'כל הכלים' }), cur(el('a', { className: 'mine', href: up + 'plan/', textContent: 'הלו״ז שלי' }), area === 'me')));
+    return el('header', { className: 'bar0' + (up ? '' : ' home') }, el('div', {}, up && el('a', { className: 'ml', href: up }, logo(0)), nav, extra, el('a', { className: 'all', href: up + '#tools', textContent: 'כל הכלים' }), cur(el('a', { className: 'mine', href: up + 'plan/', textContent: 'הלו״ז שלי' }), area === 'me')));
   }
   function shell() {
     const b = document.body; if (!b.classList.contains('tool')) return;
@@ -84,6 +94,6 @@
     let d = null; const open = () => { if (!d) { d = el('dialog', { className: 'talk' }, el('button', { type: 'button', className: 'x', textContent: 'סגירה', onclick: () => d.close() }), el('iframe', { src: up + 'mvp/index.html', title: 'צ׳אט עם מילי' })); d.setAttribute('aria-label', 'צ׳אט עם מילי'); d.onclick = e => { if (e.target === d) d.close(); }; document.body.append(d); } d.showModal(); };
     const n = el('button', { type: 'button', className: 'buddy', onclick: open }, el('span', { textContent: 'לשאול אותי?' }), el('img', { src: up + 'mili/wave.webp', alt: '' })); n.setAttribute('aria-label', 'לפתוח צ׳אט עם מילי'); document.body.append(n);
   }
-  root.UI = { header, AREAS, TOOLS, el, icon, pic, put, take, count, confetti, progress, enter, more, tabs, up, calm, framed, planGet, planSet, planBtn, now };
+  root.UI = { header, logo, AREAS, TOOLS, el, icon, pic, put, take, count, confetti, progress, enter, more, tabs, up, calm, framed, planGet, planSet, planBtn, now };
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', shell) : shell();
 })(window);

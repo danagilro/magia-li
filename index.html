@@ -6,41 +6,46 @@
 <title>מגיע לי</title>
 <meta name="description" content="מילי עוזרת למילואימניקים: כמה כסף מגיע, החזרים, הנחות ולימודים. הכול במקום אחד.">
 <link rel="icon" href="mili-avatar.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="ui/app.css">
 <style>
 .w{max-width:1240px;margin:0 auto;padding-inline:28px}
-.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:64px;padding-block:22px 16px;align-items:end}
-.hero h1{font-size:clamp(32px,3.4vw,46px);line-height:1.04;font-weight:900;letter-spacing:-.035em}
-.hero .sum{font-size:clamp(84px,10.4vw,142px);line-height:.86;margin:14px 0 2px;white-space:nowrap}.sum small{font-size:.42em;letter-spacing:0;vertical-align:.62em;margin-inline-end:.08em}
-.ctl{display:flex;align-items:center;gap:22px}.ctl b{flex:none;width:92px;font-size:21px;font-weight:800;white-space:nowrap}
+.bar0.home .areas{margin-inline-end:auto}
+.hero{background:var(--field);color:var(--cream)}.hero :focus-visible{outline-color:var(--cream)}
+.hero h1{margin:0;padding-top:10px;line-height:1}.hero h1 .logo{font-size:min(24.5vw,320px,46vh)}
+.count{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 72px;align-items:end;padding-block:clamp(18px,3vh,36px) 34px}
+.count h2{font-size:clamp(24px,2.6vw,34px);line-height:1.1;font-weight:700}
+.hero .sum{color:var(--cream);font-size:clamp(84px,10.4vw,142px);line-height:.95;margin-top:6px;white-space:nowrap;letter-spacing:-.045em}.sum>*{display:inline-block}.sum small{font-size:.4em;font-weight:700;letter-spacing:0;margin-inline-start:.2em}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 20px;align-items:center}.ctl b,.lv{font-size:20px;font-weight:700;white-space:nowrap;min-width:5.6em}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;cursor:grab}
-input[type=range]::-webkit-slider-runnable-track{height:8px;background:linear-gradient(to left,var(--ink) var(--p),var(--line) var(--p))}input[type=range]::-moz-range-track{height:8px;background:linear-gradient(to left,var(--ink) var(--p),var(--line) var(--p))}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;background:var(--ink);border-radius:50%;border:0}input[type=range]::-moz-range-thumb{width:30px;height:30px;background:var(--ink);border:0;border-radius:50%}
-.ctl .tabs{margin:0}.ctl .tabs button{flex:none;min-height:44px;padding:4px 0;width:44px}.lv{flex:none;font-weight:700;font-size:16px;margin-inline-end:-10px}
-.note{color:var(--mute);font-size:15px;margin-top:2px}.note a{color:var(--ink);font-weight:700;text-underline-offset:4px}
-.talk0 .mili{margin:0}.talk0 .mili button{border:0;background:none;padding:0;flex:none;margin-bottom:-5px}.talk0 .mili img{height:150px;margin:0;display:block}
-.ask{display:flex;margin-top:18px}.ask input{flex:1;height:56px;border:2px solid var(--ink);border-inline-end:0;border-radius:0 var(--r) var(--r) 0;padding:0 16px;font-size:18px}.ask input:focus{outline:3px solid var(--sun);border-color:var(--c)}.ask .btn{border-radius:var(--r) 0 0 var(--r)}
-.dl{display:block;background:var(--c);color:#fff;text-decoration:none}.dl:hover{background:#075C31}.dl .w{display:flex;align-items:baseline;gap:16px;padding-block:8px;font-size:18px;font-weight:500}.dl b{font-weight:900;font-size:27px;letter-spacing:-.02em}.dl .go{margin-inline-start:auto;font-weight:700;border-bottom:2px solid}
-.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px;padding-block:22px 40px;scroll-margin-top:60px}
-.cols section{border-top:3px solid var(--ink);transition:opacity .25s}.cols h2{font-size:23px;font-weight:900;padding:8px 0 0}
-.cols ul{list-style:none;padding:0}.cols li a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:40px;border-bottom:1px solid var(--line);font-weight:500;font-size:17px;text-decoration:none}.cols li a::after{content:"←";transition:translate .2s}.cols li a:hover{color:var(--c)}.cols li a:hover::after{translate:-6px}
-.foot0{border-top:1px solid var(--line);color:var(--mute);font-size:15px}.foot0 .w{display:flex;flex-wrap:wrap;gap:4px 24px;padding-block:18px 30px}.foot0 a{color:var(--ink);font-weight:700}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:linear-gradient(to left,var(--lilac) var(--p),#6B40AD var(--p))}input[type=range]::-moz-range-track{height:10px;border-radius:9px;background:linear-gradient(to left,var(--lilac) var(--p),#6B40AD var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-12px;background:var(--cream);border-radius:50%;border:0}input[type=range]::-moz-range-thumb{width:34px;height:34px;background:var(--cream);border:0;border-radius:50%}
+.ctl .tabs{margin:0;border:0;gap:6px;border-radius:0;overflow:visible}.ctl .tabs button,.ctl .tabs button+button{border:0;border-radius:12px;background:#6B40AD;color:var(--cream);min-height:46px}.ctl .tabs button:hover{background:#7C52BE}.ctl .tabs [aria-pressed=true]{background:var(--cream)!important;color:var(--field)}
+.note{color:#E4D7F7;font-size:15px;grid-column:1/-1}.note a{color:var(--cream);font-weight:700;text-underline-offset:4px}
+.dl{display:block;background:var(--olive);color:#fff;text-decoration:none}.dl:hover{background:#465126}.dl .w{display:flex;align-items:baseline;gap:16px;padding-block:14px;font-size:18px;font-weight:500}.dl b{font-weight:900;font-size:27px;letter-spacing:-.02em}.dl .go{margin-inline-start:auto;font-weight:700;border-bottom:2px solid}
+.talk0{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.1fr);gap:14px 26px;align-items:center;padding-block:34px 10px}
+#disc{border:0;background:none;padding:0;border-radius:20px}#disc img{height:190px;width:190px;object-fit:contain;display:block}
+.talk0 .say{font-size:clamp(23px,2.4vw,32px);font-weight:800;line-height:1.15;padding:0}
+.ask{display:flex;gap:8px}.ask input{flex:1;min-height:62px;border:2px solid var(--ink);border-radius:99px;background:#fff;padding:0 24px;font-size:18px}.ask input:focus{outline:4px solid var(--sun);border-color:var(--c)}.ask .btn{min-height:62px}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding-block:14px 48px;scroll-margin-top:60px}
+.cols section{background:#fff;border-radius:26px;padding:22px 24px 14px;transition:opacity .25s}.cols h2{font-size:25px;font-weight:800;color:var(--c);line-height:1.15}
+.cols ul{list-style:none;padding:0;margin-top:6px}.cols li a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px;border-bottom:1px solid var(--line);font-weight:500;font-size:18px;text-decoration:none}.cols li:last-child a{border:0}.cols li a::after{content:"←";transition:translate .2s}.cols li a:hover{color:var(--c)}.cols li a:hover::after{translate:-6px}
+.foot0{background:var(--field);color:#E4D7F7;font-size:15px}.foot0 .w{display:flex;flex-wrap:wrap;gap:4px 24px;padding-block:24px 30px}.foot0 a{color:var(--cream);font-weight:700}
 /* סיור */
-.touring .cols section:not(.on),.touring .count:not(.on),.touring .dl{opacity:.16}.count{transition:opacity .25s}
-.tour{position:fixed;z-index:30;bottom:20px;left:50%;transform:translateX(-50%);display:flex;align-items:center;background:var(--ink);color:#fff;border-radius:var(--r);padding:8px;gap:6px;width:max-content;max-width:calc(100vw - 24px)}.tour p{padding:0 12px;font-weight:700}
-.tour button{min-height:44px;border:0;border-radius:var(--r);background:none;color:#fff;font-weight:700;padding:0 16px;white-space:nowrap}.tour .n{background:#fff;color:var(--ink)}.tour :focus-visible{outline-color:#9BD3B3}
-@media(max-width:900px){.w{padding-inline:16px}.hero{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:22px}.hero .sum{font-size:25vw}.ctl{flex-wrap:wrap;gap:8px 14px}.ctl input{flex-basis:100%}.ctl b{width:auto;flex-basis:100%}.ctl input{order:0}.lv{margin-inline-end:auto}.talk0 .mili img{height:112px}.dl .w{flex-wrap:wrap;gap:0 12px;font-size:17px}.dl .go{margin:0}.cols{grid-template-columns:minmax(0,1fr);gap:26px}.cols li a{min-height:50px}.tour{flex-wrap:wrap;justify-content:center}.tour p{flex-basis:100%;text-align:center;padding:6px}}
+.touring .cols section:not(.on){opacity:.3}
+.tour{position:fixed;z-index:30;bottom:20px;left:50%;transform:translateX(-50%);display:flex;align-items:center;background:var(--ink);color:#fff;border-radius:22px;padding:8px;gap:6px;width:max-content;max-width:calc(100vw - 24px)}.tour p{padding:0 12px;font-weight:700}
+.tour button{min-height:44px;border:0;border-radius:99px;background:none;color:#fff;font-weight:700;padding:0 18px;white-space:nowrap}.tour .n{background:var(--lilac);color:var(--ink)}.tour :focus-visible{outline-color:var(--lilac)}
+@media(max-width:900px){.w{padding-inline:16px}.bar0.home>div{justify-content:space-between}.count{grid-template-columns:minmax(0,1fr);padding-block:16px 24px}.hero .sum{font-size:21vw}.ctl{grid-template-columns:minmax(0,1fr);gap:4px}.lv{margin-top:8px}.note{margin-top:8px}.dl .w{flex-wrap:wrap;gap:0 12px;font-size:17px}.dl .go{margin:0}.talk0{grid-template-columns:auto minmax(0,1fr);padding-top:24px}#disc img{height:120px;width:110px}.ask{grid-column:1/-1}.ask input{padding:0 18px}.ask .btn{padding:8px 20px}.cols{grid-template-columns:minmax(0,1fr)}.tour{flex-wrap:wrap;justify-content:center}.tour p{flex-basis:100%;text-align:center;padding:6px}}
 </style>
 </head>
 <body>
 <main id="page">
-<div class="w hero"><section class="count" id="count"><h1>כמה ימים שירתם ב-2026?</h1><p class="sum"><small>₪</small><span id="sum"></span></p>
-<div class="ctl"><b id="d"></b><label class="sr" for="days">ימי מילואים</label><input type="range" id="days" min="1" max="120" value="47"><span class="lv" aria-hidden="true">מדרג היחידה</span><div class="tabs" role="group" aria-label="מדרג היחידה"><button type="button" data-tier="a+" aria-pressed="true">א+</button><button type="button" data-tier="a" aria-pressed="false">א</button><button type="button" data-tier="b" aria-pressed="false">ב</button><button type="button" data-tier="c" aria-pressed="false">ג</button><button type="button" data-tier="d" aria-pressed="false">ד</button></div></div>
-<p class="note">הערכה לתגמולים שנכנסים לחשבון. עד 40 ימים המדרג לא משנה את הסכום. <a href="calc/#days">לחישוב המדויק שלי</a></p></section>
-<section class="talk0" id="talk"><div class="mili"><button type="button" id="disc" aria-label="מילי. לחצו עליי"><img id="pic" src="mili/wave.webp" alt="מילי, דסקית עם כומתה, מנופפת לשלום"></button><p class="say" id="say" aria-live="polite">היי, אני מילי. מה צריך היום?</p></div>
-<form class="ask" id="ask" autocomplete="off"><label class="sr" for="q">לשאול את מילי</label><input id="q" maxlength="400" placeholder="הכלב היה בפנסיון, מחזירים?"><button class="btn">שאלה</button></form></section></div>
+<div class="hero"><div class="w"><h1 id="name"></h1>
+<section class="count" id="count"><div><h2>כמה ימים שירתם ב-2026?</h2><p class="sum"><span id="sum"></span><small>₪</small></p></div>
+<div class="ctl"><b id="d"></b><label class="sr" for="days">ימי מילואים</label><input type="range" id="days" min="1" max="120" value="47"><span class="lv" aria-hidden="true">מדרג היחידה</span><div class="tabs" role="group" aria-label="מדרג היחידה"><button type="button" data-tier="a+" aria-pressed="true">א+</button><button type="button" data-tier="a" aria-pressed="false">א</button><button type="button" data-tier="b" aria-pressed="false">ב</button><button type="button" data-tier="c" aria-pressed="false">ג</button><button type="button" data-tier="d" aria-pressed="false">ד</button></div><p class="note">הערכה לתגמולים שנכנסים לחשבון. עד 40 ימים המדרג לא משנה את הסכום. <a href="calc/#days">לחישוב המדויק שלי</a></p></div></section></div></div>
 <a class="dl" id="dl" href="missed/" hidden><span class="w"><b id="left"></b><span>להגיש בקשות על 2023 עד 2025</span><span class="go">מה פספסתי?</span></span></a>
+<section class="w talk0" id="talk"><button type="button" id="disc" aria-label="מילי. לחצו עליי"><img id="pic" src="mili/wave.webp" alt="מילי, דסקית עם כומתה, מנופפת לשלום"></button><p class="say" id="say" aria-live="polite">היי, אני מילי. מה צריך היום?</p>
+<form class="ask" id="ask" autocomplete="off"><label class="sr" for="q">לשאול את מילי</label><input id="q" maxlength="400" placeholder="הכלב היה בפנסיון, מחזירים?"><button class="btn">שאלה</button></form></section>
 <div class="w cols" id="tools"></div>
 </main>
 <footer class="foot0"><div class="w"><a href="about/">מי זו מילי?</a><span>המידע מאתרים פומביים ונבדק מול המקור. זה לא ייעוץ משפטי.</span></div></footer>
@@ -51,6 +56,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;heigh
 const {el, put, AREAS, TOOLS, calm} = UI, $ = id => document.getElementById(id), HI = 'היי, אני מילי. מה צריך היום?';
 let quiet = false, at = -1, timer = 0, bar = null;
 const mili = (p, t) => { const i = $('pic'), s = `mili/${p}.webp`; if(!i.src.endsWith(s)){ i.src = s; i.classList.remove('pop'); void i.offsetWidth; i.classList.add('pop'); } $('say').textContent = t; };
+$('name').append(UI.logo(3200));
 document.body.prepend(UI.header('', el('button', {type:'button', className:'tb', textContent:'סיור קצר', onclick:() => tour(0)})));
 
 // כל הכלים, לפי תחום. מעבר על כלי, ומילי מסבירה אותו
@@ -80,19 +86,19 @@ const EX = ['ביטלתי טיסה בגלל צו 8','פספסתי מבחן במ�
 setInterval(() => { if(document.activeElement !== $('q') && !$('q').value) $('q').placeholder = EX[e++ % EX.length]; }, 3200);
 $('ask').onsubmit = ev => { ev.preventDefault(); const v = $('q').value.trim(); if(v) put('magia-ask', v); location.href = 'mvp/'; };
 
-// סיור של כ-15 שניות. בפעם הראשונה הוא מתחיל לבד
+// סיור של כ-15 שניות, מתחיל רק בלחיצה
 const STEPS = [['money','party','כאן מגלים כמה כסף מגיע לכם.'],['back','form','שילמתם מהכיס? כאן מחזירים.'],['deals','peek','הנחות שבדקתי אחת אחת.'],['study','cal','סטודנטים? מצילים את הסמסטר.'],[null,'wave','ואם לא ברור, פשוט שואלים אותי.']];
 function tour(i){
   clearTimeout(timer); at = i; const s = STEPS[i]; if(!s) return end(); quiet = true; $('page').classList.add('touring');
   document.querySelectorAll('.cols section').forEach(z => z.classList.toggle('on', z.dataset.area === s[0])); $('count').classList.toggle('on', s[0] === 'money'); mili(s[1], s[2]);
   if(!bar){ bar = el('div', {className:'tour'}, el('p'), el('button', {type:'button', textContent:'לדלג', onclick:() => end()}), el('button', {type:'button', className:'n', onclick:() => tour(at + 1)})); document.body.append(bar); }
   bar.firstChild.textContent = s[2]; bar.lastChild.textContent = i === STEPS.length - 1 ? 'יאללה, מתחילים' : `הבא ${i + 1}/${STEPS.length}`;
-  if(innerWidth <= 900) (s[0] ? document.querySelector(`.cols [data-area=${s[0]}]`) : $('talk')).scrollIntoView({block:'center', behavior:calm ? 'auto' : 'smooth'});
+  (s[0] && innerWidth <= 900 ? document.querySelector(`.cols [data-area=${s[0]}]`) : $('talk')).scrollIntoView({block:'center', behavior:calm ? 'auto' : 'smooth'});
   if(!calm) timer = setTimeout(() => tour(at + 1), 3300);
 }
-function end(){ clearTimeout(timer); quiet = false; $('page').classList.remove('touring'); bar?.remove(); bar = null; mili('wave', HI); if(innerWidth <= 900) scrollTo(0, 0); try{ localStorage.setItem('magia-tour', '1'); }catch{} }
+function end(){ clearTimeout(timer); quiet = false; $('page').classList.remove('touring'); bar?.remove(); bar = null; mili('wave', HI); scrollTo(0, 0); }
 addEventListener('keydown', ev => { if(ev.key === 'Escape' && bar) end(); });
-let seen = null; try{ seen = localStorage.getItem('magia-tour'); }catch{} if(!seen && !location.hash) setTimeout(() => { if(at < 0 && !moved && !scrollY && document.activeElement !== $('q')) tour(0); }, 3500);
+
 if(location.hash === '#tools') $('tools').scrollIntoView();
 }
 </script>
