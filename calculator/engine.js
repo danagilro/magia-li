@@ -66,13 +66,20 @@
         add('small_expenses', 'השתתפות בהוצאות אישיות', 'cash', r.amount, r, 'בין 5 ל-9.5 ימים ברצף.', { conditions: streak === null ? ['לפחות 5 ימים ברצף'] : [] });
 
       r = R.special;
-      const flatDays = between(days, r.flat.after, r.flat.to);
-      if (flatDays) add('special_flat', 'תגמול מיוחד, ימים 32–60', 'cash', flatDays * r.flat.per_day, { source: r.flat_source, confidence: 'secondary' }, `${flatDays} ימים × ${r.flat.per_day} ₪.`);
+      // ימי צו 8 מהעבר נספרים ל-60, ומעבר ליום ה-60 המצטבר משלמים לפי מדרג. אז גם ימים 1–60 של 2026 יכולים להיות מעבר לו.
+      const free = Math.max(0, r.tier_after - prev);                    // כמה ימים של 2026 עוד לא מעבר ל-60 המצטברים
+      const flatDays = between(days, r.flat.after, Math.min(r.flat.to, free));
+      if (flatDays > 0) add('special_flat', 'תגמול מיוחד, ימים 32–60', 'cash', flatDays * r.flat.per_day, { source: r.flat_source, confidence: 'secondary' }, `${flatDays} ימים × ${r.flat.per_day} ₪.`);
       const over = between(days, r.tier_after);
-      // ימי צו 8 מהעבר נספרים ל-60. אז גם ימים 1–31 של 2026 יכולים להיות מעבר ליום ה-60. ימים 32–60 כבר שולמו בסכום האחיד.
-      const early = Math.max(0, Math.min(days, r.flat.after) - Math.max(0, r.tier_after - prev));
+      const early = between(days, free, r.flat.after);
+      // ימים 32–60 שהם גם מעבר ל-60 המצטברים: לפי מדיניות 2026 הסכום הוא לפי מדרג, ובשירות 2025 שולם סכום אחיד. מציגים את הנמוך, ואת הגבוה כאפשרות.
+      const both = between(days, Math.max(r.flat.after, free), r.flat.to);
       if (over) byTier('special_tier', 'תגמול מיוחד, מהיום ה-61', 'cash', r.per_day, r, `${over} ימים לפי המדרג.`, x => over * x);
-      if (early) byTier('special_prev', 'תגמול מיוחד בזכות ימי צו 8 קודמים', 'cash', r.per_day, { source: r.source, confidence: 'interpretation' }, `${early} ימים שכבר נמצאים מעבר ל-60 הימים המצטברים.`, x => early * x, { conditions: ['לאמת במוקד המילואים איך נספרים הימים הקודמים'] });
+      if (early + both > 0) {
+        const x = tier ? r.per_day[tier] : null, open = both > 0 && x != null && r.flat.per_day - x >= 1;
+        byTier('special_prev', 'תגמול מיוחד בזכות ימי צו 8 קודמים', 'cash', r.per_day, { source: r.source, confidence: 'interpretation' }, `${early + both} ימים שכבר נמצאים מעבר ל-60 הימים המצטברים.`, v => (early + both) * v,
+          { amount_max: open ? round(early * x + both * r.flat.per_day) : null, conditions: [open ? `לא פורסם אם ימים 32–60 משולמים לפי המדרג או לפי ${r.flat.per_day} ₪ ליום. הסכום הוא לפי האפשרות הנמוכה. לאמת במוקד המילואים.` : 'לאמת במוקד המילואים איך נספרים הימים הקודמים'] });
+      }
 
       r = R.personal;
       if (total >= r.min_days) {

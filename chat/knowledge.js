@@ -15,7 +15,7 @@
     r = R.small_expenses;
     add('small_expenses', 'השתתפות בהוצאות אישיות', `${ils(r.amount)} למי ששירת לפחות ${r.min_streak} ימים ברצף, ופחות מ-${r.below_days} ימים בשנה.`, 'הוצאות אישיות שירות קצר מעט ימים', r);
     r = R.special;
-    add('special', 'תגמול מיוחד', `תשלום על כל יום מעבר ליום ה-${r.flat.after}. בימים ${r.flat.after + 1} עד ${r.flat.to}: ${ils(r.flat.per_day)} ליום. מהיום ה-${r.tier_after + 1}, ליום לפי מדרג היחידה: ${byTier(r.per_day)}. משולם אוטומטית, במאי בשנה שאחרי.`, 'תגמול מיוחד ליום לכל יום', { source: 'special', confidence: 'secondary' });
+    add('special', 'תגמול מיוחד', `תשלום על כל יום מעבר ליום ה-${r.flat.after}. בימים ${r.flat.after + 1} עד ${r.flat.to}: ${ils(r.flat.per_day)} ליום. מהיום ה-${r.tier_after + 1}, ליום לפי מדרג היחידה: ${byTier(r.per_day)}. גם ימי צו 8 מ-7.10.2023 עד סוף 2025 נספרים ל-${r.tier_after} הימים. משולם אוטומטית, במאי בשנה שאחרי.`, 'תגמול מיוחד ליום לכל יום', { source: 'special', confidence: 'secondary' });
     r = R.personal;
     add('personal', 'מענק הוצאות אישיות', `למי שצבר לפחות ${r.min_days} ימים, כולל ימי צו 8 קודמים. הסכום לכל יום שמעבר ל-${r.after}, לפי מדרג: ${byTier(r.per_day)}. באתר המילואים כתוב במקום אחד "מהיום ה-31" ובמקום אחר "מהיום ה-41", לכן כדאי לוודא.`, 'מענק הוצאות אישיות', r);
     r = R.family;

@@ -22,8 +22,20 @@ t('ימי צו 8 קודמים: כל יום ב-2026 משולם פעם אחת בל
   assert.strictEqual(amt({ days: 20, tier: 'a+', prevTzav8Days: 60 }, 'special_prev'), 20 * 133);
   assert.strictEqual(amt({ days: 20, tier: 'a+', prevTzav8Days: 50 }, 'special_prev'), 10 * 133);
   assert.strictEqual(amt({ days: 20, tier: 'a+', prevTzav8Days: 40 }, 'special_prev'), undefined);
-  assert.strictEqual(amt({ days: 70, tier: 'a+', prevTzav8Days: 100 }, 'special_prev'), 31 * 133);
+  assert.strictEqual(amt({ days: 70, tier: 'a+', prevTzav8Days: 100 }, 'special_prev'), 60 * 133);
+  assert.strictEqual(amt({ days: 70, tier: 'a+', prevTzav8Days: 100 }, 'special_flat'), undefined);
   assert.strictEqual(amt({ days: 70, tier: 'a+', prevTzav8Days: 100 }, 'special_tier'), 10 * 133);
+});
+t('ימים 32–60 עם ימי צו 8 קודמים: הסכום הנמוך, והגבוה כאפשרות', () => {
+  const g = i => run(i).items.find(x => x.id === 'special_prev');
+  let p = g({ days: 47, tier: 'a', prevTzav8Days: 120 }); assert.strictEqual(p.amount, 47 * 113); assert.strictEqual(p.amount_max, 5636.28);
+  assert.strictEqual(amt({ days: 47, tier: 'a', prevTzav8Days: 120 }, 'special_flat'), undefined);
+  // 20 ימים קודמים: ימים 32–40 בסכום אחיד, ימים 41–47 מעבר ל-60
+  p = g({ days: 47, tier: 'c', prevTzav8Days: 20 }); assert.strictEqual(p.amount, 7 * 60); assert.strictEqual(p.amount_max, 933.31);
+  assert.strictEqual(amt({ days: 47, tier: 'c', prevTzav8Days: 20 }, 'special_flat'), 1199.97);
+  assert.strictEqual(g({ days: 47, tier: 'a+', prevTzav8Days: 120 }).amount_max, null);
+  assert.strictEqual(amt({ days: 47, tier: 'a' }, 'special_flat'), 2133.28); assert.strictEqual(g({ days: 47, tier: 'a' }), undefined);
+  assert.strictEqual(g({ days: 47, prevTzav8Days: 120 }).amount, null);
 });
 t('הוצאות אישיות ומשפחה', () => {
   const p = run({ days: 50, tier: 'a+' }).items.find(i => i.id === 'personal'); assert.strictEqual(p.amount, 460); assert.strictEqual(p.amount_max, 920);
