@@ -46,10 +46,11 @@
       const m = [...line.matchAll(RE)];
       if (m.length !== 2) { if (m.length > 2) skipped = true; continue; }
       const [from, to] = m.map(x => `${x[3].length === 2 ? '20' + x[3] : x[3]}-${x[2].padStart(2, '0')}-${x[1].padStart(2, '0')}`).sort();
-      periods.push({ from, to, head: /תקופה|טווח/.test(line) && !/צו|שגרה|חירום/.test(line), tzav8: /צו\s*8|חירום/.test(line) ? true : /שגרה/.test(line) ? false : null, sure: !m.some(x => weak.has(x[0])) });
+      periods.push({ from, to, head: /תקופה|טווח/.test(line) && !/צו|שגרה|חירום/.test(line), weak: !/צו|שגרה|חירום|\d/.test(line.replace(RE, ' ')), tzav8: /צו\s*8|חירום/.test(line) ? true : /שגרה/.test(line) ? false : null, sure: !m.some(x => weak.has(x[0])) });
     }
     // טווח הדוח שבראש הטופס ("מ-1.1 עד 31.12") מכיל כמה תקופות שלמות, ולכן הוא לא תקופת שירות
-    const real = periods.filter(p => periods.filter(q => q !== p && q.from >= p.from && q.to <= p.to && (q.from !== p.from || q.to !== p.to)).length < (p.head ? 1 : 2));
+    // שורה בלי סוג צו ובלי מספר ימים, שמכילה שורת שירות מלאה, היא כותרת גם בלי המילה "תקופה"
+    const real = periods.filter(p => !(p.weak && periods.some(q => !q.weak && q.from >= p.from && q.to <= p.to)) && periods.filter(q => q !== p && q.from >= p.from && q.to <= p.to && (q.from !== p.from || q.to !== p.to)).length < (p.head ? 1 : 2));
     const out = clean({ ok: true, periods: real }, today);
     if (out.ok && skipped && !out.warnings.includes('skipped')) out.warnings.push('skipped');
     return out;

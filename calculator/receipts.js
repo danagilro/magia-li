@@ -89,7 +89,10 @@
     // קודם שורת הסה"כ, ורק אם אין כזו שורת "שולם". ספרות של כרטיס, מזומן שנמסר ועודף הם לא המחיר
     const CARD = /כרטיס|אשראי|ויזה|מאסטרקארד|ישראכרט|אמקס|visa|master|amex|\*{2,}|x{3,}|אישור|עסקה|ספרות/i, CASH = /מזומן|עודף|cash|change/i, SUM = /סה["״'׳]*\s*כ|לתשלום|total/i;
     const dec = s => (s.match(/(?<![\d.,])\d{1,3}(?:,\d{3})+\.\d{2}(?!\d)|(?<![\d.,])\d+\.\d{2}(?![\d.])/g) || []).map(x => +x.replace(/,/g, '')).filter(n => n > 0 && n <= 100000);
-    const read = l => CARD.test(l) ? dec(l) : nums(l), ok = l => !/לפני|פטור|מע"?מ בלבד|עודף|change/i.test(l);
+    // שורת סכום שיש בה מילה של אשראי: קודם אגורות, אחר כך מספר ליד ₪, ורק אם אין פרטי כרטיס גם מספר יחיד
+    const near = l => [...l.matchAll(/₪\s*(\d[\d,]*)(?![\d.])|(?<![\d.,*])(\d[\d,]*)\s*(?:₪|ש["״']?ח)/g)].map(m => +(m[1] || m[2]).replace(/,/g, '')).filter(n => n > 0 && n <= 100000);
+    const lone = l => { const n = nums(l); return n.length === 1 && !/כרטיס|ספרות|אישור|\*|x{3}/i.test(l) ? n : []; };
+    const read = l => !CARD.test(l) ? nums(l) : [dec(l), near(l), lone(l)].find(x => x.length) || [], ok = l => !/לפני|פטור|מע"?מ בלבד|עודף|change/i.test(l);
     const total = lines.filter(l => SUM.test(l) && ok(l)).flatMap(read), paid = lines.filter(l => /שולם|התקבל/.test(l) && !CASH.test(l)).flatMap(read), money = lines.filter(l => !CASH.test(l)).flatMap(dec);
     const amount = total.length ? Math.max(...total) : paid.length ? Math.max(...paid) : money.length ? Math.max(...money) : null;
     const dates = [...String(text || '').matchAll(/(?<!\d)(\d{1,2})[./-](\d{1,2})[./-](\d{4}|\d{2})(?!\d)/g)].map(m => `${m[3].length === 2 ? '20' + m[3] : m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`).filter(d => isDate(d) && d >= '2023-10-07' && d <= today).sort();

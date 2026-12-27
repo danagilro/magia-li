@@ -112,7 +112,7 @@ function row(title, list, best, mixed){
 }
 // כל מילה נבדקת לבד, בלי הבדל בין אותיות גדולות וקטנות או בין ן ל-נ
 const flat = s => String(s || '').toLowerCase().replace(/[׳״"'’]/g, '').replace(/[ךםןףץ]/g, c => ({ך:'כ', ם:'מ', ן:'נ', ף:'פ', ץ:'צ'})[c]);
-const match = b => { if(!q) return true; const t = flat([b.title, b.provider, b.summary, b.category, b.eligibility].join(' ')); return flat(q).split(/[\s,]+/).filter(Boolean).every(w => t.includes(w) || /^[והבל]./.test(w) && w.length > 3 && t.includes(w.slice(1))); };
+const match = b => { if(!q) return true; const t = flat([b.title, b.provider, b.summary, b.category, b.eligibility].join(' ')); return flat(q).split(/[\s,]+/).filter(Boolean).every(w => t.includes(w) || /^[והבל]./.test(w) && w.length > 3 && (' ' + t.replace(/[^א-תa-z0-9]+/gi, ' ')).includes(' ' + w.slice(1))); };
 function render(){
   const L = type === 'live'; $('shop').hidden = L; $('live').hidden = !L; $('find').hidden = L; document.querySelectorAll('#seg button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.t === type))); if(L) return;
   const base = live.filter(b => !type || b.type === type), cats = [...new Set(base.map(b => b.category))].map(c => [c, base.filter(b => b.category === c).length]).sort((a, b) => b[1] - a[1]).map(x => x[0]); if(cat && !cats.includes(cat)) cat = '';

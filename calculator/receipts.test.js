@@ -54,4 +54,6 @@ test('כל מסלול, שאלה והודעה קיימים בנתונים', () =>
   for (const t of DB.topics) for (const r of t.routes) assert.ok(DB.rules[r], r);
   for (const [id, r] of Object.entries(DB.rules)) { assert.ok(DB.submit[r.submit]); for (const e of Object.values(r.eras)) for (const c of e.checks) { assert.ok(DB.questions[c.q], id + c.q); if ('min' in c || 'is' in c || c.in) assert.ok(DB.fails[c.q], id + ' ' + c.q); } }
 });
+test('סכום שלם בשורה עם מילה של אשראי', () => { const P = require('./receipts.js').parseReceipt, a = x => P(x + '\n12/03/2026', '2026-12-27').amount;
+  assert.strictEqual(a('סה"כ לתשלום באשראי: 500 ₪'), 500); assert.strictEqual(a('סה"כ אשראי 250'), 250); assert.strictEqual(a('סה"כ לעסקה 320'), 320); assert.strictEqual(a('שולם באשראי 450'), 450); assert.strictEqual(a('סה"כ לתשלום כרטיס 4580'), null); assert.strictEqual(a('סה"כ 480.00 כרטיס 9999'), 480); });
 console.log(n + ' קבוצות עברו');
