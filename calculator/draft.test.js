@@ -19,4 +19,8 @@ t('מספר במילים, פס״ד וחוקים מסומנים', () => { assert(
 t('סימונים שנכתבו אחרת', () => { const g = 'שלום לכם, זאת הבקשה'; for (const y of ['===תחילת הנוסח===\n' + g + '\n===  סוף  הנוסח ===\nהערות', '**=== תחילת הנוסח ===**\n' + g + '\n**=== סוף הנוסח ===**', wrap(g) + '\nכתבתי בין ' + D.FROM + ' ו-' + D.TO]) assert.strictEqual(D.review(y, o0).text, g, y); });
 t('תוויות שנכתבו אחרת חוזרות, ותווית שנעלמה מסומנת', () => { const x = { draft: 'אני דנה לוי', map: [['דנה לוי', '[השם המלא]']] }; for (const y of ['אני [ השם המלא ] כאן', 'אני \\[השם המלא\\] כאן', 'אני (השם המלא) כאן']) assert.deepStrictEqual(D.review(wrap(y), x), { text: 'אני דנה לוי כאן', warn: [], empty: false }, y); assert(D.review(wrap('שלום לכולם כאן'), x).warn[0].includes('השם המלא')); });
 t('מכתב לחתימה: בלי סתירה בהוראה', () => { const p = D.prompt({ what: 'א', to: 'המפקד/ת', sign: 1 }); assert(p.includes('מי שחותם: המפקד/ת') && !p.includes('הנמען') && !p.includes('קודם הבקשה')); });
+t('שם שנכתב בטקסט החופשי מוסתר וחוזר', () => {
+  const D = require('./draft.js'); assert.deepStrictEqual(D.names('שלום, שמי דני לדוגמה ואני סטודנט. קוראים לי דנה.'), ['דני לדוגמה', 'דנה']); assert.deepStrictEqual(D.names('שמי דני ואני גר בחיפה'), ['דני']); assert.deepStrictEqual(D.names('שילמתי בשם הילד, רשמי מאוד'), []);
+  const o = { what: 'מכתב', facts: ['שמי דני לדוגמה, ושילמתי 50 ₪'], map: [['דני לדוגמה', '[השם המלא]']] }; assert(!D.prompt(o).includes('דני')); assert(D.review('אני [השם המלא], שילמתי 50 ₪', o).text.includes('דני לדוגמה'));
+});
 console.log(`\n${n} קבוצות בדיקה עברו`);

@@ -31,7 +31,10 @@
     for (const d of inYear) { run = last !== null && d === last + 1 ? run + 1 : 1; streak = Math.max(streak, run); last = d; }
     const war0 = parse('2023-10-07');
     const prev = [...set].filter(([d, t8]) => t8 && d >= war0 && d < y0).length;
-    return { days: inYear.length, streak, prev, count: (from, to) => [...set.keys()].filter(d => d >= parse(from) && d <= parse(to)).length };
+    return { days: inYear.length, streak, prev, count: (from, to) => [...set.keys()].filter(d => d >= parse(from) && d <= parse(to)).length,
+      // לשכר לימוד: עד סוף 2025 נספרים רק ימי צו 8
+      tuition: (from, to) => [...set].filter(([d, t8]) => d >= parse(from) && d <= parse(to) && (t8 || d >= y0)).length,
+      byMonth: inYear.reduce((m, d) => { const k = new Date(d * 864e5).toISOString().slice(0, 7); m[k] = (m[k] || 0) + 1; return m; }, {}) };
   }
 
   function calculate(input, R) {
@@ -112,7 +115,7 @@
       if (kc && days >= r.min_days) byTier('camps', 'החזר על קייטנות', 'refund', r.cap, r, 'ילדים עד גיל 16.', c => Math.min(c, r.first + (kc - 1) * r.next), { conditions: ['21 ימי שירות ביולי–אוגוסט, או 3 ימים בחופשות החגים'] });
       r = R.babysitter;
       if (kids(r.child_under) && days >= r.min_streak && (streak === null || streak >= r.min_streak))
-        byTier('babysitter', 'החזר על בייביסיטר', 'refund', r.per_day, r, 'לפחות 10 ימים ברצף.', x => Math.min(r.year_cap[tier], days * x), { conditions: ['נגד הוכחת תשלום', 'במדרגים א+ ו-א: עד 2,000 ₪ בחודש'].concat(streak === null ? ['לפחות 10 ימים ברצף'] : []) });
+        byTier('babysitter', 'החזר על בייביסיטר', 'refund', r.per_day, r, 'לפחות 10 ימים ברצף.', x => { const m = (r.month_cap || {})[tier] || Infinity; return Math.min(r.year_cap[tier], s ? Object.values(s.byMonth).reduce((t, n) => t + Math.min(m, n * x), 0) : days * x); }, { conditions: ['נגד הוכחת תשלום', 'במדרגים א+ ו-א: עד 2,000 ₪ בחודש, ובקיץ ובחגים אפשר לקבל יותר'].concat(streak === null ? ['לפחות 10 ימים ברצף'] : []) });
       r = R.home_repair;
       if (days >= r.min_streak && (streak === null || streak >= r.min_streak))
         byTier('home_repair', 'החזר על בעלי מקצוע לבית', 'refund', r.amount, r, 'לפחות 10 ימים ברצף.', x => x, { conditions: ['תיקון בזמן השירות, נגד קבלה'].concat(streak === null ? ['לפחות 10 ימים ברצף'] : []) });
@@ -126,7 +129,8 @@
       if (input.student) {
         r = R.tuition;
         const n = s ? s.count(r.from, r.to) : days;
-        if (n >= r.min_days) byTier('tuition', 'השתתפות בשכר לימוד תשפ״ו', 'percent', r.percent, r, `${n} ימים.`, x => x, { conditions: ['השירות בין 23.10.2025 ל-30.9.2026', 'בקיזוז מלגות מהמדינה'] });
+        const nt = s ? s.tuition(r.from, r.to) : days;
+        if (nt >= r.min_days) byTier('tuition', 'השתתפות בשכר לימוד תשפ״ו', 'percent', r.percent, r, `${nt} ימים.`, x => x, { conditions: ['השירות בין 23.10.2025 ל-30.9.2026, ועד סוף 2025 נספרים רק ימי צו 8', 'בקיזוז מלגות מהמדינה'] });
         r = R.tutoring;
         if (n >= r.min_days) byTier('tutoring', 'החזר על שיעורי עזר', 'refund', r.amount, r, 'לפחות 21 ימים בשנת הלימודים תשפ״ו.', x => x, { conditions: ['נגד קבלה', 'השירות חופף לשנת הלימודים'] });
       }

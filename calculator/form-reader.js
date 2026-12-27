@@ -40,15 +40,17 @@
   function fromText(text, words, today) {
     const t = String(text || '').replace(/[\u200e\u200f\u202a-\u202e]/g, '');
     if (!/3010|0103|מילואים/.test(t)) return clean({ ok: false, code: 'not_form' }, today);
-    const RE = /(?<!\d)(\d{1,2})[./-](\d{1,2})[./-](20\d{2})(?!\d)/g, weak = new Set((words || []).filter(w => w.confidence < 70).map(w => w.text.replace(/[^\d./-]/g, '')));
+    const RE = /(?<!\d)(\d{1,2})[./-](\d{1,2})[./-](20\d{2}|\d{2})(?!\d)/g, weak = new Set((words || []).filter(w => w.confidence < 70).map(w => w.text.replace(/[^\d./-]/g, '')));
     const periods = []; let skipped = false;
     for (const line of t.split('\n')) {
       const m = [...line.matchAll(RE)];
       if (m.length !== 2) { if (m.length > 2) skipped = true; continue; }
-      const [from, to] = m.map(x => `${x[3]}-${x[2].padStart(2, '0')}-${x[1].padStart(2, '0')}`).sort();
-      periods.push({ from, to, tzav8: /צו\s*8|חירום/.test(line) ? true : null, sure: !m.some(x => weak.has(x[0])) });
+      const [from, to] = m.map(x => `${x[3].length === 2 ? '20' + x[3] : x[3]}-${x[2].padStart(2, '0')}-${x[1].padStart(2, '0')}`).sort();
+      periods.push({ from, to, head: /תקופה|טווח/.test(line) && !/צו|שגרה|חירום/.test(line), tzav8: /צו\s*8|חירום/.test(line) ? true : /שגרה/.test(line) ? false : null, sure: !m.some(x => weak.has(x[0])) });
     }
-    const out = clean({ ok: true, periods }, today);
+    // טווח הדוח שבראש הטופס ("מ-1.1 עד 31.12") מכיל כמה תקופות שלמות, ולכן הוא לא תקופת שירות
+    const real = periods.filter(p => periods.filter(q => q !== p && q.from >= p.from && q.to <= p.to && (q.from !== p.from || q.to !== p.to)).length < (p.head ? 1 : 2));
+    const out = clean({ ok: true, periods: real }, today);
     if (out.ok && skipped && !out.warnings.includes('skipped')) out.warnings.push('skipped');
     return out;
   }

@@ -74,4 +74,14 @@ t('בלי מדרג: לא ממציאים סכום', () => {
 t('קלט שגוי נדחה', () => {
   for (const bad of [{ days: -1 }, { days: 400 }, { days: 'abc' }, { days: 10, tier: 'z' }, { periods: [{ from: '2026-02-30', to: '2026-03-01' }] }, { periods: [{ from: '2026-03-02', to: '2026-03-01' }] }]) assert.throws(() => run(bad));
 });
+t('שכר לימוד: עד סוף 2025 רק צו 8. בייביסיטר: תקרה לכל חודש', () => {
+  const p = t8 => ({ student: true, tier: 'a', periods: [{ from: '2025-11-01', to: '2025-12-10', tzav8: t8 }, { from: '2026-01-01', to: '2026-01-15', tzav8: false }] });
+  assert.strictEqual(amt(p(false), 'tuition'), undefined); assert.strictEqual(amt(p(true), 'tuition'), 85); assert.strictEqual(amt(p(false), 'tutoring'), 3000);
+  const b = (from, to) => amt({ tier: 'a+', childrenAges: [3], periods: [{ from, to }] }, 'babysitter'); assert.strictEqual(b('2026-01-01', '2026-01-31'), 2000); assert.strictEqual(b('2026-01-17', '2026-02-16'), 3100); assert.strictEqual(b('2026-01-01', '2026-01-12'), 1200); assert.strictEqual(b('2026-01-01', '2026-06-30'), 8000);
+});
+t('טופס 3010: שנה בשתי ספרות, צו שגרה, וטווח הדוח בכותרת', () => {
+  const F = require('./form-reader.js'), r = F.fromText('טופס 3010\nלתקופה 01/01/2026 עד 30/06/2026\n04.01.26 10.01.26 צו 8\n01.03.2026-05.03.2026 צו שגרה', [], '2026-12-27'); assert.deepStrictEqual(r.periods, [{ from: '2026-01-04', to: '2026-01-10', tzav8: true }, { from: '2026-03-01', to: '2026-03-05', tzav8: false }]);
+  const one = F.fromText('טופס 3010\nתקופה 01/01/2026 עד 31/12/2026\n04/01/2026 23/01/2026 20 שגרה', [], '2026-12-27'); assert.deepStrictEqual(one.periods, [{ from: '2026-01-04', to: '2026-01-23', tzav8: false }]);
+  assert.strictEqual(F.fromText('טופס 3010\nתקופה 04/01/2026 עד 23/01/2026', [], '2026-12-27').periods.length, 1);
+});
 console.log(`\n${n} קבוצות בדיקה עברו`);

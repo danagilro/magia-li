@@ -86,9 +86,12 @@
   // שליפת סכום ותאריך מטקסט של קבלה. זו הצעה בלבד, והמשתמש מאשר או מתקן
   function parseReceipt(text, today) {
     const lines = String(text || '').split(/\n/), nums = s => (s.replace(/\d{1,2}[./-]\d{1,2}[./-]\d{2,4}/g, ' ').match(/(?<![\d.,-])\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?(?![\d-])|(?<![\d.,-])\d{1,6}(?:\.\d{1,2})?(?![\d-])/g) || []).map(x => +x.replace(/,/g, '')).filter(n => n > 0 && n <= 100000);
-    const total = lines.filter(l => /סה["״'׳]*[\s]*כ|לתשלום|שולם|total/i.test(l) && !/לפני|פטור|מע"?מ בלבד/.test(l)).flatMap(nums);
-    const money = lines.flatMap(l => (l.match(/(?<![\d.,])\d{1,3}(?:,\d{3})*\.\d{2}(?!\d)|(?<![\d.,])\d+\.\d{2}(?![\d.])/g) || [])).map(x => +x.replace(/,/g, '')).filter(n => n > 0 && n <= 100000);
-    const amount = total.length ? Math.max(...total) : money.length ? Math.max(...money) : null;
+    // קודם שורת הסה"כ, ורק אם אין כזו שורת "שולם". ספרות של כרטיס, מזומן שנמסר ועודף הם לא המחיר
+    const CARD = /כרטיס|אשראי|ויזה|מאסטרקארד|ישראכרט|אמקס|visa|master|amex|\*{2,}|x{3,}|אישור|עסקה|ספרות/i, CASH = /מזומן|עודף|cash|change/i, SUM = /סה["״'׳]*\s*כ|לתשלום|total/i;
+    const dec = s => (s.match(/(?<![\d.,])\d{1,3}(?:,\d{3})+\.\d{2}(?!\d)|(?<![\d.,])\d+\.\d{2}(?![\d.])/g) || []).map(x => +x.replace(/,/g, '')).filter(n => n > 0 && n <= 100000);
+    const read = l => CARD.test(l) ? dec(l) : nums(l), ok = l => !/לפני|פטור|מע"?מ בלבד|עודף|change/i.test(l);
+    const total = lines.filter(l => SUM.test(l) && ok(l)).flatMap(read), paid = lines.filter(l => /שולם|התקבל/.test(l) && !CASH.test(l)).flatMap(read), money = lines.filter(l => !CASH.test(l)).flatMap(dec);
+    const amount = total.length ? Math.max(...total) : paid.length ? Math.max(...paid) : money.length ? Math.max(...money) : null;
     const dates = [...String(text || '').matchAll(/(?<!\d)(\d{1,2})[./-](\d{1,2})[./-](\d{4}|\d{2})(?!\d)/g)].map(m => `${m[3].length === 2 ? '20' + m[3] : m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`).filter(d => isDate(d) && d >= '2023-10-07' && d <= today).sort();
     return { amount, date: dates.length ? dates[dates.length - 1] : null };
   }

@@ -47,6 +47,9 @@ test('קריאת סכום ותאריך מקבלה', () => {
   assert.deepEqual(R.parseReceipt('פנסיון הכלב השמח\nח.פ 512345678\nתאריך: 12/08/2026\nטלפון 03-5551234\n6 ימים x 80.00\nסה"כ לתשלום: 480.00', T), { amount: 480, date: '2026-08-12' });
   assert.deepEqual(R.parseReceipt('01.02.26\nסה״כ 1,250.50', T), { amount: 1250.5, date: '2026-02-01' }); assert.deepEqual(R.parseReceipt('שלום', T), { amount: null, date: null });
 });
+test('ספרות הכרטיס, מזומן ועודף לא נקראים כמחיר', () => {
+  for (const [x, n] of [['סה"כ לתשלום: 480.00\nשולם בכרטיס אשראי 4580', 480], ['סה"כ 500\nויזה מסתיימת ב 7731', 500], ['סה"כ: 350.00\nשולם במזומן 400.00\nעודף 50.00', 350], ['סה"כ שולם באשראי 4580 סך 480.00', 480], ['שולם: 220', 220], ['אינסטלטור 300.00\nמזומן 400.00', 300], ['סה"כ לפני מע"מ 410.00\nמע"מ 70.00\nסה"כ 480.00', 480], ['שולם בכרטיס אשראי 4580', null]]) assert.equal(R.parseReceipt(x, T).amount, n, x);
+});
 test('כל מסלול, שאלה והודעה קיימים בנתונים', () => {
   for (const t of DB.topics) for (const r of t.routes) assert.ok(DB.rules[r], r);
   for (const [id, r] of Object.entries(DB.rules)) { assert.ok(DB.submit[r.submit]); for (const e of Object.values(r.eras)) for (const c of e.checks) { assert.ok(DB.questions[c.q], id + c.q); if ('min' in c || 'is' in c || c.in) assert.ok(DB.fails[c.q], id + ' ' + c.q); } }

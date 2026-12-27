@@ -18,7 +18,12 @@ t('"כמה מגיע לי": בלי ימים מבקשים ימים, ועם ימי�
   const f = K.find('כמה מגיע לי?', null, me); assert.strictEqual(f[0].id, 'mine'); assert(f[0].text.includes('11,026') || f[0].text.includes('11026'));
 });
 t('שאלת המשך נשענת על השאלה הקודמת', () => assert.strictEqual(K.find('ומה צריך לצרף?', 'יש החזר על בייביסיטר?', docs)[0].id, 'refund-babysitter'));
-t('מצוקה: תמיד קווי עזרה, בלי AI', () => { for (const q of ['אני לא רוצה לחיות', 'חושב להתאבד']) assert.strictEqual(K.direct(q, K.find(q, null, docs), true).code, 'crisis'); assert(!K.crisis('יש החזר על בייביסיטר')); });
+t('מצוקה: תמיד קווי עזרה, בלי AI', () => { for (const q of ['אני לא רוצה לחיות', 'חושב להתאבד', 'נמאס לי מהחיים', 'אני חושב לשים לזה סוף', 'אין לי כוח יותר, אני מתפרק', 'I want to kill myself', "I don't want to live", 'עדיף שאמות', 'אני קורסת']) assert.strictEqual(K.direct(q, K.find(q, null, docs), true).code, 'crisis'); for (const q of ['יש החזר על בייביסיטר', 'הכלב שלי בעל חיים', 'אין לי כוח לבירוקרטיה', 'נמאס לי מהטפסים', 'לא מצליח להמשיך לשלב הבא', 'המכונה מתפרקת', 'יש ביטוח חיים?']) assert(!K.crisis(q), q); });
+t('"כמה מגיע לי" אחרי נושא אחר, ומספר ימים בתוך השאלה', () => {
+  assert.strictEqual(K.direct('כמה מגיע לי?', K.find('כמה מגיע לי?', 'איך מקבלים שובר נופש', docs), false).code, 'need_days'); assert.strictEqual(K.find('כמה מגיע לי?', 'כמה נקודות זיכוי מקבלים', me)[0].id, 'mine');
+  assert.strictEqual(K.find('כמה מגיע לי על זה?', 'יש החזר על בייביסיטר?', docs)[0].id, 'refund-babysitter');
+  assert.strictEqual(K.direct('כמה אני מקבל על 40 ימי מילואים?', K.find('כמה אני מקבל על 40 ימי מילואים?', null, docs), false).code, 'need_days');
+});
 t('בדיקת התשובה: מספר, קישור או מקור שלא נשלחו נדחים', () => {
   const f = K.find('איך מקבלים שובר נופש', null, me), ok = a => K.verify({ answer: a, used: ['vacation'] }, f);
   assert(ok('שובר נופש מגיע מ-45 ימים. לפי הפרטים שלך כ-3,055 ₪.').ok);

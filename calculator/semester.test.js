@@ -35,5 +35,11 @@ t('לוח מבחנים מטקסט', () => {
   assert.strictEqual(r.length, 2); assert.deepStrictEqual(r[1], { name: 'יסודות המימון', credits: 5, a: '2027-02-07', b: '2027-02-28', c: '2027-03-20' }); assert.strictEqual(r[0].credits, 4); assert(r[0].name.startsWith('סטטיסטיקה'));
 });
 t('תוכנית לימוד: מהחזרה, לפי סדר הבחינות', () => { const s = P([run('2027-01-01', 20)], [C('ב', { a: '2027-02-10' }), C('א', { a: '2027-02-01' })]).study; assert.deepStrictEqual(s.map(x => [x.name, x.from, x.to]), [['א', '2027-01-21', '2027-01-31'], ['ב', '2027-02-02', '2027-02-09']]); });
+t('מועדים שכבר עברו: לא ממליצים עליהם, ומסמנים שהמועד לבקשה עבר', () => {
+  const p = P([run('2026-11-01', 20)], [C('x', { a: '2026-11-15', b: '2026-12-20' }), C('y', { due: '2026-11-10' })]), e = p.courses[0].exam; assert(e.late && e.dates[1].past); assert(!e.acts.some(a => a.startsWith('לגשת'))); assert(e.acts[0].includes('כבר היה')); assert(p.deadlines.every(d => d.late));
+  const f = P([run('2027-01-28', 8)], [C('x', { a: '2027-02-01', b: '2027-02-25' })]); assert.strictEqual(f.courses[0].exam.late, false); assert(f.deadlines.every(d => !d.late));
+});
+t('מטלה בשירות של 13 ימים: מזכירים גם את סעיף 12 הימים', () => { const w = d => P([run('2026-12-20', d)], [C('x', { due: '2026-12-22' })]).courses[0].work.text; assert(w(13).includes('12 ימים')); assert(!w(12).includes('12 ימים')); });
+t('סטטיסטיקה 1 וסטטיסטיקה 2 הם שני קורסים', () => { const r = S.parseSchedule('סטטיסטיקה 1 01/02/2027\nסטטיסטיקה 2 05/02/2027\nמימון 3 09/02/2027'); assert.deepStrictEqual(r.map(c => [c.name, c.credits]), [['סטטיסטיקה 1', null], ['סטטיסטיקה 2', null], ['מימון', 3]]); });
 t('קלט פגום נדחה', () => { assert.throws(() => P([{ from: '2027-02-30', to: '2027-03-01' }])); assert.throws(() => P([{ from: '2027-02-10', to: '2027-02-01' }])); assert.throws(() => P([])); });
 console.log(`\n${n} קבוצות בדיקה עברו`);

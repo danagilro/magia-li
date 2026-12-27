@@ -11,6 +11,7 @@ t('עוצרים לפני טעות', () => {
   const bad = (id, v, w, today = TODAY) => assert(S.check(T(id), v, DB, today).bad.some(x => x.includes(w)), id + ' ' + w);
   bad('home', { sf: '2026-06-01', st: '2026-06-20', date: '2026-07-01' }, 'מחוץ לימי השירות'); bad('idle', { sf: '2026-02-01', st: '2026-04-01' }, 'צו 8'); bad('idle', { sf: '2025-10-01', st: '2025-12-20' }, '30 ימים', '2026-01-05');
   bad('spouse_self', { got: 'לא' }, 'קודם'); bad('gear', { sf: '2026-06-20', st: '2026-06-01' }, 'לפני ההתחלה'); bad('road6', { date: '2026-06-20', to: '2026-06-01' }, 'תאריך הסיום'); bad('home', { date: '2023-01-01' }, '7.10.2023');
+  bad('gear', { sf: '2026-03-01', st: '2026-03-20', date: '2026-08-15' }, 'מחוץ לימי השירות'); bad('car', { sf: '2026-03-01', st: '2026-03-20', date: '2026-08-15' }, 'מחוץ לימי השירות'); bad('idle', { sf: '2025-06-01', st: '2025-06-05' }, '45 ימי'); assert.deepStrictEqual(S.check(T('idle'), { sf: '2025-06-01', st: '2025-07-15' }, DB, TODAY).bad, []); assert(S.check(T('spouse_idle'), { sf: '2025-06-01', st: '2025-06-10' }, DB, TODAY).warn.some(x => x.includes('ברצף')));
   const w = S.check(T('trip'), { date: '2026-08-20', order: '2026-08-01' }, DB, TODAY).warn; assert(w.some(x => x.includes('שבועיים'))); assert.strictEqual(S.check(T('trip'), { date: '2024-08-20', order: '2024-08-01' }, DB, TODAY).warn.length, 0);
 });
 t('מזהים פרטים שהטופס אוסר, ולא מסמנים סתם', () => {

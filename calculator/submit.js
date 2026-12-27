@@ -39,6 +39,9 @@
     if (dl && dl < today) bad.push(`המועד האחרון להגשה עבר ב-${day(dl)}.`);
     if (topic.warOnly && isDate(v.sf) && v.sf > DB.war_to) bad.push('המענק הזה הוא רק על שירות בצו 8 עד 31/12/2025.');
     if (topic.minAfter && isDate(v.st) && add(v.st, topic.minAfter) > today) bad.push(`בטופס מצהירים שעברו ${topic.minAfter} ימים מסוף השירות. אפשר להגיש מ-${day(add(v.st, topic.minAfter))}.`);
+    const run = isDate(v.sf) && isDate(v.st) ? diff(v.sf, v.st) + 1 : null;
+    if (topic.minRun && run > 0 && run < topic.minRun) bad.push(`המענק דורש לפחות ${topic.minRun} ימי מילואים ברצף, ולפי התאריכים היו ${run === 1 ? 'יום אחד' : run + ' ימים'}.`);
+    if (topic.askRun && run > 0 && run < topic.askRun) warn.push(`המענק דורש ${topic.askRun} ימי מילואים, ובתקנון כתוב שהם צריכים להיות ברצף. לפי התאריכים היו ${run === 1 ? 'יום אחד' : run + ' ימים'}, אז כדאי לבדוק מול הקרן לפני ההגשה.`);
     if (topic.inService && isDate(v.date) && isDate(v.sf) && isDate(v.st) && (v.date < v.sf || v.date > v.st)) bad.push('התאריך מחוץ לימי השירות שכתבת, והקרן דורשת שיהיה בתוכם.');
     if (isDate(v.sf) && isDate(v.st) && v.sf <= DB.war_to && v.st > DB.war_to) warn.push('השירות חוצה את סוף 2025. לפני ואחרי 31/12/2025 הכללים שונים, אז כדאי לבדוק לאיזו תקופה שייכת ההוצאה.');
     if (v.got === 'לא') bad.push('קודם מגישים בקשה לפיצוי על אובדן הכנסה לעצמאים, ורק אחרי שהיא מאושרת מבקשים את המענק.');
@@ -89,10 +92,8 @@
       rows: [{ f: 'נושא פניה', v: A.subject }, { f: 'בחירת נושא לערעור', v: v.subject }, { f: 'מספר הפניה בגינה מוגש הערעור', v: v.num || '', copy: 1 }, ...(isNaN(amount(v.amount)) ? [] : [{ f: 'סכום מבוקש', v: String(amount(v.amount)), copy: 1 }])] };
   }
   const letter = (id, v, DB) => fill(DB.letters.find(l => l.id === id).body, v);
-  function ics(title, date, text, uid) {
-    const d = x => x.replace(/-/g, ''), esc = s => s.replace(/[\\,;]/g, '\\$&').replace(/\n/g, '\\n');
-    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//magia-li//he', 'BEGIN:VEVENT', `UID:${uid}@magia-li`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`, `DTSTART;VALUE=DATE:${d(date)}`, `DTEND;VALUE=DATE:${d(add(date, 1))}`, `SUMMARY:${esc(title)}`, `DESCRIPTION:${esc(text)}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-  }
+  // קובץ היומן נבנה במקום אחד: agenda.js
+  const ics = (title, date, text, uid) => (typeof module !== 'undefined' && module.exports ? require('./agenda.js') : root.Agenda).ics([{ id: uid, date, title, note: text }]);
   const API = { isDate, day, add, diff, business, fill, amount, scan, deadline, check, build, files, isLocked, appeal, letter, ics };
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.Submit = API;
 })(typeof window !== 'undefined' ? window : globalThis);

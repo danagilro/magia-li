@@ -30,7 +30,7 @@
 <div class="shade"><section class="slip" id="slip" aria-label="בדיקת קבלה">
 <div id="start">
 <div id="ways"><h2>על מה שילמת?</h2><div class="start2">
-<label class="tile" id="drop"><input class="sr" type="file" id="file" accept="image/*"><img src="../ui/icons/receipt.webp" alt="">לצלם או להעלות קבלה<small>נקראת במכשיר שלך. לא נשלחת ולא נשמרת.</small></label>
+<label class="tile" id="drop"><input class="sr" type="file" id="file" accept="image/*,application/pdf"><img src="../ui/icons/receipt.webp" alt="">לצלם או להעלות קבלה<small>נקראת במכשיר שלך. לא נשלחת ולא נשמרת.</small></label>
 <div class="opts" id="common"></div></div>
 <form class="free" id="free" novalidate><label class="sr" for="q0">על מה שילמת, במילים שלך</label><input id="q0" maxlength="120" placeholder="או במילים שלך: פנסיון לכלב" autocomplete="off"><button class="btn">המשך</button></form>
 </div>
@@ -55,6 +55,7 @@
 <script src="../data/benefits.js"></script>
 <script src="../calculator/receipts.js"></script>
 <script src="../calculator/agenda.js"></script>
+<script src="../calculator/ocr.js"></script>
 <script src="../ui/app.js"></script>
 <script>
 {
@@ -101,7 +102,7 @@ $('pay').onsubmit = e => {
   for(const k of ['what','amount','date']) $(k).setAttribute('aria-invalid', String(!!bad && bad[0] === k));
   $('err').hidden = !bad; if(bad){ $('err').textContent = bad[1]; $(bad[0]).focus(); return; }
   exp = {amount, date, what}; trail = []; for(const k in A) if(!KEEP.includes(k)) delete A[k];
-  const c = Receipts.classify(what, DB), id = forced; forced = null;
+  const c = Receipts.classify(what, DB), id = forced || (DB.topics.find(t => t.title === what) || {}).id; forced = null;
   if(id) setTopic(id); else if(c.topics.length) setTopic(c.topics[0]); else if(c.offer && offers(c.offer).length) showOffers(c.offer); else choose();
 };
 const setTopic = id => { topic = DB.topics.find(t => t.id === id); next(); };
@@ -175,36 +176,28 @@ function withMili(r){
   location.href = '../submit/';
 }
 function remind(r){
-  const t = Date.parse(today), at = new Date(Math.min(Date.parse(r.deadline), Math.max(t + 864e5, Date.parse(r.deadline) - 14 * 864e5))), ymd = d => d.toISOString().slice(0, 10).replace(/-/g, '');
-  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//magia-li//he','BEGIN:VEVENT',`UID:${r.id}-${Date.now()}@magia-li`,`DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`,`DTSTART;VALUE=DATE:${ymd(at)}`,`DTEND;VALUE=DATE:${ymd(new Date(+at + 864e5))}`,`SUMMARY:להגיש לקרן הסיוע: ${r.title}`,`DESCRIPTION:המועד האחרון: ${day(r.deadline)}. ${DB.page}`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const t = Date.parse(today), at = new Date(Math.min(Date.parse(r.deadline), Math.max(t + 864e5, Date.parse(r.deadline) - 14 * 864e5)));
+  const ics = Agenda.ics([{id:`${r.id}-${exp.date || ''}-${exp.amount || ''}`, date:at.toISOString().slice(0, 10), title:`להגיש לקרן הסיוע: ${r.title}`, note:`המועד האחרון: ${day(r.deadline)}. ${DB.page}`}]);
   const u = URL.createObjectURL(new Blob([ics], {type:'text/calendar'})), a = el('a', {href:u, download:'magia-li.ics'}); a.click(); setTimeout(() => URL.revokeObjectURL(u), 5000); mili('cal', 'שמרתי קובץ תזכורת. פותחים אותו והוא נכנס ליומן.');
 }
 
 // קריאת הקבלה בתוך הדפדפן (Tesseract). הספרייה יורדת מהרשת, והתמונה לא יוצאת מהמכשיר
-const LIB = 'https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/';
-let lib = null;
-const load = () => lib ||= new Promise((ok, no) => { const s = el('script', {src:LIB + 'tesseract.min.js', integrity:'sha384-2BQ3U3OdKOb0Uczxqr41I9UvZkzr4V9Hv8uSzMMZAlmhsFClvdZX5wi5fDCzG+tM', crossOrigin:'anonymous', onload:ok, onerror:() => { lib = null; s.remove(); no(new Error('load')); }}); document.head.append(s); });
 const stat = t => { $('stat').hidden = false; $('stat').textContent = t; };
 async function read(file){
-  if(!file.type.startsWith('image/')){ viaPhoto = true; ways(false); stat('אני יודעת לקרוא תמונות. אפשר לצלם מסך של הקבלה, או לכתוב את הפרטים כאן.'); return; }
-  viaPhoto = true; forced = null; ways(false); mili('form', 'קוראת את הקבלה…'); stat('קוראת את הקבלה. בפעם הראשונה זה יכול לקחת כחצי דקה.'); let w;
-  const stop = new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 90000));
+  if(!Ocr.accepts(file)){ viaPhoto = true; ways(false); stat('אני יודעת לקרוא תמונות וקובצי PDF. אפשר לצלם מסך של הקבלה, או לכתוב את הפרטים כאן.'); return; }
+  viaPhoto = true; forced = null; ways(false); mili('form', 'קוראת את הקבלה…'); stat('קוראת את הקבלה. בפעם הראשונה זה יכול לקחת כחצי דקה.');
   try{
-    const bmp = await createImageBitmap(file, {imageOrientation:'from-image'}), k = Math.min(2, 1900 / Math.max(bmp.width, bmp.height)), c = el('canvas', {width:Math.round(bmp.width * k), height:Math.round(bmp.height * k)}), g = c.getContext('2d');
-    g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height); bmp.close();
-    await Promise.race([load(), stop]);
-    w = await Promise.race([Tesseract.createWorker(['heb','eng'], 1, {workerPath:LIB + 'worker.min.js', corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0'}), stop]);
-    await w.setParameters({tessedit_pageseg_mode:'6'});
-    const {data} = await Promise.race([w.recognize(c, {rotateAuto:true}, {text:true, blocks:true}), stop]), p = Receipts.parseReceipt(data.text, today), t = Receipts.classify(data.text, DB, {ocr:true}).topics[0];
+    let {text, words} = await Ocr.read(file), p = Receipts.parseReceipt(text, today), t = Receipts.classify(text, DB, {ocr:true}).topics[0];
+    // צילום עם צל: מנקים את הרקע ומנסים שוב
+    if(!p.amount){ stat('הצילום קצת כהה. מנקה אותו וקוראת שוב.'); for(const x of (await Ocr.read(file, {table:true})).passes){ const q = Receipts.parseReceipt(x.text, today); if(!q.amount) continue; words = x.words; p = {amount:q.amount, date:q.date || p.date}; t ||= Receipts.classify(x.text, DB, {ocr:true}).topics[0]; break; } }
     // סכום שלא נקרא בביטחון לא נכנס. עדיף שדה ריק מסכום שגוי
-    const words = (data.blocks || []).flatMap(b => b.paragraphs).flatMap(x => x.lines).flatMap(x => x.words), num = x => +x.text.replace(/[^\d.]/g, '');
+    const num = x => +x.text.replace(/[^\d.]/g, '');
     if(p.amount && Math.max(0, ...words.filter(x => num(x) === p.amount).map(x => x.confidence)) < 75) p.amount = null;
     if(t) $('what').value = DB.topics.find(x => x.id === t).title; if(p.amount) $('amount').value = p.amount; if(p.date) $('date').value = p.date;
     const miss = [!t && 'על מה שילמת', !p.amount && 'סכום', !p.date && 'תאריך'].filter(Boolean);
     stat(miss.length === 3 ? 'לא הצלחתי לקרוא את הקבלה. אפשר לצלם שוב, ישר ומואר, או לכתוב את הפרטים.' : miss.length ? `קראתי חלק. חסר: ${miss.join(', ')}. כדאי להשוות את השאר לקבלה.` : 'קראתי. כדאי להשוות לקבלה ולתקן אם צריך.');
     mili(miss.length === 3 ? 'peek' : 'form', miss.length === 3 ? 'הצילום הזה קשה לי.' : 'זה מה שראיתי. נכון?');
   }catch(e){ console.warn('receipt reader:', e && e.message); stat('הקריאה לא עבדה כרגע. אפשר לכתוב את הפרטים כאן, והבדיקה תהיה אותו דבר.'); mili('peek', 'אפשר גם לכתוב לי.'); }
-  finally{ try{ await w?.terminate(); }catch{} }
 }
 $('file').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if(f) read(f); };
 }

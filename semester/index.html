@@ -25,6 +25,7 @@
 .saved{display:flex;align-items:center;gap:16px;background:var(--t2);border-radius:var(--r);padding:14px 20px;margin-top:16px;animation:popm .5s var(--spring) both}.saved[hidden]{display:none}.saved img{width:76px;height:76px;object-fit:contain;flex:none}.saved b{display:block;font:700 24px/1.2 var(--h);color:var(--ink)}.saved span{display:block;font-size:17px;margin-top:4px}@media(max-width:600px){.saved{gap:10px;padding:14px}.saved img{width:64px;height:64px}.saved b{font-size:20px}}@media(prefers-reduced-motion:reduce){.saved{animation:none}}
 .letter{white-space:pre-wrap;background:var(--t);border-radius:var(--r);padding:18px 20px;margin-top:12px}
 @media(max-width:900px){.top3{grid-template-columns:1fr}.line{grid-template-columns:1fr}.line ul{grid-column:1}.row{grid-template-columns:1fr 1fr}.row .rm{grid-column:1/-1;justify-self:start}.tools{grid-template-columns:1fr}}.seg span{background:#fff;border:2px solid var(--ink)}.seg input:checked+span{background:var(--ink)}.course{background:none;border:2px solid var(--ink)}.top3>div{background:none;border-top:3px solid var(--ink);border-radius:0;padding:12px 0}
+@media(min-width:901px){.course .f input[type=date]{font-size:15px;padding:0 6px}}
 </style>
 </head>
 <body class="tool" data-area="study">
@@ -39,10 +40,10 @@
 <form id="form" novalidate>
 <div class="step" data-s="0"><h2>מתי השירות?<small>גם תאריכים עתידיים לפי הצו</small></h2>
 <div class="seg" role="radiogroup" aria-label="סמסטר"><label><input class="sr" type="radio" name="sem" value="a" checked><span>סמסטר א׳</span></label><label><input class="sr" type="radio" name="sem" value="b"><span>סמסטר ב׳</span></label></div>
-<label class="photo"><input class="sr" type="file" id="f3010" accept="image/*"><span>להעלות צילום של טופס 3010</span></label>
+<label class="photo"><input class="sr" type="file" id="f3010" accept="image/*,application/pdf"><span>להעלות טופס 3010, תמונה או PDF</span></label>
 <div id="periods"></div><button class="link" type="button" id="addP">עוד תקופת שירות</button></div>
 <div class="step" data-s="1" hidden><h2>אילו קורסים ומבחנים?<small>אפשר לצלם את לוח המבחנים, להדביק אותו, או למלא ידנית</small></h2>
-<div class="tools"><label class="photo"><input class="sr" type="file" id="fex" accept="image/*"><span>לצלם לוח מבחנים</span></label><button class="ghost" type="button" id="paste">להדביק טקסט</button></div>
+<div class="tools"><label class="photo"><input class="sr" type="file" id="fex" accept="image/*,application/pdf"><span>לצלם לוח מבחנים</span></label><button class="ghost" type="button" id="paste">להדביק טקסט</button></div>
 <div id="pbox" hidden><label class="f" style="margin-top:12px">שורה לכל קורס: שם, נ״ז ותאריכי המועדים<textarea id="ptxt" placeholder="סטטיסטיקה 4 נ״ז 01/02/2027 25/02/2027"></textarea></label><button class="ghost" type="button" id="pgo">להוסיף לרשימה</button></div>
 <div id="courses"></div><button class="link" type="button" id="addC">עוד קורס</button></div>
 <div class="more step" data-s="2" hidden><h2>רוצה תוכנית מדויקת יותר?<small>הכול כאן לא חובה. הממוצע עוזר לי לבדוק מה כדאי להפוך ל״עובר״.</small></h2>
@@ -61,6 +62,7 @@
 <footer><div class="wrap">מילי מחשבת לפי מתווה המילואים של רייכמן לתשפ״ז ולפי תקנון הלימודים, כפי שנבדקו ב-24/12/2026. ההחלטה הסופית היא של האוניברסיטה.</div></footer>
 <script src="../data/reichman-2027.js"></script>
 <script src="../calculator/semester.js"></script>
+<script src="../calculator/agenda.js"></script>
 <script src="../calculator/form-reader.js"></script>
 <script src="../calculator/ocr.js"></script>
 <script src="../ui/app.js"></script>
@@ -92,10 +94,10 @@ const nextStep = () => { if([okP, okC][at]()) stepTo(at + 1); }; $('nx').onclick
 $('addP').onclick = () => { P.push({from:'', to:''}); drawP(); $('periods').lastElementChild.querySelector('input').focus(); };
 $('addC').onclick = () => { if(C.length >= 16) return stat('אפשר עד 16 קורסים.'); C.push({}); drawC(); $('courses').lastElementChild.querySelector('input').focus(); };
 $('paste').onclick = () => { $('pbox').hidden = !$('pbox').hidden; if(!$('pbox').hidden) $('ptxt').focus(); };
-const used = c => c.name || c.a || c.b || c.grade;
+const used = c => c.name || c.a || c.b || c.c || c.due || c.grade;
 function addCourses(list, from){ if(!list.length){ stat('לא מצאתי שורות עם שם קורס ותאריך. אפשר למלא ידנית.'); return; } C = [...C.filter(used), ...list.map(c => ({...c, credits:c.credits ?? ''}))].slice(0, 16); drawC(); stat(`הוספתי ${list.length} קורסים ${from}. חשוב להשוות כל שורה ללוח המקורי.`); mili('form', 'זה מה שראיתי. נכון?'); }
 $('pgo').onclick = () => { addCourses(Semester.parseSchedule($('ptxt').value), 'מהטקסט'); };
-async function photo(input, fn){ const f = input.files[0]; input.value = ''; if(!f) return; if(!f.type.startsWith('image/')) return stat('אני יודעת לקרוא תמונות. אפשר לצלם מסך.'); stat('קוראת את התמונה. בפעם הראשונה זה יכול לקחת כחצי דקה.'); mili('form', 'קוראת…'); try{ fn(await Ocr.read(f, {table:true})); }catch(e){ console.warn('reader:', e && e.message); stat('הקריאה לא עבדה כרגע. אפשר למלא ידנית.'); mili('peek', 'אפשר גם למלא ידנית.'); } }
+async function photo(input, fn){ const f = input.files[0]; input.value = ''; if(!f) return; if(!Ocr.accepts(f)) return stat('אני יודעת לקרוא תמונות וקובצי PDF.'); stat('קוראת את הקובץ. בפעם הראשונה זה יכול לקחת כחצי דקה.'); mili('form', 'קוראת…'); try{ fn(await Ocr.read(f, {table:true})); }catch(e){ console.warn('reader:', e && e.message); stat('הקריאה לא עבדה כרגע. אפשר למלא ידנית.'); mili('peek', 'אפשר גם למלא ידנית.'); } }
 $('f3010').onchange = e => photo(e.target, r => { const x = FormReader.fromPasses(r.passes, today); if(!x.ok){ stat('לא מצאתי תאריכי שירות בתמונה. אפשר למלא ידנית.'); mili('peek', 'אפשר גם למלא ידנית.'); return; } P = x.periods.map(p => ({from:p.from, to:p.to})); drawP(); stat(`מצאתי ${P.length === 1 ? 'תקופה אחת' : P.length + ' תקופות'}. חשוב להשוות לטופס.${x.warnings.includes('differ') ? ' שתי הקריאות לא הסכימו, אז כדאי לבדוק היטב.' : ''}`); mili('form', 'אלה התאריכים?'); });
 $('fex').onchange = e => photo(e.target, r => { const l = r.passes.map(p => Semester.parseSchedule(p.text)).sort((a, b) => b.length - a.length)[0]; addCourses(l, 'מהתמונה'); });
 const dec = v => { const s = String(v ?? '').trim(); return s === '' ? null : /^\d+(\.\d+)?$/.test(s) ? +s : NaN; };
@@ -112,7 +114,7 @@ $('form').onsubmit = e => {
   try{ result(Semester.plan(inp, R, today), inp); }catch(x){ console.error(x); $('err').hidden = false; $('err').textContent = 'אחד התאריכים לא תקין. כדאי לבדוק שוב.'; }
 };
 function track(c, runs, lo, hi){ const at = s => (Date.parse(s) / 864e5 - lo) / (hi - lo) * 100, t = el('div', {className:'track'});
-  t.setAttribute('role', 'img'); t.setAttribute('aria-label', c.exam.dates.map(d => `מועד ${HE[d.moed]} ${day(d.date)}${d.blocked ? ', מתנגש עם השירות' : ', פנוי'}`).join('. '));
+  t.setAttribute('role', 'img'); t.setAttribute('aria-label', c.exam.dates.map(d => `מועד ${HE[d.moed]} ${day(d.date)}${d.blocked ? ', מתנגש עם השירות' : d.past ? ', כבר היה' : ', פנוי'}`).join('. '));
   for(const r of runs){ const a = Math.max(0, (r.f - lo) / (hi - lo) * 100), b = Math.min(100, (r.t + 1 - lo) / (hi - lo) * 100); if(b > a) t.append(el('span', {className:'srv', style:{insetInlineStart:a + '%', width:b - a + '%'}})); }
   c.exam.dates.forEach((d, i) => t.append(el('span', {className:'pt' + (d.blocked ? ' x' : ''), textContent:HE[d.moed][0], title:day(d.date), style:{insetInlineStart:at(d.date) + '%', animationDelay:.2 + i * .15 + 's'}}))); return t; }
 function letter(p, inp){ const x = [], pr = p.runs.map(r => `${day(new Date(r.f * 864e5).toISOString().slice(0, 10))}–${day(new Date(r.t * 864e5).toISOString().slice(0, 10))}`).join(', ');
@@ -120,13 +122,13 @@ function letter(p, inp){ const x = [], pr = p.runs.map(r => `${day(new Date(r.f 
   if(p.convert && p.convert.pick.length) x.push(`המרת הציון ל״עובר״ בקורסים: ${p.convert.pick.join(', ')}.`);
   if(!x.length) x.push('לבדוק אילו התאמות מגיעות לי לפי מתווה המילואים.');
   return `שלום רב,\n\nאני בתואר ראשון, ומשרת/ת במילואים בתאריכים ${pr}: ${p.days} ימים ב${R.semesters[inp.semester].title}${p.group ? `. לפי מתווה תשפ״ז נראה שזו קבוצת זכאות ${p.group}` : ''}.\n\nאבקש:\n${x.map((t, i) => `${i + 1}. ${t}`).join('\n')}\n\nמצורף אישור שירות (טופס 3010, או צו קריאה אם השירות עוד לא הסתיים).\n\nתודה,\n[שם מלא]`; }
-function calendar(p, note){ const e = s => s.replace(/[\\;,]/g, '\\$&'), ymd = s => s.replace(/-/g, ''), ev = [...p.deadlines.map(d => ({date:d.date, t:d.text})), ...p.courses.flatMap(c => c.exam.dates.filter(d => !d.blocked).map(d => ({date:d.date, t:`${c.name}, מועד ${HE[d.moed]}`})))];
-  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//magia-li//he', ...ev.flatMap((x, i) => ['BEGIN:VEVENT', `UID:sem-${i}-${Date.now()}@magia-li`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`, `DTSTART;VALUE=DATE:${ymd(x.date)}`, `DTEND;VALUE=DATE:${ymd(Semester.add(x.date, 1))}`, `SUMMARY:${e(x.t)}`, 'END:VEVENT']), 'END:VCALENDAR'].join('\r\n');
-  note.hidden = false; if(!ev.length){ note.replaceChildren('אין כרגע מועדים לשמור ביומן.'); return; }
+function calendar(p, note){ const ev = [...p.deadlines.filter(d => !d.late).map(d => ({date:d.date, title:d.text})), ...p.courses.flatMap(c => c.exam.dates.filter(d => !d.blocked && !d.past).map(d => ({date:d.date, title:`${c.name}, מועד ${HE[d.moed]}`})))].map(x => ({...x, id:`sem-${x.title}`}));
+  note.hidden = false; if(!ev.length){ note.replaceChildren('אין תאריכים עתידיים לשמור ביומן.'); return; }
+  const ics = Agenda.ics(ev);
   const u = URL.createObjectURL(new Blob([ics], {type:'text/calendar'})); el('a', {href:u, download:'magia-li-semester.ics'}).click(); setTimeout(() => URL.revokeObjectURL(u), 5000);
   note.replaceChildren(el('img', {src:'../mili/cal.webp', alt:''}), el('div', {}, el('b', {textContent:'נשמר. מילי תזכיר לך.'}), el('span', {textContent:'פותחים את הקובץ שירד, וכל המועדים נכנסים ליומן.'}))); note.scrollIntoView({block:'nearest', behavior:matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); }
 function result(p, inp){
-  const all = p.courses.flatMap(c => c.exam.dates.map(d => Date.parse(d.date) / 864e5)), lo = Math.min(...all, ...p.runs.map(r => r.f)) - 4, hi = Math.max(...all, ...p.runs.map(r => r.t)) + 5, v = p.convert, ex = p.courses.filter(c => c.exam.dates.length || c.work);
+  const all = p.courses.flatMap(c => c.exam.dates.map(d => Date.parse(d.date) / 864e5)), lo = Math.min(...all, ...p.runs.map(r => r.f)) - 4, hi = Math.max(...all, ...p.runs.map(r => r.t)) + 5, v = p.convert, next = p.deadlines.find(d => !d.late), ex = p.courses.filter(c => c.exam.dates.length || c.work);
   // לתוכנית ההשלמה עוברים שמות הקורסים, המועד הפנוי הבא וימי השירות. דרך הלשונית בלבד
   const iso = n => new Date(n * 864e5).toISOString().slice(0, 10), study = () => el('div', {className:'acts', style:{marginTop:'16px'}}, btn('לבנות לו״ז השלמה', 'btn', () => { UI.put('magia-study-in', JSON.stringify({courses:p.courses.map(c => ({name:c.name, exam:(c.exam.dates.find(d => !d.blocked && d.date > today) || {}).date || ''})), off:p.runs.map(r => ({from:iso(r.f), to:iso(r.t)}))})); location.href = '../study/'; }));
   const txt = el('div', {className:'letter', contentEditable:'true', textContent:letter(p, inp)}); txt.setAttribute('role', 'textbox'); txt.setAttribute('aria-multiline', 'true'); txt.setAttribute('aria-label', 'טקסט הבקשה, אפשר לערוך');
@@ -137,13 +139,13 @@ function result(p, inp){
     el('div', {className:'top3'},
       el('div', {}, el('b', {className:'big', textContent:p.group ? `קבוצה ${p.group}` : 'בלי קבוצה'}), el('p', {textContent:p.why + '.' + (p.next ? ` עוד ${p.next.days === 1 ? 'יום אחד' : p.next.days + ' ימים'} בסמסטר, ומגיעים לקבוצה ${p.next.group}.` : '')})),
       v && v.pick.length ? el('div', {}, el('b', {className:'big', textContent:v.after}), el('p', {textContent:`${v.whole ? 'הממוצע הכולל' : 'ממוצע הקורסים שהזנת'} אחרי ההמרה, במקום ${v.before}.`})) : el('div', {}, el('b', {className:'big', textContent:p.courses.filter(c => c.exam.special).length}), el('p', {textContent:'קורסים שמגיע בהם מועד מיוחד, כי שני המועדים מתנגשים.'})),
-      el('div', {}, el('b', {className:'big', textContent:p.deadlines.length ? short(p.deadlines[0].date) : 'אין'}), el('p', {textContent:p.deadlines.length ? `המועד הראשון: ${p.deadlines[0].text}.` : 'בקשות עם מועד אחרון.'}))),
+      el('div', {}, el('b', {className:'big', textContent:next ? short(next.date) : p.deadlines.length ? 'מיד' : 'אין'}), el('p', {textContent:next ? `המועד הראשון: ${next.text}.` : p.deadlines.length ? 'המועד להגשת הבקשה עבר. כדאי לפנות עכשיו למינהל הסטודנטים.' : 'בקשות עם מועד אחרון.'}))),
     study(),
     UI.tabs([ex.length && ['לאיזה מועד', [el('div', {className:'leg'}, el('span', {}, el('i', {className:'s'}), 'שירות'), el('span', {}, el('i'), 'מועד פנוי'), el('span', {}, el('i', {className:'x'}), 'מתנגש')),
-      ex.map(c => el('div', {className:'line'}, el('b', {textContent:c.name}), c.exam.dates.length ? track(c, p.runs, lo, hi) : el('span'), el('ul', {}, c.exam.dates.length > 0 && el('li', {textContent:c.exam.dates.map(d => `${HE[d.moed]} ${short(d.date)}${d.blocked === 'after' ? ' (סמוך לשחרור)' : ''}`).join(' · ')}), (c.exam.acts.length ? c.exam.acts : c.exam.dates.length ? ['אין התנגשות.'] : []).map(t => el('li', {textContent:t})), c.work && c.work.status !== 'ok' && el('li', {textContent:`מטלה ב-${short(c.work.date)}: ${c.work.text}`}), c.exam.by && el('li', {className:'by', textContent:`לבקש עד ${day(c.exam.by)}`}))))]],
+      ex.map(c => el('div', {className:'line'}, el('b', {textContent:c.name}), c.exam.dates.length ? track(c, p.runs, lo, hi) : el('span'), el('ul', {}, c.exam.dates.length > 0 && el('li', {textContent:c.exam.dates.map(d => `${HE[d.moed]} ${short(d.date)}${d.blocked === 'after' ? ' (סמוך לשחרור)' : d.past ? ' (כבר היה)' : ''}`).join(' · ')}), (c.exam.acts.length ? c.exam.acts : c.exam.dates.length ? ['אין התנגשות.'] : []).map(t => el('li', {textContent:t})), c.work && c.work.status !== 'ok' && el('li', {textContent:`מטלה ב-${short(c.work.date)}: ${c.work.text}`}), c.exam.by && el('li', {className:'by', textContent:c.exam.late ? `המועד לבקשה היה ${day(c.exam.by)}. כדאי לפנות מיד למינהל הסטודנטים.` : `לבקש עד ${day(c.exam.by)}`}))))]],
     v && ['מה ל״עובר״', [el('p', {className:'why', textContent:v.pick.length ? `הכי משתלם: ${v.pick.join(', ')}. הממוצע עולה מ-${v.before} ל-${v.after}.` : v.quota ? 'כרגע לא כדאי להמיר. אף צירוף מותר לא מעלה את הממוצע.' : inp.usedCourses >= R.pass.degree_max ? 'ניצלת את כל ההמרות שמותרות בתואר.' : 'ההמרה פתוחה מקבוצה 2 ומעלה.'}), v.pick.length > 0 && el('p', {className:'help', textContent:`עודף ציוני ״עובר״ עלול להיראות פחות טוב למעסיקים ולתואר שני, אז כדאי לשקול.${v.room === null ? ' לא הזנת כמה נ״ז בתואר, אז צריך לוודא שההמרות לא עוברות 10% מהן.' : ''}`})]],
     (p.deadlines.length > 0 || p.study.some(s => s.days)) && ['תאריכים', [
-      p.deadlines.length > 0 && el('div', {}, el('h3', {style:{marginTop:'0'}, textContent:'עד מתי לבקש'}), el('ul', {className:'dates'}, p.deadlines.map(d => el('li', {}, el('b', {textContent:day(d.date)}), el('span', {textContent:d.text}))))),
+      p.deadlines.length > 0 && el('div', {}, el('h3', {style:{marginTop:'0'}, textContent:'עד מתי לבקש'}), el('ul', {className:'dates'}, p.deadlines.map(d => el('li', {}, el('b', {textContent:day(d.date)}), el('span', {textContent:d.text + (d.late ? '. המועד עבר, כדאי לפנות מיד למינהל הסטודנטים.' : '')}))))),
       p.study.some(s => s.days) && el('div', {}, el('h3', {textContent:'איך להתכונן אחרי החזרה'}), el('ul', {className:'dates'}, p.study.filter(s => s.days).map(s => el('li', {}, el('b', {textContent:`${short(s.from)}–${short(s.to)}`}), el('span', {textContent:`${s.name}: ${s.days === 1 ? 'יום אחד' : s.days + ' ימים'} עד מועד ${HE[s.moed]}`}))))), study()]],
     ['הבקשה שלי', [el('p', {className:'help', textContent:'שולחים לרכזת המסלול דרך המרכז האישי.'}), txt, el('div', {className:'acts'}, copy, btn('לשמור הכול ביומן', 'ghost', () => calendar(p, note))), note]],
     ['עוד מגיע לך', el('ul', {}, p.rights.map(t => el('li', {textContent:t})))]]),

@@ -12,8 +12,8 @@
     groups: { 1: 10, 2: 21, 3: 35 }, year_group2: 35, pre: { from: '2026-08-01', to: '2026-10-31', min: 60 },
     pass: { 2: 2, 3: 3, 4: 3, min_grade: 55, degree_max: 5, degree_share: 0.1 },
     exempt: { 2: 6, 3: 8, 4: 8, degree_max: 10 },
-    exam: { after_days: 4, min_period: 4, streak: 10, total: 19, waive_streak: 2, request_days: 14 },
-    work: { after_days: 4, min_period: 4, exempt_over: 14, request_days: 7 },
+    exam: { after_days: 4, min_period: 4, streak: 10, total: 19, period_total: 10, waive_streak: 2, request_days: 14 },
+    work: { after_days: 4, min_period: 4, exempt_over: 14, exempt_chapter: 12, request_days: 7 },
     notice: { over_days: 12, before_days: 14 }
   };
   // עובדות לצ׳אט של מילי, במבנה של chat/knowledge.js

@@ -30,9 +30,12 @@
   }
   const state = (x, today) => x.done ? 'done' : x.due && x.due < today ? 'late' : x.on === today ? 'today' : 'next';
   const order = list => [...list].sort((a, b) => String(a.on || '9999').localeCompare(String(b.on || '9999')) || String(a.due || '9999').localeCompare(String(b.due || '9999')));
+  // לפי התקן: עד 75 בתים בשורה, בלי לחתוך אות עברית באמצע, וסיום שורה גם בסוף הקובץ
+  const bytes = c => { const n = c.codePointAt(0); return n < 128 ? 1 : n < 2048 ? 2 : n < 65536 ? 3 : 4; };
+  function fold(line) { let out = '', n = 0; for (const c of line) { const b = bytes(c); if (n + b > 75) { out += '\r\n '; n = 1; } out += c; n += b; } return out; }
   function ics(events, stamp) {
     const d = s => s.replace(/-/g, ''), esc = s => String(s).replace(/[\\,;]/g, '\\$&').replace(/\r?\n/g, '\\n'), at = stamp || new Date().toISOString().replace(/[-:]|\.\d+/g, '');
-    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//magia-li//he', ...events.flatMap(e => ['BEGIN:VEVENT', `UID:${encodeURIComponent(e.id)}@magia-li`, `DTSTAMP:${at}`, `DTSTART;VALUE=DATE:${d(e.date)}`, `DTEND;VALUE=DATE:${d(add(e.date, 1))}`, `SUMMARY:${esc(e.title)}`, ...(e.note ? [`DESCRIPTION:${esc(e.note)}`] : []), 'END:VEVENT']), 'END:VCALENDAR'].join('\r\n');
+    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//magia-li//he', ...events.flatMap(e => ['BEGIN:VEVENT', `UID:${encodeURIComponent(e.id)}@magia-li`, `DTSTAMP:${at}`, `DTSTART;VALUE=DATE:${d(e.date)}`, `DTEND;VALUE=DATE:${d(add(e.date, 1))}`, `SUMMARY:${esc(e.title)}`, ...(e.note ? [`DESCRIPTION:${esc(e.note)}`] : []), 'END:VEVENT']), 'END:VCALENDAR'].map(l => fold(l) + '\r\n').join('');
   }
   const api = { merge, arrange, place, state, order, ics, add, num, iso };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Agenda = api;

@@ -17,6 +17,8 @@ function rights(p){
     id:i.id, t:i.title, kind:i.kind, amt:i.amount||0, label:money(i), auto:i.kind==='cash'||i.kind==='wallet',
     why:[i.why, ...i.conditions].map(x=>x.replace(/\.$/,'')).join('. ')+'.', how:HOW[i.id] || (i.kind==='cash' ? 'משולם לחשבון הבנק שמעודכן באתר המילואים.' : FUND), src:i.source, official:i.confidence==='official',
     ...(i.id==='tax' ? {t:`נקודות זיכוי במס (${i.points})`, to:'מחלקת השכר אצל המעסיק'} : {}) }));
+  // משולם לחשבון ולא דרך קרן הסיוע, אבל רק להורים שהתנאי מתקיים אצלם. לכן הוא לא נכנס לסכום
+  for(const x of out) if(x.id==='special_child') Object.assign(x, {kind:'maybe', auto:true, label:ils(x.amt)+', אם מתאים', how:'משולם פעם אחת לחשבון הבנק, בלי קבלות. אם התנאי מתקיים והכסף לא הגיע, לברר במוקד המילואים, 1111 שלוחה 4.'});
   const other = (id,t,label,why,how,src,to) => out.push({id,t,kind:'other',amt:0,auto:false,label,why,how,src,official:false,to});
   if(p.student && p.days>=10) other('credits','2 נקודות זכות בתואר','2 נ״ז','לסטודנטים לתואר ראשון עם 10 ימי מילואים לפחות בשנת הלימודים.','פונים לרכזת המילואים במוסד ומצרפים את אישור ימי המילואים.',SRC.stud,'רכזת המילואים במוסד הלימודים');
   if(p.student) other('study','התאמות בלימודים','התאמות','מועד מיוחד, דחיית עבודות והשלמת חומר. אין סף ימים.','פונים לדיקנט הסטודנטים.',SRC.stud,'דיקנט הסטודנטים');
@@ -31,8 +33,7 @@ const MILESTONES = [{d:10,t:'תגמול נוסף ראשון'},{d:15,t:'תגמו�
 
 const letter = (r, profile) => `נושא: בקשה למימוש ${r.t}\n\nשלום רב,\n\nשירתתי ${profile.days} ימי מילואים בשנת 2026${profile.combat?' במערך הלוחם':''}${profile.student?', ואני בלימודים':''}.\nאבקש לממש את הזכות: ${r.t}.\n${r.why}\n\nאשמח לדעת אם נדרש ממני דבר נוסף.\n\nתודה,\n[שם מלא]\n[טלפון]\n\nמצורפים:\n- אישור ימי שירות (טופס 3010)`;
 function remind(r){
-  const d = new Date(Date.now()+14*864e5), ymd = x => x.toLocaleDateString('en-CA').replace(/-/g,'');
-  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//magia-li//he','BEGIN:VEVENT',`UID:${r.id}-${Date.now()}@magia-li`,`DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g,'')}`,`DTSTART;VALUE=DATE:${ymd(d)}`,`DTEND;VALUE=DATE:${ymd(new Date(+d+864e5))}`,`SUMMARY:לבדוק תשובה על ${r.t}`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const d = new Date(Date.now()+14*864e5), date = d.toLocaleDateString('en-CA'), ics = Agenda.ics([{id:`${r.id}-${date}`, date, title:`לבדוק תשובה על ${r.t}`}]);
   const u = URL.createObjectURL(new Blob([ics],{type:'text/calendar'})); Object.assign(document.createElement('a'),{href:u, download:'magia-li.ics'}).click(); setTimeout(()=>URL.revokeObjectURL(u),5000);
   return d;
 }

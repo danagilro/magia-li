@@ -19,7 +19,7 @@
 table{border-collapse:separate;border-spacing:0 8px;width:100%;margin-top:14px;font-size:16px;line-height:1.4}th{text-align:start;font:700 17px var(--h);padding:0 14px}td{background:var(--t);padding:12px 14px}td:first-child{border-radius:var(--r);font-weight:600}td:last-child{border-radius:var(--r)}td.us{background:var(--c);color:#fff}
 .metric{background:var(--sun);border-radius:var(--r);padding:14px 18px;margin-top:10px;line-height:1.45}
 .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}.ms{display:flex;gap:8px;align-items:end;margin-bottom:10px}.ms img{width:38px;height:38px;border-radius:50%}.ms p{background:var(--t);border-radius:var(--r);padding:11px 15px;font-size:16px;line-height:1.45}.ms.me{justify-content:flex-end}.ms.me p{background:var(--c);color:#fff;border-radius:var(--r)}.acts span,.ms .acts{margin:0;gap:8px}.ms .acts{margin-top:9px;display:flex}.ms .acts span{background:#fff;border-radius:var(--r);padding:4px 12px;font-weight:600}
-.dash1{background:var(--t);border-radius:var(--r);padding:20px}.dash1 .sum{font-size:58px;margin:4px 0}.dash1 li{font-size:16px}
+.dash1{background:var(--t);border-radius:var(--r);padding:20px}.dash1 .sum{font-size:min(58px,12vw);white-space:nowrap;margin:4px 0}.ms img{flex:none}.dash1 li{font-size:16px}
 @media(max-width:900px){#secs button{flex:1 1 45%}.duo,.does,.qa,.vs,.ex{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.duo img{max-height:240px}table,tbody,tr,td{display:block}thead{display:none}tr{margin-bottom:12px}td,td:first-child,td:last-child{border-radius:0;padding:8px 14px}td:first-child{border-radius:var(--r)}td:last-child{border-radius:var(--r)}}
 .do,.qa>div,.stats>div{background:none;border-top:3px solid var(--ink);border-radius:0;padding:14px 0}.do,.does,.qa,.stats{column-gap:28px}.stats .hot{background:none;border-color:var(--c)}.stats .hot b{color:var(--c)}.stats .hot small{color:var(--mute)}.chk3 li{background:none;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0}.vs>div{background:var(--t)}.stats b{font-size:23px}#secs button{border:0;outline:1px solid var(--ink)}
 </style>
@@ -84,7 +84,7 @@ table{border-collapse:separate;border-spacing:0 8px;width:100%;margin-top:14px;f
 </tbody></table><div class="metric"><b>המדד: שקלים שמומשו לכל משתמש.</b> שוק של כ-36 מיליון ₪ בשנה (כ-300,000 מילואימניקים כפול 120 ₪). המעסיק רואה רק דוח מצטבר ואנונימי. זה המודל של Policy in Practice בבריטניה: חינם לאדם, בתשלום לגוף.</div></section>
 <section class="panel" hidden><h2>השאלות הקשות</h2><div class="qa">
 <div><b>ומה אם החישוב שגוי?</b>הסכומים מחושבים בכללים קבועים ולא ב-AI. כל סכום מוצג כהערכה, עם קישור למקור.</div>
-<div><b>מי מעדכן את הכללים?</b>אנחנו בונים שני סוכני AI: חוקר שקורא את המקורות הרשמיים, ומבקר שבודק אותו מול המקור. אדם מאשר כל שינוי לפני שהוא עולה.</div>
+<div><b>מי מעדכן את הכללים?</b>את כללי החישוב אנחנו בודקים מול המקורות הרשמיים. על ההטבות עובדים שני סוכני AI: אחד מחפש, ואחד בודק אותו מול המקור. אדם מאשר כל הטבה חדשה לפני שהיא עולה.</div>
 <div><b>איך תגיעו למשתמשים?</b>דרך מעסיקים ואגודות סטודנטים שמשלמים, כנסי מילואים, וקבוצות הוואטסאפ של הפלוגות.</div>
 <div><b>למה המדינה לא תעשה את זה?</b>המידע מפוזר בין גופים שאין ביניהם מנגנון משותף. מילי מחברת אותם מצד המשתמש, ואנחנו רוצים לעבוד עם המדינה, לא נגדה.</div>
 </div>

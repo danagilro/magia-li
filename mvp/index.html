@@ -57,7 +57,7 @@ main .wrap{padding-bottom:20px}body:not(.framed) .shade{height:calc(100vh - 131p
 <div class="top"><img src="mili/avatar.png" alt=""><div><b>מילי</b><small>קצינת הת״ש האישית שלך</small></div><button class="dashBtn" id="openDash" type="button">הלוח שלי</button></div>
 <div class="log" id="log" aria-live="polite"></div>
 <form class="composer" id="ask">
-<label class="clip" title="להעלות טופס 3010"><img src="../ui/icons/form.webp" alt=""><input class="sr" type="file" id="file" accept="image/*" aria-label="להעלות צילום של טופס 3010"></label>
+<label class="clip" title="להעלות טופס 3010"><img src="../ui/icons/form.webp" alt=""><input class="sr" type="file" id="file" accept="image/*,application/pdf" aria-label="להעלות צילום של טופס 3010"></label>
 <input type="text" id="q" placeholder="לשאול את מילי…" maxlength="400" autocomplete="off" aria-label="הודעה למילי">
 <button class="send" type="submit">שליחה</button>
 </form>
@@ -72,6 +72,7 @@ main .wrap{padding-bottom:20px}body:not(.framed) .shade{height:calc(100vh - 131p
 <script src="../data/rules-2026.js"></script>
 <script src="../calculator/engine.js"></script>
 <script src="../calculator/rights.js"></script>
+<script src="../calculator/agenda.js"></script>
 <script src="../calculator/form-reader.js"></script>
 <script src="../calculator/ocr.js"></script>
 <script src="../data/refunds-2026.js"></script>
@@ -134,7 +135,7 @@ async function start(){
   const q0 = UI.framed ? null : UI.take('magia-ask'); if(q0){ me(q0); return answer(q0); }
   pose('wave', 'היי, אני מילי!');
   await mili('<p>היי, אני <b>מילי</b>, קצינת הת״ש האישית שלך</p><p>אני בודקת מה מגיע לך מהמילואים, מכינה את הפניות ומזכירה מועדים.</p><p>אפשר <b>לשאול אותי כל שאלה</b> למטה, או להתחיל מהימים שלך ואחשב לך סכום.</p>', 400);
-  if(profile.days) await mili(`<p>יש לי את החישוב שלך: ${profile.days} ימים ב-2026.</p>`, 300);
+  if(profile.days) await mili(`<p>יש לי את החישוב שלך: ${nDays(profile.days)} ב-2026.</p>`, 300);
   chips([...(profile.days ? [['הלוח שלי', openDash, true]] : []), ['להעלות טופס 3010', ()=>$('file').click(), true], ['להזין תאריכים', manual], ['לבדוק קבלה', receipts], ['להציל את הסמסטר', semester], ['תוכנית השלמה ללימודים', ()=>go('../study/index.html')], ['הלו״ז שלי', ()=>go('../plan/index.html')], ['להגיש בקשה או ערעור', submit], ['מה פספסתי מאז 2023?', missed], ...ASK.slice(0,2).map(q=>[q, ()=>answer(q)])]);
 }
 function receipts(){ go('../receipts/index.html'); }
@@ -159,7 +160,7 @@ async function confirmPeriods(periods, {manual=false, warnings=[]}={}){
     const errs = rows.map(p=>FormReader.periodError(p, today()));
     sets.forEach((x,i)=>{ x.er.textContent = errs[i] && (rows[i].from && rows[i].to) ? errs[i] : ''; });
     const good = errs.every(e=>!e), n = good ? Calc3010.summarize(rows, RULES_2026.year).days : 0;
-    sum.textContent = !good ? 'צריך להשלים את כל התאריכים.' : `סך הכול ${n} ימים ב-2026.${FormReader.overlap(rows)?' יש תקופות חופפות, וכל יום נספר פעם אחת.':''}`;
+    sum.textContent = !good ? 'צריך להשלים את כל התאריכים.' : `סך הכול ${nDays(n)} ב-2026.${FormReader.overlap(rows)?' יש תקופות חופפות, וכל יום נספר פעם אחת.':''}`;
     ok.disabled = !good || !n;
     if(good && !n) sum.textContent = 'אין כאן ימים ב-2026. החישוב הוא לשירות בשנת 2026.';
   }
@@ -177,14 +178,14 @@ async function confirmPeriods(periods, {manual=false, warnings=[]}={}){
     check();
   }
   add.onclick = () => { rows.push({from:'', to:'', tzav8:null}); draw(); list.lastElementChild.querySelector('input').focus(); };
-  ok.onclick = () => { const n = Calc3010.summarize(rows, RULES_2026.year).days; box.remove(); me(`אישרתי: ${n} ימים ב-2026`); gotDays(rows.map(p=>({from:p.from, to:p.to, tzav8:p.tzav8===true}))); };
+  ok.onclick = () => { const n = Calc3010.summarize(rows, RULES_2026.year).days; box.remove(); me(`אישרתי: ${nDays(n)} ב-2026`); gotDays(rows.map(p=>({from:p.from, to:p.to, tzav8:p.tzav8===true}))); };
   warnings.filter(w=>w!=='overlap' && FormReader.WARN[w]).forEach(w=>box.append(el('p',{className:'warn', textContent:FormReader.WARN[w]})));
   box.append(list, sum, el('div',{className:'acts'}, ok, add)); draw(); b.append(box); scroll();
 }
 async function gotDays(periods){
   const s = Calc3010.summarize(periods, RULES_2026.year);
   profile.days = s.days; profile.periods = periods;
-  pose('think', `${s.days} ימים. בודקת…`);
+  pose('think', `${nDays(s.days)}. בודקת…`);
   await mili('<p>רשמתי. עוד כמה שאלות קצרות כדי שאדייק:</p>');
   askCombat();
 }
@@ -213,6 +214,7 @@ const askStudent = () => yesNo('סטודנט/ית?', 'student', askKids);
 const askKids = () => askText('<p>יש לך ילדים? אפשר לכתוב את הגילאים שלהם, עם פסיק ביניהם.</p>', 'למשל 3, 9', 'אין ילדים',
   v=>{ const a=v.split(/[\s,]+/).filter(Boolean); return a.length && a.length<=15 && a.every(x=>/^\d{1,2}$/.test(x)) ? a.map(Number) : undefined; }, v=>{ profile.childrenAges=v||[]; showResult(); });
 
+const nDays = n => n === 1 ? 'יום אחד' : n + ' ימים';
 async function showResult(){
   pose('think', 'מחשבת לפי הכללים…');
   await mili('<p>מחשבת לפי הכללים של 2026…</p>', 900);
@@ -224,7 +226,7 @@ async function showResult(){
   <div class="res"><div style="font-size:15px;color:var(--mute)">כסף שעשוי להיכנס לחשבון על 2026</div><div class="big" id="cnt">₪0</div>
   <div class="split"><div>ארנק ושוברים<b>${profile.tier||profile.days<10?ils(sumOf(list,'wallet')):'לפי מדרג'}</b></div><div class="act">תלוי בך<b>${act.length===1?'פנייה אחת':act.length+' פניות'}</b>${refunds.length?(refunds.length===1?'ועוד החזר אפשרי אחד':`ועוד ${refunds.length} החזרים אפשריים`):''}</div></div>
   ${profile.tier?'':'<div class="next">בלי מדרג היחידה זה סכום חלקי. סכומים שתלויים במדרג לא נכללו.</div>'}
-  ${ms?`<div class="next">עוד <b>${ms.d-profile.days} ימים</b> ונפתח לך: ${esc(ms.t)}</div>`:''}</div>`, 500);
+  ${ms?`<div class="next">עוד <b>${ms.d-profile.days===1?'יום אחד':ms.d-profile.days+' ימים'}</b> ונפתח לך: ${esc(ms.t)}</div>`:''}</div>`, 500);
   count(b.querySelector('#cnt'), total);
   await wait(700);
   pose('peek', 'הנה מה שתלוי בך');
@@ -286,19 +288,19 @@ function afterSend(){
 
 // ---------- upload: real reading of the form ----------
 // התמונה נקראת בדפדפן ולא נשלחת. נשארים רק התאריכים, והמשתמש מאשר אותם
-const FAIL = { not_form:'זה לא נראה כמו טופס 3010.', unreadable:'לא הצלחתי לקרוא את התמונה.', no_periods:'לא מצאתי תאריכי שירות בתמונה. עוזר צילום ישר, קרוב ומואר.', too_big:'התמונה גדולה מדי.', pdf:'אני יודעת לקרוא תמונות. אפשר לצלם מסך של הטופס.' };
+const FAIL = { not_form:'זה לא נראה כמו טופס 3010.', unreadable:'לא הצלחתי לקרוא את הקובץ.', no_periods:'לא מצאתי תאריכי שירות בקובץ. עוזר צילום ישר, קרוב ומואר.', too_big:'הקובץ גדול מדי.', pdf:'אני יודעת לקרוא תמונות וקובצי PDF.' };
 async function failed(code){
   pose('peek', 'ננסה אחרת');
   await mili(`<p>${FAIL[code]||'הקריאה לא עבדה כרגע.'}</p>`);
-  chips([['להזין תאריכים', manual, true], ['לנסות תמונה אחרת', ()=>$('file').click()]]);
+  chips([['להזין תאריכים', manual, true], ['לנסות קובץ אחר', ()=>$('file').click()]]);
 }
 async function extract(file){
-  me('העליתי תמונה של הטופס');
+  me('העליתי את הטופס');
   log.querySelectorAll('.chips').forEach(c=>c.remove());
-  if(!file.type.startsWith('image/')) return failed('pdf');
+  if(!Ocr.accepts(file)) return failed('pdf');
   if(file.size > 20*1024*1024) return failed('too_big');
   pose('form', 'קוראת את הטופס…');
-  const b = await mili('<p>קוראת רק את התאריכים. התמונה נשארת אצלך במכשיר.</p><p style="font-size:15px;color:var(--mute)">בפעם הראשונה זה יכול לקחת כחצי דקה.</p>', 200);
+  const b = await mili('<p>קוראת רק את התאריכים. הקובץ נשאר אצלך במכשיר.</p><p style="font-size:15px;color:var(--mute)">בפעם הראשונה זה יכול לקחת כחצי דקה.</p>', 200);
   let out; try{ const r = await Ocr.read(file, {table:true}); out = FormReader.fromPasses(r.passes, today()); }catch(e){ console.warn('form reader:', e && e.message); return failed('offline'); }
   if(!out.ok) return failed(out.code);
   confirmPeriods(out.periods, {warnings:out.warnings});
@@ -374,7 +376,7 @@ $('ask').addEventListener('submit', e=>{ e.preventDefault(); const q=$('q').valu
 function openDash(){
   const list = rights(profile), act=list.filter(r=>!r.auto && !isRefund(r)), refunds=list.filter(isRefund);
   $('dashBody').innerHTML = !profile.days ? '<p>עוד אין לי את הימים שלך. כשנעבור על טופס 3010, כאן יופיע כל מה שמגיע לך.</p>' : `
-  <div class="res" style="margin:0"><div style="font-size:15px;color:var(--mute)">כסף לחשבון על 2026 · ${profile.days} ימים${profile.tier?'':' · סכום חלקי, בלי מדרג'}</div><div class="big">כ-${ils(sumOf(list,'cash'))}</div>
+  <div class="res" style="margin:0"><div style="font-size:15px;color:var(--mute)">כסף לחשבון על 2026 · ${nDays(profile.days)}${profile.tier?'':' · סכום חלקי, בלי מדרג'}</div><div class="big">כ-${ils(sumOf(list,'cash'))}</div>
   <div class="split"><div>ארנק ושוברים<b>${profile.tier||profile.days<10?ils(sumOf(list,'wallet')):'לפי מדרג'}</b></div><div class="act">תלוי בך<b>${act.filter(r=>!done.has(r.id)).length}</b>פעולות פתוחות</div></div></div>
   <h3 style="margin:16px 0 4px">ממילי</h3>
   ${list.filter(r=>done.has(r.id)).map(r=>`<div class="ev"><span>✓</span><div>הכנת פנייה ל${esc(r.to)}: ${esc(r.t)}<small>כדאי לבדוק תשובה אחרי שבועיים</small></div></div>`).join('')}

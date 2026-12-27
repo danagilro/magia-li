@@ -51,7 +51,8 @@
 /* מזמינה לגרור: חצים משני הצדדים ומשיכה קטנה, עד הגרירה הראשונה */
 .tag i{position:absolute;top:50%;width:15px;height:15px;margin-top:-3px;border:solid var(--cream);border-width:4px 0 0 4px;border-radius:3px;transition:opacity .3s}.tag i:first-of-type{left:-28px;rotate:-45deg}.tag i:last-of-type{right:-28px;rotate:135deg}
 .tag:not(.hint) i{opacity:0}.chain:hover .tag i{opacity:1}.chain:hover .tag{filter:brightness(1.06)}
-.tag.hint{animation:tug 3.6s 2.2s cubic-bezier(.45,0,.3,1) infinite}@keyframes tug{0%,52%,100%{translate:0;rotate:0deg}62%{translate:-46px;rotate:9deg}72%{translate:30px;rotate:-10deg}82%{translate:-10px;rotate:5deg}91%{translate:0;rotate:-2deg}}
+.tag.hint{animation:tug 3.6s 2.2s cubic-bezier(.45,0,.3,1) infinite}@keyframes tug{0%,52%,100%{translate:0;rotate:0deg}62%{translate:-46px;rotate:9deg}72%{translate:30px;rotate:-10deg}82%{translate:-10px;rotate:5deg}91%{translate:0;rotate:-2deg}}@media(max-width:900px){.tag.hint{animation-name:tug2}}@keyframes tug2{0%,52%,100%{translate:0;rotate:0deg}62%{translate:-12px;rotate:7deg}72%{translate:12px;rotate:-7deg}82%{translate:-5px;rotate:4deg}}
+.note a{display:inline-block;padding-block:8px}
 .chain input{z-index:4;-webkit-appearance:none;appearance:none;position:absolute;top:0;right:-22px;width:calc(100% + 44px);height:100%;margin:0;background:none;opacity:0;cursor:grab;touch-action:pan-y}.chain input:active{cursor:grabbing}
 .chain input::-webkit-slider-runnable-track{height:150px}.chain input::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:150px}.chain input::-moz-range-track{height:150px}.chain input::-moz-range-thumb{width:44px;height:150px;border:0}
 .chain:has(input:focus-visible) .tag{outline:4px solid var(--cream);outline-offset:4px}
@@ -84,7 +85,7 @@
 <section class="count" id="count"><h2><label for="days">כמה ימים שירתם ב-2026?</label></h2>
 <div class="chain" id="chain"><div class="line" aria-hidden="true"></div><div id="marks" aria-hidden="true"></div><div class="tag hint" id="tag" aria-hidden="true"><b id="d"></b><span id="du">ימים</span><i></i><i></i></div><p class="soon0" id="soon0"></p><input type="range" id="days" min="1" max="120" value="47"></div>
 <div class="two"><section class="asks" aria-labelledby="ah"><div class="ah"><h2 id="ah">מחכה שתבקשו</h2><p>קרה לכם אחד מאלה? הכסף לא נכנס לבד.</p></div><ul id="asks"></ul><button type="button" class="more0" id="more0" aria-expanded="false" aria-controls="asks"></button></section>
-<section class="auto" aria-labelledby="oh"><h2 id="oh">נכנס לבד</h2><p class="sum"><span id="sum"></span><small>₪</small></p><p class="free">הצבא מעביר לחשבון, בלי לבקש.</p><span class="lv" aria-hidden="true">מדרג היחידה</span><div class="tabs" role="group" aria-label="מדרג היחידה"><button type="button" data-tier="a+" aria-pressed="true">א+</button><button type="button" data-tier="a" aria-pressed="false">א</button><button type="button" data-tier="b" aria-pressed="false">ב</button><button type="button" data-tier="c" aria-pressed="false">ג</button><button type="button" data-tier="d" aria-pressed="false">ד</button></div><p class="note">הערכה. עד 40 ימים המדרג לא משנה את הסכום. <a href="calc/#days">לחישוב המדויק שלי</a></p><details id="why"><summary>ממה זה מורכב?</summary><ul id="parts"></ul><p id="chk"></p></details></section></div></section></div></div>
+<section class="auto" aria-labelledby="oh"><h2 id="oh">נכנס לבד</h2><p class="sum"><span id="sum"></span><small>₪</small></p><p class="free">נכנס לחשבון, בלי לבקש.</p><span class="lv" aria-hidden="true">מדרג היחידה</span><div class="tabs" role="group" aria-label="מדרג היחידה"><button type="button" data-tier="a+" aria-pressed="true">א+</button><button type="button" data-tier="a" aria-pressed="false">א</button><button type="button" data-tier="b" aria-pressed="false">ב</button><button type="button" data-tier="c" aria-pressed="false">ג</button><button type="button" data-tier="d" aria-pressed="false">ד</button></div><p class="note">הערכה. עד 40 ימים המדרג לא משנה את הסכום. <a href="calc/#days">לחישוב המדויק שלי</a></p><details id="why"><summary>ממה זה מורכב?</summary><ul id="parts"></ul><p id="chk"></p></details></section></div></section></div></div>
 <a class="dl" id="dl" href="missed/" hidden><span class="w"><b id="left"></b><span>להגיש בקשות על 2023 עד 2025</span><span class="go">מה פספסתי?</span></span></a>
 <h2 class="w todo" id="tools">מה עושים היום?</h2>
 <div class="w cols" id="cols"></div>
@@ -120,9 +121,9 @@ const list = () => Rights.rights({days:+r.value, tier, combat:false, student:fal
 const SITE = {'www.miluim.idf.il':'אתר המילואים', 'www.kolzchut.org.il':'כל זכות', 'www.gov.il':'gov.il', 'www.btl.gov.il':'ביטוח לאומי'}, pos = d => (d - 1) / (MAX - 1) * 100 + '%';
 const MS = Rights.MILESTONES.filter(m => !m.ok);
 $('marks').append(...MS.map(m => { const i = el('i'); i.style.right = pos(m.d); i.dataset.d = m.d; return i; }));
-$('chk').textContent = `הסכומים מחושבים לפי הכללים שפורסמו, ונבדקו ב-${RULES_2026.checked_at.split('-').reverse().join('.')}`;
+$('chk').textContent = `הסכומים מחושבים לפי הכללים שפורסמו, ונבדקו ב-${RULES_2026.checked_at.split('-').reverse().join('.')}. סכומי התגמול הנוסף פורסמו לשירות ב-2025, ועשויים להתעדכן ל-2026.`;
 function parts(){
-  const l = list().filter(x => x.kind === 'cash'), host = x => new URL(x.src).hostname; $('why').hidden = !l.length;
+  const l = list().filter(x => x.kind === 'cash' && x.amt > 0), host = x => new URL(x.src).hostname; $('why').hidden = !l.length;
   $('parts').replaceChildren(...l.map(x => el('li', {}, el('span', {textContent:x.t + (x.label.includes('–') ? ' (לפחות)' : '')}), el('b', {textContent:nis(x.amt) + ' ₪'}), el('a', {href:x.src, target:'_blank', rel:'noopener', textContent:'מקור: ' + (SITE[host(x)] || host(x))}))));
 }
 // מה שלא נכנס לבד. הימים והסכומים מגיעים מכללי 2026, ומה שאין לו כלל שם נלקח מתנאי הקרן ב-data/submit-2026.js

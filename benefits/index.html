@@ -48,7 +48,7 @@
 <button class="btn" type="submit">מה מתאים לי?</button><button class="link" type="button" id="reset" hidden>ניקוי</button><p class="err" id="err" role="alert" hidden>צריך להזין מספר ימים בין 1 ל-366.</p></form></div>
 <img class="mp" id="pic" src="../mili/peek.webp" alt="מילי">
 </div></section>
-<div class="bar"><div class="in"><div class="tabs" id="seg" role="group" aria-label="מה להציג"><button type="button" data-t="">הכול</button><button type="button" data-t="private">מעסקים ועמותות</button><button type="button" data-t="state">מהמדינה</button><button type="button" data-t="live">איך בודקים?</button></div><label class="sr" for="find">חיפוש הנחה</label><input class="find" id="find" type="search" placeholder="לחפש: מלון, קורס, ביטוח…" autocomplete="off"></div></div>
+<div class="bar"><div class="in"><div class="tabs" id="seg" role="group" aria-label="מה להציג"><button type="button" data-t="">הכול</button><button type="button" data-t="private">מעסקים ועמותות</button><button type="button" data-t="state">מהמדינה</button><button type="button" data-t="live">איך בודקים?</button></div><label class="sr" for="find">חיפוש הנחה</label><input class="find" id="find" type="search" placeholder="לחפש: מלון, קורס, ספא…" autocomplete="off"></div></div>
 <main class="shop" id="list"><p class="sr" id="count" aria-live="polite"></p><div id="shop"><div class="cats" id="cats" role="group" aria-label="נושא"></div><div id="rows"></div></div>
 <section class="live" id="live" hidden>
 <div class="flow"><div><img src="../mili/think.webp" alt=""><span><b>1. סוכן אחד מחפש</b>סורק אתרים ומוצא הטבה.</span></div><div><img src="../ui/icons/desk.webp" alt=""><span><b>2. סוכן אחר בודק</b>פותח את המקור בעצמו, פעמיים.</span></div><div><img src="../mili/form.webp" alt=""><span><b>3. ורק אז לאתר</b>מה שלא ברור עובר לאדם שמחליט.</span></div></div>
@@ -110,10 +110,13 @@ function row(title, list, best, mixed){
   const r = el('div', {className:'rail' + (best ? ' best' : '')}, list.map(card)), go = d => r.scrollBy({left:d * r.clientWidth * .8, behavior:calm ? 'auto' : 'smooth'}), ar = (t, d, l) => { const b = el('button', {type:'button', className:'ar', textContent:t, onclick:() => go(d)}); b.setAttribute('aria-label', l + ': ' + title); return b; };
   return el('section', {}, el('div', {className:'rowh'}, el('h2', {textContent:title}), !best && !mixed && list.length > 3 && el('button', {type:'button', className:'link', textContent:`הכול (${list.length})`, onclick:() => { cat = list[0].category; render(); $('list').scrollIntoView(); }}), list.length > (best ? 3 : 4) && [ar('›', 1, 'אחורה'), ar('‹', -1, 'קדימה')]), r);
 }
+// כל מילה נבדקת לבד, בלי הבדל בין אותיות גדולות וקטנות או בין ן ל-נ
+const flat = s => String(s || '').toLowerCase().replace(/[׳״"'’]/g, '').replace(/[ךםןףץ]/g, c => ({ך:'כ', ם:'מ', ן:'נ', ף:'פ', ץ:'צ'})[c]);
+const match = b => { if(!q) return true; const t = flat([b.title, b.provider, b.summary, b.category, b.eligibility].join(' ')); return flat(q).split(/[\s,]+/).filter(Boolean).every(w => t.includes(w) || /^[והבל]./.test(w) && w.length > 3 && t.includes(w.slice(1))); };
 function render(){
   const L = type === 'live'; $('shop').hidden = L; $('live').hidden = !L; $('find').hidden = L; document.querySelectorAll('#seg button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.t === type))); if(L) return;
   const base = live.filter(b => !type || b.type === type), cats = [...new Set(base.map(b => b.category))].map(c => [c, base.filter(b => b.category === c).length]).sort((a, b) => b[1] - a[1]).map(x => x[0]); if(cat && !cats.includes(cat)) cat = '';
-  let list = base.filter(b => (!cat || b.category === cat) && (!q || [b.title, b.provider, b.summary, b.category, b.eligibility].join(' ').includes(q)));
+  let list = base.filter(b => (!cat || b.category === cat) && match(b));
   if(me) list = list.map(b => [ORDER[fit(b).s], b]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
   const good = me ? list.filter(b => fit(b).s !== 'no').length : list.length, n = me ? (good === 1 ? 'הטבה אחת שכדאי לבדוק' : `${good} הטבות שכדאי לבדוק`) : (good === 1 ? 'הטבה אחת' : `${good} הטבות`); $('count').textContent = n;
   $('cats').replaceChildren(...['', ...cats].map(c => { const b = el('button', {type:'button', onclick:() => { cat = c; render(); }}, UI.pic(c ? ICON[c] || 'deals' : 'deals'), c || 'הכול'); b.setAttribute('aria-pressed', String(c === cat)); return b; }));

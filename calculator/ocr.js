@@ -35,8 +35,34 @@
     for (let i = 0; i < W * H; i++) { const v = b[i] && !(kill[i] || kill[i - 1] || kill[i + 1] || kill[i - W] || kill[i + W]) ? 0 : 255; d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = v; d[i * 4 + 3] = 255; }
     g.putImageData(img, 0, 0); return c;
   }
+  // PDF: כל עמוד הופך לתמונה בתוך הדפדפן, ואז נקרא כמו צילום. הקובץ לא נשלח
+  const PDF = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@5.7.284/', isPdf = f => f.type === 'application/pdf' || /\.pdf$/i.test(f.name || '');
+  let pdf = null;
+  const part = async (name, integrity) => { const r = await fetch(PDF + 'legacy/build/' + name, { integrity }); if (!r.ok) throw new Error('load'); return URL.createObjectURL(new Blob([await r.text()], { type: 'text/javascript' })); };
+  const loadPdf = () => pdf ||= (async () => {
+    const [main, worker] = await Promise.all([part('pdf.min.mjs', 'sha384-WZ19eSKLd5nvuF6gSf5+dWLC1OM7omDgxo0gENWkgmOr43sLyle/LJp+TKHjDAKY'), part('pdf.worker.min.mjs', 'sha384-XQpM4ft9oqgzszJDEejhnb/lm8/sxo2oTDykD8DHEXahzhSdDUhNYfrnJ/4ndOpb')]);
+    const lib = await import(main); lib.GlobalWorkerOptions.workerSrc = worker; return lib;
+  })().catch(e => { pdf = null; throw e; });
+  async function pages(file, max = 3) {
+    const lib = await loadPdf(), task = lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()), standardFontDataUrl: PDF + 'standard_fonts/', cMapUrl: PDF + 'cmaps/', cMapPacked: true, isEvalSupported: false }), out = [];
+    try {
+      const doc = await task.promise;
+      for (let i = 1; i <= Math.min(max, doc.numPages); i++) {
+        const p = await doc.getPage(i), v = p.getViewport({ scale: 1 }), viewport = p.getViewport({ scale: 1900 / Math.max(v.width, v.height) }), c = document.createElement('canvas'); c.width = Math.round(viewport.width); c.height = Math.round(viewport.height);
+        await p.render({ canvas: c, canvasContext: c.getContext('2d'), viewport, background: '#fff' }).promise; out.push(c);
+      }
+    } finally { task.destroy(); }
+    return out;
+  }
   // table: קוראים פעמיים, בשני גדלים, כדי לא לפספס שורה. מחזירים את שתי הקריאות
-  async function read(file, { table = false, ms = 90000 } = {}) {
+  async function read(file, o = {}) {
+    if (!isPdf(file)) return one(file, o);
+    const stop = new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 90000)); stop.catch(() => {});
+    const all = []; for (const c of await Promise.race([pages(file), stop])) all.push(await one(c, o));
+    const passes = all[0].passes.map((_, i) => ({ text: all.map(x => x.passes[i].text).join('\n'), words: all.flatMap(x => x.passes[i].words) }));
+    return { ...passes[0], passes };
+  }
+  async function one(file, { table = false, ms = 90000 } = {}) {
     let w; const stop = new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms)); stop.catch(() => {});
     try {
       const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }), side = Math.max(bmp.width, bmp.height), draw = (k, deg = 0, prep = false) => {
@@ -56,5 +82,5 @@
       return { ...passes[0], passes };
     } finally { try { await w?.terminate(); } catch {} }
   }
-  root.Ocr = { read };
+  root.Ocr = { read, accepts: f => f.type.startsWith('image/') || isPdf(f) };
 })(window);

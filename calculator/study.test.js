@@ -32,6 +32,6 @@ t('הלו״ז: יום שנבחר ידנית לא זז, ולא מתחילים ל�
 t('הלו״ז: פריט חדש סוגר או מחליף את הקודם', () => { let l = A.place([], [I('ask'), I('all', '2026-12-31')], T); l = A.place(l, [I('answer', '2027-01-08', { closes: ['ask'], replaces: ['all'] })], T); assert(l.find(x => x.id === 'ask').done); assert(!l.some(x => x.id === 'all')); assert(!('closes' in l.at(-1))); });
 t('הלו״ז: מועד שבור לא מפיל', () => { A.place([I('a', 5), I('b', 7)], [I('c')], T); });
 t('הלו״ז: מועד שעבר מסומן', () => { const l = A.arrange(A.merge([], [I('a', '2026-12-20')]), T); assert.strictEqual(A.state(l[0], T), 'late'); assert.strictEqual(l[0].on, T); });
-t('קובץ היומן תקין', () => { const s = A.ics([{ id: 'א 1', title: 'מבחן, חשוב', date: '2026-12-31' }]); assert(s.includes('DTEND;VALUE=DATE:20270101') && s.includes('מבחן\\, חשוב')); });
+t('קובץ היומן תקין', () => { const L = A.ics([{ id: 'ש'.repeat(40), title: 'מבחן בסטטיסטיקה '.repeat(9), date: '2026-12-31', note: 'א'.repeat(200) }]); assert(L.endsWith('END:VCALENDAR\r\n')); for (const l of L.split('\r\n')) assert(Buffer.byteLength(l) <= 75, l); assert(L.replace(/\r\n /g, '').includes('א'.repeat(200))); const s = A.ics([{ id: 'א 1', title: 'מבחן, חשוב', date: '2026-12-31' }]); assert(s.includes('DTEND;VALUE=DATE:20270101') && s.includes('מבחן\\, חשוב')); });
 t('חודש שלא קיים אינו תאריך', () => { for (const m of [S, A]) { assert.strictEqual(m.num('2026-13-01'), null); assert.strictEqual(m.num('2027-02-30'), null); assert(m.num('2028-02-29')); } });
 console.log(`\n${n} קבוצות בדיקה עברו`);

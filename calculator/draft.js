@@ -11,6 +11,8 @@
     return t.replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, '[מייל]').replace(/(?<!\d)(?:\+?972[-. ]?|0)\d{1,2}[-. ]?\d{3}[-. ]?\d{4}(?!\d)/g, '[טלפון]')
       .replace(/(?<!\d)(?:\d{7,}(?:-\d)?|\d{4} \d{5}|\d{3}[- ]\d{3}[- ]\d{3}|\d{2}-\d{3}-\d{2}|\d{3}-\d{2}-\d{3})(?!\d)(?!\s*(?:₪|ש["״]ח|שקל))/g, '[מספר מזהה]');
   }
+  // שם שנכתב בתוך הטקסט החופשי: "שמי דני לוי", "קוראים לי דנה"
+  const names = text => [...new Set([...clean(text).matchAll(/(?<![א-ת])ו?(?:שמי|קוראים לי|השם שלי(?: הוא)?)[: ]+([א-ת][א-ת'׳"״-]+(?: (?!(?:ו?אני|ו?הייתי|ו?שירתתי|ו?עבדתי|משרת|משרתת|מילואימניק|מילואימניקית|סטודנט|סטודנטית|בן|בת|אב|אם|מ|ב|ל|של|עם|על|כי|לא)(?![א-ת]))(?!ו[א-ת])[א-ת][א-ת'׳"״-]+)?)/g)].map(m => m[1]))];
   const list = a => a.filter(Boolean).map(x => '- ' + x).join('\n'), FROM = '=== תחילת הנוסח ===', TO = '=== סוף הנוסח ===';
   // o: {what, to, goal, facts[], draft, terms[], docs[], sign, fund, tone, max, checked, map}
   function prompt(o) {
@@ -70,6 +72,6 @@
     if (open.length) warn.push(`נשארו מקומות להשלמה: ${open.join(' · ')}.`);
     return { text: t, warn, empty: false };
   }
-  const API = { mask, tags: map => pairs(map).map(p => p[1]), prompt, review, FROM, TO };
+  const API = { mask, names, tags: map => pairs(map).map(p => p[1]), prompt, review, FROM, TO };
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.Draft = API;
 })(typeof window !== 'undefined' ? window : globalThis);

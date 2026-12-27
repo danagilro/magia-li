@@ -31,7 +31,7 @@
     // [ללא ילדים, 1–3 ילדים, 4 ומעלה]
     mental: { min_days: 50, child_under: 18, share: 0.8, per_session: 240, cap: { 'a+': [3600, 5280, 6000], a: [3120, 4320, 5040], b: [2400, 3360, 4080] }, source: 'policy', confidence: 'official' },
     camps: { min_days: 20, child_under: 16, first: 500, next: 250, cap: { 'a+': 2000, a: 2000, b: 1300 }, source: 'fund', confidence: 'official' },
-    babysitter: { min_streak: 10, child_under: 14, per_day: { 'a+': 100, a: 100, b: 80, c: 80, d: 80, e: 80 }, year_cap: { 'a+': 8000, a: 8000, b: 2000, c: 2000, d: 2000, e: 2000 }, source: 'fund', confidence: 'official' },
+    babysitter: { min_streak: 10, child_under: 14, per_day: { 'a+': 100, a: 100, b: 80, c: 80, d: 80, e: 80 }, month_cap: { 'a+': 2000, a: 2000 }, year_cap: { 'a+': 8000, a: 8000, b: 2000, c: 2000, d: 2000, e: 2000 }, source: 'fund', confidence: 'official' },
     home_repair: { min_streak: 10, amount: { 'a+': 500, a: 500, b: 250, c: 250, d: 250, e: 250 }, source: 'fund', confidence: 'official' },
     moving: { min_days: 45, amount: { 'a+': 2500, a: 2500, b: 2500 }, source: 'fund', confidence: 'official' },
     birth: { min_days: 45, amount: 10700, source: 'fund', confidence: 'official' },

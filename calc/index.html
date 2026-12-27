@@ -21,6 +21,7 @@ details.big summary b{margin-inline-start:auto;color:var(--c);white-space:nowrap
 #out{container-type:inline-size}.head .sum{white-space:nowrap;font-size:clamp(40px,16.5cqi,120px)}
 .toplan{margin-top:0}.toplan button{min-height:48px;font-size:18px;padding:4px 22px}
 .facts span{background:none;border-top:3px solid var(--ink);border-radius:0;padding:8px 0;min-width:130px}.facts{gap:10px 24px}
+.sum{white-space:nowrap}@media(min-width:901px){.sum{font-size:clamp(64px,8vw,112px)}}
 </style>
 </head>
 <body class="tool" data-area="money">
@@ -48,20 +49,20 @@ function show(at, back, ...kids){ progress(at); $('out').replaceChildren(...[bac
 
 function start(){
   mili('wave', 'יאללה, בואו נראה כמה מגיע לכם.');
-  show(null, null, el('h2', {textContent:'איך מתחילים?'}), el('div', {className:'tiles'}, upload('לצלם או להעלות טופס 3010', 'אני קוראת ממנו את התאריכים'), el('button', {type:'button', className:'tile', onclick:() => dates([], true)}, pic('days'), 'לכתוב תאריכים', el('small', {textContent:'אם הטופס לא לידך'}))), el('p', {className:'help', textContent:'הטופס נשאר במכשיר שלך ולא נשלח.'}));
+  show(null, null, el('h2', {textContent:'איך מתחילים?'}), el('div', {className:'tiles'}, upload('לצלם או להעלות טופס 3010', 'תמונה או PDF. אני קוראת רק את התאריכים'), el('button', {type:'button', className:'tile', onclick:() => dates([], true)}, pic('days'), 'לכתוב תאריכים', el('small', {textContent:'אם הטופס לא לידך'}))), el('p', {className:'help', textContent:'הטופס נשאר במכשיר שלך ולא נשלח.'}));
 }
 function upload(t, s){
-  const i = el('input', {type:'file', accept:'image/*', className:'sr', onchange:e => { const f = e.target.files[0]; e.target.value = ''; if(f) read(f); }}), l = el('label', {className:'tile'}, pic('form'), t, el('small', {textContent:s}), i);
+  const i = el('input', {type:'file', accept:'image/*,application/pdf', className:'sr', onchange:e => { const f = e.target.files[0]; e.target.value = ''; if(f) read(f); }}), l = el('label', {className:'tile'}, pic('form'), t, el('small', {textContent:s}), i);
   l.ondragover = e => { e.preventDefault(); l.classList.add('over'); }; l.ondragleave = () => l.classList.remove('over'); l.ondrop = e => { e.preventDefault(); l.classList.remove('over'); const f = e.dataTransfer.files[0]; if(f) read(f); }; return l;
 }
-const FAIL = {not_form:'זה לא נראה כמו טופס 3010.', unreadable:'לא הצלחתי לקרוא את התמונה.', no_periods:'לא מצאתי תאריכי שירות בתמונה. עוזר צילום ישר, קרוב ומואר.', too_big:'התמונה גדולה מדי.', pdf:'אני יודעת לקרוא תמונות. אפשר לצלם מסך של הטופס.'};
+const FAIL = {not_form:'זה לא נראה כמו טופס 3010.', unreadable:'לא הצלחתי לקרוא את הקובץ.', no_periods:'לא מצאתי תאריכי שירות בקובץ. עוזר צילום ישר, קרוב ומואר.', too_big:'הקובץ גדול מדי.', pdf:'אני יודעת לקרוא תמונות וקובצי PDF.'};
 async function read(f){
-  if(!f.type.startsWith('image/')) return failed('pdf'); if(f.size > 20 * 1048576) return failed('too_big');
+  if(!Ocr.accepts(f)) return failed('pdf'); if(f.size > 20 * 1048576) return failed('too_big');
   mili('form', 'קוראת את הטופס…'); show(.1, start, el('h2', {textContent:'קוראת רק את התאריכים'}), el('p', {className:'help', textContent:'בפעם הראשונה זה יכול לקחת כחצי דקה.'})); let o;
   try{ const r = await Ocr.read(f, {table:true}); o = FormReader.fromPasses(r.passes, today); }catch(e){ console.warn('form reader:', e && e.message); return failed('offline'); }
   o.ok ? dates(o.periods, false, o.warnings) : failed(o.code);
 }
-function failed(c){ mili('peek', 'ננסה אחרת.'); show(null, start, el('h2', {textContent:FAIL[c] || 'הקריאה לא עבדה כרגע.'}), el('div', {className:'tiles'}, upload('לנסות תמונה אחרת', 'ישרה, קרובה ומוארת'), el('button', {type:'button', className:'tile', onclick:() => dates([], true)}, pic('days'), 'לכתוב תאריכים'))); }
+function failed(c){ mili('peek', 'ננסה אחרת.'); show(null, start, el('h2', {textContent:FAIL[c] || 'הקריאה לא עבדה כרגע.'}), el('div', {className:'tiles'}, upload('לנסות קובץ אחר', 'ישרה, קרובה ומוארת'), el('button', {type:'button', className:'tile', onclick:() => dates([], true)}, pic('days'), 'לכתוב תאריכים'))); }
 
 // שום תאריך לא נכנס לחישוב לפני שראו ואישרו אותו
 function dates(list, manual, warnings = []){
@@ -106,7 +107,7 @@ function result(fresh){
       el('div', {className:'facts'}, el('span', {}, 'ארנק ושוברים', el('b', {textContent:A.tier || A.days < 10 ? ils(sumOf(L, 'wallet')) : 'לפי מדרג'})), sumOf(L, 'tax') > 0 && el('span', {}, 'זיכוי במס, עד', el('b', {textContent:ils(sumOf(L, 'tax'))})), next && el('span', {}, `עוד ${next.d - A.days === 1 ? 'יום אחד' : next.d - A.days + ' ימים'}, ונפתח`, el('b', {textContent:next.t}))))
     , !A.tier && el('p', {className:'msg', textContent:'בלי מדרג היחידה זה סכום חלקי. סכומים שתלויים במדרג לא נכללו.'}),
     tabs([[`צריך לבקש (${act.length})`, act.length && [el('div', {className:'acts toplan'}, UI.planBtn(act.map(toPlan), 'ghost', act.length === 1 ? 'להוסיף ללו״ז שלי' : 'להוסיף את כולם ללו״ז שלי')), act.map(item)]], [`נכנס לבד (${auto.length})`, auto.length && [el('p', {className:'help', textContent:'כדאי לוודא שפרטי הבנק באתר המילואים מעודכנים, ולבדוק במאי 2027 שהכסף נכנס.'}), auto.map(item)]], [`החזרים (${ref.length})`, ref.length && [el('p', {className:'help', textContent:'אלה תקרות להחזר על הוצאות, עם קבלה. לא סכום שמגיע לבד.'}), ref.map(item), el('div', {className:'acts'}, el('a', {className:'btn', href:'../receipts/', textContent:'לבדוק קבלה'}))]]]),
-    el('div', {className:'acts'}, el('a', {className:'link', href:'../missed/', textContent:'מה פספסתי מאז 2023?'}), btn('לחשב מחדש', 'link', () => { A = NEW(); done = new Set(); start(); })));
+    el('div', {className:'acts'}, el('a', {className:'link', href:'../missed/', textContent:'מה פספסתי מאז 2023?'}), btn('לחשב מחדש', 'link', () => { try{ sessionStorage.removeItem('magia-calc'); }catch{} A = NEW(); done = new Set(); start(); })));
   if(fresh && cash){ count(big, cash, n => 'כ-' + ils(n)); confetti(); } else big.textContent = 'כ-' + ils(cash);
 }
 function draft(r){
