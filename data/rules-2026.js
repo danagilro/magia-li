@@ -12,6 +12,8 @@
       active: 'https://www.miluim.idf.il/articles-list/%D7%9E%D7%A9%D7%A8%D7%AA-%D7%9E%D7%99%D7%9C%D7%95%D7%90%D7%99%D7%9D-%D7%A4%D7%A2%D7%99%D7%9C',
       fund: 'https://www.miluim.idf.il/api/v1/Media/a5lkccg4/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F-%D7%A7%D7%A8%D7%9F-%D7%94%D7%A1%D7%99%D7%95%D7%A2-plus-%D7%9E%D7%A1%D7%9E%D7%9A-%D7%9E%D7%A9%D7%9C%D7%99%D7%9D-plus-%D7%94%D7%95%D7%A8%D7%90%D7%AA-%D7%9E%D7%A2%D7%91%D7%A8-57.pdf',
       tax: 'https://www.gov.il/he/pages/pa181225-1',
+      dismissal: 'https://www.kolzchut.org.il/he/%D7%90%D7%99%D7%A1%D7%95%D7%A8_%D7%A4%D7%99%D7%98%D7%95%D7%A8%D7%99%D7%9D_%D7%90%D7%95_%D7%A4%D7%92%D7%99%D7%A2%D7%94_%D7%91%D7%AA%D7%A0%D7%90%D7%99_%D7%94%D7%A2%D7%A1%D7%A7%D7%AA_%D7%A2%D7%95%D7%91%D7%93%D7%99%D7%9D_%D7%A9%D7%99%D7%A6%D7%90%D7%95_%D7%9C%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%9E%D7%99%D7%9C%D7%95%D7%90%D7%99%D7%9D',
+      spouse: 'https://www.gov.il/BlobFolder/legalinfo/tak-14498/he/laws_tk-14498.pdf',
       btl: 'https://www.btl.gov.il/HaravotBarzel1/KizbeotHB/MiloeimHB/Pages/MsrtimMiloeim.aspx',
       special: 'https://www.kolzchut.org.il/he/%D7%AA%D7%92%D7%9E%D7%95%D7%9C_%D7%9E%D7%99%D7%95%D7%97%D7%93_%D7%9C%D7%97%D7%99%D7%99%D7%9C%D7%99_%D7%9E%D7%99%D7%9C%D7%95%D7%90%D7%99%D7%9D'
     },
@@ -23,6 +25,8 @@
     personal: { min_days: 40, after: 40, after_alt: 30, per_day: { 'a+': 46, a: 39, b: 31, c: 31, d: 18, e: 11 }, source: 'policy', confidence: 'conflict' },
     family: { min_days: 40, after: 40, child_under: 14, per_day: { 'a+': 83, a: 71, b: 60, c: 60, d: 33, e: 21 }, source: 'policy', confidence: 'official' },
     home_base: { min_days: 20, min_days_combat: 15, amount: 1250, source: 'active', confidence: 'official' },
+    // קייטנות וצהרונים: לחשבון, בלי קבלות. נפרד מהחזר הקייטנות של קרן הסיוע (camps)
+    summer_camp: { child_under: 16, min_days: 5, from: '2026-07-01', to: '2026-08-31', active_by: '2026-06-30', amount: 1500, source: 'active', confidence: 'official' },
     home_extra: { min_days: 45, amount: { 'a+': 1250, a: 1065, b: 815 }, source: 'policy', confidence: 'official' },
     fighter: { min_days: 10, steps: [30, 45], per_day: { 'a+': [45, 120, 70], a: [40, 100, 60], b: [30, 80, 45] }, cap: { 'a+': 5000, a: 4250, b: 3250 }, source: 'policy', confidence: 'official' },
     vacation: { min_days: 45, to: 60, child_under: 14,
@@ -40,6 +44,11 @@
     tutoring: { min_days: 21, amount: { 'a+': 3000, a: 3000, b: 2500, c: 2000, d: 2000, e: 2000 }, source: 'fund', confidence: 'official' },
     // שירות כלוחם ב-2026 מזכה בשנת המס 2027
     tax: { bands: [{ min: 30, points: 0.5 }, { min: 40, points: 0.75 }, { min: 50, points: 1 }], extra_after: 50, extra_every: 5, extra_points: 0.25, max_points: 4, point_value: 2904, source: 'tax', confidence: 'official' },
+    // זכויות בעבודה: עובדות לצ׳אט. צו ההרחבה פורסם ב-29.4.2026, בילקוט הפרסומים 14498
+    work: {
+      dismissal: { after_days: 30, long_total: 60, long_streak: 7, long_after: 60, source: 'dismissal', confidence: 'secondary' },
+      spouse: { bands: [{ from: 31, to: 60, days: 2 }, { from: 61, to: 90, days: 4 }, { from: 91, to: 120, days: 6 }, { from: 121, to: null, days: 8 }], child_under: 14, half_over: 35, source: 'spouse', confidence: 'official' }
+    },
     // ביטוח לאומי: תחליף שכר. ימי השלמה לפי השארית בחלוקה ל-7
     btl: { min_day: 328.76, max_day: 1730.33, divisor: 90, extra_days: [0, 0.4, 0.8, 1.2, 1.6, 2, 1], source: 'btl', confidence: 'official' }
   };

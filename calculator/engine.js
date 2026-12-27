@@ -97,6 +97,13 @@
       }
       r = R.home_base;
       if (total >= (input.combat ? r.min_days_combat : r.min_days)) add('home_base', 'מענק כלכלת הבית', 'cash', r.amount, r, 'למשרת מילואים פעיל.', { conditions: ['מעמד "משרת מילואים פעיל" באתר המילואים'] });
+      r = R.summer_camp;
+      if (kids(r.child_under) && total >= (input.combat ? R.home_base.min_days_combat : R.home_base.min_days)) {
+        const summer = s ? s.count(r.from, r.to) : null;
+        // בטוח רק כשיש תאריכים, והמכסה ל"משרת מילואים פעיל" הושלמה עד סוף יוני: אז המעמד נפתח עוד בשנה הזאת
+        const sure = summer !== null && prev + s.count(R.year + '-01-01', r.active_by) >= (input.combat ? R.home_base.min_days_combat : R.home_base.min_days);
+        if (summer === null || summer >= r.min_days) add('summer_camp', 'מענק קייטנות וצהרונים', sure ? 'cash' : 'refund', r.amount, r, 'ילד מתחת לגיל 16, ולפחות 5 ימי שירות ביולי–אוגוסט.', { conditions: ['סכום אחד, בלי קשר למספר הילדים', 'מעמד "משרת מילואים פעיל" ב-2026'] });
+      }
       r = R.home_extra;
       if (days >= r.min_days) byTier('home_extra', 'תוספת למענק כלכלת הבית', 'cash', r.amount, r, 'לפחות 45 ימים, מדרגים א+ עד ב.', x => x);
 

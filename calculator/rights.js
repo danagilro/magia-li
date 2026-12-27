@@ -7,6 +7,7 @@ const FUND = 'מגישים בקשה לקרן הסיוע באתר המילואי�
 const HOW = {
   additional:'משולם אוטומטית לחשבון הבנק, במאי בשנה שאחרי.', special_flat:'משולם אוטומטית, במאי בשנה שאחרי.', special_tier:'משולם אוטומטית, במאי בשנה שאחרי.', special_prev:'לברר במוקד המילואים, 1111 שלוחה 4.',
   fighter:'נצבר בארנק הדיגיטלי. לבדוק באתר המילואים.', vacation:'לבדוק את השובר באתר המילואים.',
+  summer_camp:'משולם לחשבון הבנק, בלי קבלות, בספטמבר, באוקטובר או בדצמבר. אם התנאים מתקיימים והכסף לא הגיע, לברר במוקד המילואים, 1111 שלוחה 4.',
   tax:'שכירים מצרפים אישור מצה״ל לטופס 101 בתחילת 2027. עצמאים מצרפים אותו לדוח השנתי.' };
 const money = r => r.kind==='percent' ? (r.amount==null ? 'לפי מדרג' : 'עד '+r.amount+'%') : r.amount==null ? 'לפי מדרג' : r.amount_max>r.amount ? ils(r.amount)+'–'+ils(r.amount_max) : (r.kind==='refund'||r.kind==='tax'?'עד ':'')+ils(r.amount);
 let lastRights = null;
@@ -19,6 +20,7 @@ function rights(p){
     ...(i.id==='tax' ? {t:`נקודות זיכוי במס (${i.points})`, to:'מחלקת השכר אצל המעסיק'} : {}) }));
   // משולם לחשבון ולא דרך קרן הסיוע, אבל רק להורים שהתנאי מתקיים אצלם. לכן הוא לא נכנס לסכום
   for(const x of out) if(x.id==='special_child') Object.assign(x, {kind:'maybe', auto:true, label:ils(x.amt)+', אם מתאים', how:'משולם פעם אחת לחשבון הבנק, בלי קבלות. אם התנאי מתקיים והכסף לא הגיע, לברר במוקד המילואים, 1111 שלוחה 4.'});
+  for(const x of out) if(x.id==='summer_camp' && x.kind==='refund') Object.assign(x, {kind:'maybe', auto:true, label:ils(x.amt)+', אם מתאים', how:HOW.summer_camp});
   const other = (id,t,label,why,how,src,to) => out.push({id,t,kind:'other',amt:0,auto:false,label,why,how,src,official:false,to});
   if(p.student && p.days>=10) other('credits','2 נקודות זכות בתואר','2 נ״ז','לסטודנטים לתואר ראשון עם 10 ימי מילואים לפחות בשנת הלימודים.','פונים לרכזת המילואים במוסד ומצרפים את אישור ימי המילואים.',SRC.stud,'רכזת המילואים במוסד הלימודים');
   if(p.student) other('study','התאמות בלימודים','התאמות','מועד מיוחד, דחיית עבודות והשלמת חומר. אין סף ימים.','פונים לדיקנט הסטודנטים.',SRC.stud,'דיקנט הסטודנטים');

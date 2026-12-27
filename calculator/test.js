@@ -45,6 +45,15 @@ t('הוצאות אישיות ומשפחה', () => {
 t('תוספת כלכלת הבית: 45 ימים, רק א+ עד ב', () => {
   assert.strictEqual(amt({ days: 44, tier: 'a' }, 'home_extra'), undefined); assert.strictEqual(amt({ days: 45, tier: 'a' }, 'home_extra'), 1065); assert.strictEqual(amt({ days: 90, tier: 'c' }, 'home_extra'), undefined);
 });
+t('מענק קייטנות וצהרונים: ילד עד 16, 5 ימים בקיץ, ומעמד פעיל', () => {
+  const g = (periods, ages = [8], more = {}) => run({ tier: 'c', childrenAges: ages, periods, ...more }).items.find(x => x.id === 'summer_camp'), spring = { from: '2026-03-01', to: '2026-03-20' }, five = { from: '2026-07-01', to: '2026-07-05' };
+  assert.strictEqual(g([spring, five]).amount, 1500); assert.strictEqual(g([spring, five]).kind, 'cash');
+  assert.strictEqual(g([spring, { from: '2026-07-01', to: '2026-07-04' }]), undefined); assert.strictEqual(g([spring, five], [16]), undefined); assert.strictEqual(g([spring, five], []), undefined);
+  assert.strictEqual(g([{ from: '2026-08-01', to: '2026-08-25' }]).kind, 'refund');      // המכסה הושלמה רק אחרי יוני: לא נכנס לסכום
+  assert.strictEqual(g([{ from: '2026-08-01', to: '2026-08-10' }]), undefined);
+  const short = [{ from: '2026-03-01', to: '2026-03-15' }, { from: '2026-08-27', to: '2026-08-31' }]; assert.strictEqual(g(short).kind, 'refund'); assert.strictEqual(g(short, [8], { combat: true }).kind, 'cash');
+  assert.strictEqual(run({ days: 47, tier: 'a', childrenAges: [8] }).items.find(x => x.id === 'summer_camp').kind, 'refund');
+});
 t('ארנק פייטר: מדרגות ותקרה', () => {
   assert.strictEqual(amt({ days: 10, tier: 'a+' }, 'fighter'), 450); assert.strictEqual(amt({ days: 45, tier: 'a+' }, 'fighter'), 3150);
   assert.strictEqual(amt({ days: 46, tier: 'a+' }, 'fighter'), 3220); assert.strictEqual(amt({ days: 100, tier: 'b' }, 'fighter'), 3250); assert.strictEqual(amt({ days: 50, tier: 'd' }, 'fighter'), undefined);

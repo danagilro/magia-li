@@ -23,6 +23,12 @@
     r = R.home_base;
     const x = R.home_extra;
     add('home_base', 'מענק כלכלת הבית', `${ils(r.amount)} למי שיש לו מעמד "משרת מילואים פעיל": ${r.min_days} ימים, או ${r.min_days_combat} ללוחמים. מ-${x.min_days} ימים בשנה יש תוספת לפי מדרג: ${byTier(x.amount)}.`, 'כלכלת הבית משרת מילואים פעיל', r);
+    r = R.summer_camp;
+    add('summer_camp', 'מענק קייטנות וצהרונים', `${ils(r.amount)} לשנה למי שיש לו מעמד "משרת מילואים פעיל", ילד מתחת לגיל ${r.child_under}, ולפחות ${r.min_days} ימי שירות ביולי–אוגוסט. סכום אחד, בלי קשר למספר הילדים. משולם לחשבון הבנק, בלי קבלות. זה נפרד מהחזר הקייטנות של קרן הסיוע.`, 'קייטנה קייטנות צהרון צהרונים קיץ', r);
+    r = R.work.dismissal;
+    add('dismissal', 'הגנה מפיטורים בגלל מילואים', `בזמן שירות המילואים אסור לפטר בלי היתר של ועדת התעסוקה במשרד הביטחון. אחרי שירות של יותר מיומיים רצופים, האיסור נמשך עוד ${r.after_days} ימים מתום השירות. מי ששירת לפחות ${r.long_total} ימים בשנה, מתוכם לפחות ${r.long_streak} ברצף, מוגן ${r.long_after} ימים מתום השירות. גם הוצאה לחל״ת מוגבלת במשך ${r.long_after} ימים מתום השירות. מי שפוטרו יכולים לפנות לוועדת התעסוקה.`, 'פיטורים פיטרו פיטר פוטרתי מפטרים לפטר שימוע חלת חופשה ללא תשלום מעסיק בוס חוקי עבודה ועדת תעסוקה', r);
+    r = R.work.spouse;
+    add('spouse_days', 'ימי היעדרות מהעבודה לבן או בת הזוג', `בן או בת זוג שעובדים כשכירים, עם ילד מתחת לגיל ${r.child_under}, מקבלים ימי היעדרות בתשלום לפי ימי המילואים באותה שנה: ${r.bands.map(b => `${b.to ? `${b.from} עד ${b.to}` : `${b.from} ומעלה`}: ${b.days} ימים`).join(', ')}. עד ${r.bands[0].from - 1} ימי מילואים אין תוספת, ובמדרגה הראשונה נספרים רק רצפים של 5 ימים לפחות. זה על חשבון המעסיק, בנוסף לימי חופשה ומחלה, גם במשרה חלקית. מי שיש להם יותר מ-${r.half_over} ימי חופשה בשנה מקבלים מחצית. הימים לא עוברים לשנה הבאה. פונים למעסיק. יש זכאות גם במקרים נוספים, כמו טיפול בקרוב עם מוגבלות או בהורה חולה.`, 'היעדרות להיעדר חיסור בן זוג בת זוג אשתי בעלי אישה עבודה מעסיק ימי חופש', r);
     r = R.fighter;
     add('fighter', 'ארנק דיגיטלי (פייטר)', `כסף בארנק הדיגיטלי, מ-${r.min_days} ימים בשנה, במדרגים א+ עד ב. עד תקרה שנתית של: ${byTier(r.cap)}.`, 'ארנק דיגיטלי פייטר fighter כרטיס', r);
     r = R.vacation;
@@ -34,7 +40,7 @@
     r = R.tuition;
     add('tuition', 'השתתפות בשכר לימוד תשפ״ו', `לסטודנטים ששירתו לפחות ${r.min_days} ימים בין ${date(r.from)} ל-${date(r.to)}. עד סוף 2025 נספרים רק ימי צו 8. אחוז המימון לפי מדרג: ${byTier(r.percent, v => v + '%')}. בקיזוז מלגות מהמדינה.`, 'שכר לימוד סטודנט תואר אוניברסיטה מכללה מימון', r);
     r = R.tax;
-    add('tax', 'נקודות זיכוי במס', `ללוחמים, לפי ימי השירות ב-2026: ${r.bands.map(b => `מ-${b.min} ימים ${b.points} נקודות`).join(', ')}, ועוד ${r.extra_points} על כל ${r.extra_every} ימים נוספים, עד ${r.max_points} נקודות. שווי נקודה: ${ils(r.point_value)} בשנה. ניתנות בשנת המס 2027. שכירים מצרפים אישור מצה״ל לטופס 101, ועצמאים לדוח השנתי.`, 'מס נקודות זיכוי טופס 101 מס הכנסה החזר מס', r);
+    add('tax', 'נקודות זיכוי במס', `ללוחמים, לפי ימי השירות ב-2026: ${r.bands.map(b => `מ-${b.min} ימים ${b.points === 1 ? 'נקודה אחת, ששווה' : b.points + ' נקודות, ששוות'} ${ils(b.points * r.point_value)}`).join('; ')}. מעבר לזה עוד ${r.extra_points} על כל ${r.extra_every} ימים נוספים, עד ${r.max_points} נקודות. שווי נקודה אחת שלמה: ${ils(r.point_value)} בשנה. ניתנות בשנת המס 2027. שכירים מצרפים אישור מצה״ל לטופס 101, ועצמאים לדוח השנתי.`, 'מס נקודות זיכוי טופס 101 מס הכנסה החזר מס', r, { point: r.point_value });
     r = R.btl;
     add('salary', 'תגמול מביטוח לאומי במקום השכר', `ביטוח לאומי משלם לפי השכר ב-3 החודשים שלפני השירות, חלקי ${r.divisor}. המינימום הוא ${ils(r.min_day)} ליום והמקסימום ${ils(r.max_day)} ליום. זה מחליף את השכר, ולא מתווסף אליו.`, 'ביטוח לאומי משכורת שכר מעסיק תגמולי מילואים תלוש עצמאי בוס מעביד', r);
     d.push({ id: 'thresholds', title: 'ספי הימים ב-2026', kind: 'state', source: R.sources.policy, checked: R.checked_at, words: 'כמה ימים צריך סף עוד ימים שווה מדרגה',
@@ -136,12 +142,17 @@
   // כל מספר חייב להופיע בעובדות שהתשובה מסתמכת עליהן, בלי קישורים ובלי עובדות שלא נשלחו
   function verify(out, found) {
     if (!out || typeof out !== 'object' || typeof out.answer !== 'string') return { ok: false, why: 'shape' };
-    const answer = out.answer.trim(), used = Array.isArray(out.used) ? [...new Set(out.used)] : [];
+    // "לא מצאתי בעובדות" הוא ניסוח פנימי. המשתמש לא מכיר את העובדות שנשלחו
+    const answer = out.answer.trim().replace(/(^|[\s,(])(?:ב|מה|מתוך ה)עובדות(?: שלי| שנשלחו| שקיבלתי)?(?=[\s,.:;)]|$)/g, '$1').replace(/ {2,}/g, ' ').replace(/ ([,.:;])/g, '$1').trim(), used = Array.isArray(out.used) ? [...new Set(out.used)] : [];
     if (!answer || answer.length > 900) return { ok: false, why: 'length' };
     if (!used.length || !used.every(id => found.some(d => d.id === id))) return { ok: false, why: 'used' };
     if (/https?:|www\.|<|\]\(/i.test(answer)) return { ok: false, why: 'link' };
     const allowed = new Set(found.filter(d => used.includes(d.id)).flatMap(d => nums([d.title, d.text, d.mine || ''].join(' '))));
     const bad = nums(answer).filter(x => !allowed.has(x));
+    // מספר נקודות זיכוי חייב להתאים לשווי שלו, גם אם שני המספרים מופיעים בעובדות
+    const tax = found.find(d => d.id === 'tax' && d.point);
+    if (tax) for (const m of answer.replace(/(\d),(?=\d{3})/g, '$1').matchAll(/(\d+(?:\.\d+)?) נקודות(?: זיכוי)?(?: במס)?,? (?:ששוויין|ששוויים|ששווין|שוויין|ששוות|שוות|בשווי|ששווי|ששווה)(?! (?:כל )?נקודה)(?: של)?(?: הוא)?(?: עד)?[ :]*(?:כ-)?(\d+)/g))
+      if (Math.abs(m[1] * tax.point - m[2]) > 1) return { ok: false, why: 'points', bad: [m[0]] };
     return bad.length ? { ok: false, why: 'number', bad } : { ok: true, answer, used };
   }
   const api = { build, find, search, direct, verify, crisis, isTotal, mask, norm };

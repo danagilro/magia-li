@@ -5,7 +5,7 @@ const docs = K.build(src, null, '2026-12-24'), me = K.build(src, { days: 47, tie
 let n = 0; const t = (name, f) => { f(); n++; console.log('✓ ' + name); }, top = q => (K.find(q, null, docs)[0] || {}).id;
 t('שאלות נפוצות מגיעות לעובדה הנכונה', () => {
   for (const [q, id] of Object.entries({ 'מה זה תגמול מיוחד?': 'special', 'יש החזר על בייביסיטר?': 'refund-babysitter', 'הכלב שלי היה בפנסיון': 'refund-pets', 'איך מקבלים שובר נופש': 'vacation', 'יש הנחה במלונות?': 'benefit-isrotel_miluim',
-    'פיטרו אותי בזמן מילואים': 'benefit-state-legal', 'הנחה בארנונה': 'benefit-state-arnona', 'מתי נכנס התגמול הנוסף': 'additional', 'טיפול פסיכולוגי': 'refund-mental', 'כמה נקודות זיכוי מקבלים': 'tax', 'נולד לי תינוק': 'birth',
+    'פיטרו אותי בזמן מילואים': 'dismissal', 'הנחה בארנונה': 'benefit-state-arnona', 'מתי נכנס התגמול הנוסף': 'additional', 'טיפול פסיכולוגי': 'refund-mental', 'כמה נקודות זיכוי מקבלים': 'tax', 'נולד לי תינוק': 'birth',
     'עד מתי מגישים קבלות מ-2024': 'deadlines', 'אני עצמאי, כמה ביטוח לאומי משלם': 'salary', 'ביטלתי טיסה בגלל צו 8': 'refund-trip', 'מה הגג של הארנק הדיגיטלי': 'fighter', 'נשבר לי הטלפון במילואים': 'refund-gear', 'כניסה למוזיאון': 'benefit-tamuseum_miluim' })) assert.strictEqual(top(q), id, q);
 });
 t('שאלות של סטודנטים ברייכמן', () => { for (const [q, id] of Object.entries({ 'פספסתי מבחן בגלל המילואים': 'exam', 'מגיע לי מועד מיוחד?': 'exam', 'אפשר להמיר ציון לעובר?': 'pass', 'לא הספקתי להגיש מטלה': 'work', 'באיזו קבוצת זכאות אני ברייכמן': 'groups', 'פטור מנקודות זכות': 'exempt' })) assert.strictEqual(top(q), 'runi-' + id, q + ' → ' + top(q)); });
@@ -28,6 +28,16 @@ t('"כמה מגיע לי" עם פרטים על מי ששואל: סכום כול�
   for (const q of ['כמה כסף מגיע לי אם עשיתי 45 ימי מילואים ואני לוחם?', 'כמה מגיע ללוחם שעשה 60 ימים?', 'אני סטודנט ועשיתי 50 ימי מילואים, כמה מגיע לי?', 'יש לי 2 ילדים ועשיתי 50 ימים, מה מגיע לי?', 'עשיתי 45 ימי מילואים, כמה כסף אני אמור לקבל?', 'כמה זה יוצא 45 ימי מילואים?', 'אילו זכויות יש לי?', 'כמה משלמים על מילואים?']) {
     assert.strictEqual(K.direct(q, K.find(q, null, docs), false).code, 'need_days', q); assert.strictEqual(K.find(q, null, me)[0].id, 'mine', q); }
   for (const [q, id] of Object.entries({ 'כמה מגיע לי על טיפול נפשי ללוחם?': 'refund-mental_war', 'כמה מגיע לי על בייביסיטר?': 'refund-babysitter', 'כמה מגיע לי על הילדים אם עשיתי 45 ימים?': 'family', 'מה מגיע לסטודנט?': 'tuition', 'מה מגיע לי אם ילדתי?': 'birth', 'הבוס לא משלם לי על המילואים': 'salary' })) assert.strictEqual(K.find(q, null, docs)[0].id, id, q);
+});
+t('זכויות בעבודה וקייטנות', () => {
+  for (const [q, id] of Object.entries({ 'המעסיק פיטר אותי שבועיים אחרי שחזרתי ממילואים, זה חוקי?': 'dismissal', 'כמה ימי היעדרות מהעבודה מגיעים לאשתי?': 'spouse_days', 'מגיע לי מענק קייטנות?': 'summer_camp', 'איך מקבלים החזר על קייטנה?': 'refund-camps' })) assert.strictEqual(K.find(q, null, docs)[0].id, id, q);
+  assert(K.find('פיטרו אותי בזמן מילואים', null, docs).some(d => d.id === 'benefit-state-legal'));
+  const s = docs.find(d => d.id === 'spouse_days').text; for (const x of ['31 עד 60: 2', '61 עד 90: 4', '91 עד 120: 6', '121 ומעלה: 8']) assert(s.includes(x), x);
+});
+t('נקודות זיכוי: השווי חייב להתאים למספר הנקודות', () => {
+  const x = docs.filter(d => d.id === 'tax'), v = answer => K.verify({ answer, used: ['tax'] }, x);
+  assert.strictEqual(v('מגיעות 0.75 נקודות זיכוי במס, ששוויין 2,904 ₪ לשנה.').why, 'points'); assert(v('מגיעות 0.75 נקודות זיכוי במס, ששוות 2,178 ₪.').ok); assert(v('מגיעות 0.75 נקודות. שווי נקודה 2,904 ₪.').ok);
+  assert.strictEqual(v('לא מצאתי בעובדות מידע על זה.').answer, 'לא מצאתי מידע על זה.');
 });
 t('בדיקת התשובה: מספר, קישור או מקור שלא נשלחו נדחים', () => {
   const f = K.find('איך מקבלים שובר נופש', null, me), ok = a => K.verify({ answer: a, used: ['vacation'] }, f);
