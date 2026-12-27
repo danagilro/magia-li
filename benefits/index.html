@@ -173,7 +173,8 @@ $('me').onsubmit = e => {
 $('reset').onclick = () => { me = null; $('days').value = ''; picks.forEach(p => p.setAttribute('aria-pressed', 'false')); $('reset').hidden = true; $('err').hidden = true; $('days').removeAttribute('aria-invalid'); mili('peek', 'בחרתי לכם את השוות. לחצו ותראו.'); render(); };
 // ימים שכבר חושבו באותה לשונית מופיעים מראש. לא מסננים עד שלוחצים
 try{ const p = JSON.parse(sessionStorage.getItem('magia-profile')); if(p && p.days > 0){ $('days').value = Math.min(366, p.days); for(const b of picks) if(p[b.dataset.k]) b.setAttribute('aria-pressed', 'true'); } }catch{}
-const fromHash = () => setType(['live', 'state'].includes(location.hash.slice(1)) ? location.hash.slice(1) : ''); addEventListener('hashchange', fromHash); fromHash();
+// ‎#cat=לימודים פותח תחום אחד. לשם מוביל מעגל 360 שבדף הבית
+const fromHash = () => { const h = location.hash.slice(1); setType(['live', 'state'].includes(h) ? h : ''); if(!h.startsWith('cat=')) return; try { cat = decodeURIComponent(h.slice(4)); } catch { return; } render(); if(cat) $('list').scrollIntoView(); }; addEventListener('hashchange', fromHash); fromHash();
 
 // ---------- what the desk approved or hid since the file was written ----------
 DeskSync.load().then(d => {
