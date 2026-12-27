@@ -29,7 +29,7 @@
 .cols ul{list-style:none;padding:0;margin-top:6px}.cols li a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px;border-bottom:1px solid var(--line);font-weight:500;font-size:18px;text-decoration:none}.cols li:last-child a{border:0}.cols li a::after{content:"←";transition:translate .2s}.cols li a:hover{color:var(--c)}.cols li a:hover::after{translate:-6px}
 .foot0{background:var(--field);color:#E4D7F7;font-size:15px}.foot0 .w{display:flex;flex-wrap:wrap;gap:4px 24px;padding-block:24px 30px}.foot0 a{color:var(--cream);font-weight:700}
 /* מה מילי עושה, ומה מחכה לבקשה */
-.pitch{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 40px;margin-top:4px}.pitch p{font-size:clamp(21px,2.1vw,27px);font-weight:600;line-height:1.3}.pitch .slogan{display:block;font-size:clamp(33px,3.9vw,52px);font-weight:900;line-height:1.1;letter-spacing:-.025em;margin-bottom:6px}
+.pitch{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 40px;margin-top:4px}.pitch p{font-size:clamp(21px,2.1vw,27px);font-weight:600;line-height:1.3}.pitch .slogan{display:block;font-size:clamp(33px,3.9vw,52px);font-weight:900;line-height:1.1;letter-spacing:-.025em;margin-bottom:6px}.pitch .one{display:block;font-size:1.2em;font-weight:800;line-height:1.2;color:#cdb4f2;margin-bottom:6px}
 .cta{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 32px;border-radius:99px;background:var(--lilac);color:var(--ink);font-size:20px;font-weight:800;text-decoration:none;transition:background-color .2s,transform .3s var(--spring)}.cta:hover{background:#fff;transform:translateY(-2px)}.cta:active{transform:scale(.98)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:18px;align-items:start}
 .asks{background:var(--cream);color:var(--ink);border-radius:30px;padding:22px 22px 16px}.asks :focus-visible{outline-color:var(--c)}.ah{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;padding-inline:6px}.asks h2{font-size:clamp(30px,3.2vw,42px);font-weight:900;color:var(--c);letter-spacing:-.02em}.ah p{font-size:18px;font-weight:500}
@@ -81,7 +81,7 @@
 <body>
 <main id="page">
 <div class="hero"><div class="w"><h1 id="name"></h1>
-<div class="pitch"><p><strong class="slogan">אם אין אני לי, מילי.</strong> היא מוצאת מה מגיע לי, מכינה את הבקשה ומזכירה לי בזמן.</p><a class="nx" id="nx" href="plan/" hidden></a><a class="cta" href="calc/#form">להעלות טופס 3010</a></div>
+<div class="pitch"><p><strong class="slogan">אם אין אני לי, מילי.</strong> <strong class="one">כל מה שמגיע למילואימניק, במקום אחד.</strong> מילי מוצאת מה מגיע לי, מכינה את הבקשה ומזכירה לי בזמן.</p><a class="nx" id="nx" href="plan/" hidden></a><a class="cta" href="calc/#form">להעלות טופס 3010</a></div>
 <section class="count" id="count"><h2><label for="days">כמה ימים שירתם ב-2026?</label></h2>
 <div class="chain" id="chain"><div class="line" aria-hidden="true"></div><div id="marks" aria-hidden="true"></div><div class="tag hint" id="tag" aria-hidden="true"><b id="d"></b><span id="du">ימים</span><i></i><i></i></div><p class="soon0" id="soon0"></p><input type="range" id="days" min="1" max="120" value="47"></div>
 <div class="two"><section class="asks" aria-labelledby="ah"><div class="ah"><h2 id="ah">מחכה שתבקשו</h2><p>קרה לכם אחד מאלה? הכסף לא נכנס לבד.</p></div><ul id="asks"></ul><button type="button" class="more0" id="more0" aria-expanded="false" aria-controls="asks"></button></section>
