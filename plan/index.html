@@ -54,7 +54,7 @@ const num = s => { try{ return typeof s === 'string' ? Agenda.num(s) : null; }ca
 const today = UI.now(), STUDY = 'magia-study', WAR = MISSED_2026.war_deadline;
 const bdi = t => el('bdi', {textContent:t}), btn = (t, cls, fn) => el('button', {type:'button', className:cls, textContent:t, onclick:fn}), mili = (p, t) => { $('pic').src = `../mili/${p}.webp`; $('say').textContent = t; };
 // לאן מותר לעבור מתוך פריט שמור. כל כתובת אחרת לא מקבלת כפתור
-const PATHS = {'missed/':'לבדוק ולהגיש', 'calc/':'לחשב שוב', 'submit/':'להגיש יחד', 'submit/#appeal':'להכין ערעור', 'submit/#letters':'למכתבים', 'receipts/':'לבדוק קבלה', 'find/':'למצוא קבלה', 'study/':'לתוכנית הלימודים', 'semester/':'להציל סמסטר', 'benefits/':'להנחות', 'benefits/#state':'לזכויות מהמדינה'};
+const PATHS = {'missed/':'לבדוק ולהגיש', 'calc/':'לחשב שוב', 'submit/':'להגיש יחד', 'submit/#appeal':'להכין ערעור', 'submit/#letters':'למכתבים', 'receipts/':'לבדוק קבלה', 'find/':'למצוא קבלה', 'study/':'לתוכנית הלימודים', 'semester/':'להציל סמסטר', 'benefits/':'להטבות', 'benefits/#state':'לזכויות מהמדינה'};
 const DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'], dow = s => new Date(s + 'T00:00:00Z').getUTCDay(), gap = s => num(s) - num(today);
 const dm = s => s.split('-').reverse().map(Number).slice(0, s.slice(0, 4) === today.slice(0, 4) ? 2 : 3).join('/');
 const when = s => gap(s) === 0 ? 'היום' : gap(s) === 1 ? 'מחר' : `יום ${DAYS[dow(s)]}, ${dm(s)}`.replace('יום שבת', 'שבת');

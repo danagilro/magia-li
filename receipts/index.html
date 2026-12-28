@@ -117,7 +117,7 @@ function other(){
 const source = () => el('p', {className:'src'}, el('a', {href:DB.page, target:'_blank', rel:'noopener', textContent:'הכללים באתר המילואים'}), ` · נבדק ב-${day(DB.checked_at)}`);
 const offers = cat => (window.BENEFITS_DB?.benefits || []).filter(b => b.type === 'private' && b.category === cat && b.status === 'approved' && b.checks?.length && b.checks.every(c => c.verdict === 'pass') && (!b.valid_until || b.valid_until >= today));
 function showOffers(cat){
-  mili('wave', 'החזר אין, אבל יש הנחות.');
+  mili('wave', 'החזר אין, אבל יש הטבות.');
   show(el('div', {}, el('h2', {textContent:'אין על זה החזר מהקרן, אבל לפעם הבאה יש הטבות'}), ...offers(cat).slice(0, 4).map(b => { const r = el('div', {className:'route'}, el('b', {textContent:b.title})); if(/^https:\/\//.test(b.source_url)) r.append(el('a', {href:b.source_url, target:'_blank', rel:'noopener', textContent:'למקור'})); r.append(el('span', {textContent:b.summary})); return r; }),
     el('div', {className:'acts'}, el('a', {className:'btn', href:'../benefits/', textContent:'לכל ההטבות'}), btn('לבדוק עוד קבלה', 'link', () => restart()), btn('זה בכל זאת משהו אחר', 'link', choose))));
 }

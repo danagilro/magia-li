@@ -3,7 +3,7 @@
   const up = document.currentScript.dataset.up ?? '../', calm = matchMedia('(prefers-reduced-motion: reduce)').matches, framed = root.self !== root.top;
   const AREAS = [
     { id: 'money', t: 'כמה מגיע לי?', s: 'כמה מגיע לי', href: 'calc/' }, { id: 'back', t: 'להחזיר כסף', s: 'להחזיר כסף', href: 'receipts/' },
-    { id: 'deals', t: 'הנחות', s: 'הנחות', href: 'benefits/' }, { id: 'study', t: 'לימודים', s: 'לימודים', href: 'semester/' }];
+    { id: 'deals', t: 'הטבות', s: 'הטבות', href: 'benefits/' }, { id: 'study', t: 'לימודים', s: 'לימודים', href: 'semester/' }];
   // say: מה מילי אומרת כשעוברים על הכלי. set: מה לשמור בלשונית לפני המעבר
   const TOOLS = [
     { a: 'money', icon: 'form', t: 'טופס 3010', say: 'מצלמים את הטופס, ואני כבר אחשב הכול.', pose: 'form', href: 'calc/#form' },
@@ -14,9 +14,9 @@
     { a: 'back', icon: 'submit', t: 'להגיש בקשה', say: 'ממלאים יחד, צעד צעד.', pose: 'form', href: 'submit/' },
     { a: 'back', icon: 'appeal', t: 'דחו אותי', say: 'דחו? לא נורא. מערערים.', pose: 'think', href: 'submit/#appeal' },
     { a: 'back', icon: 'letters', t: 'מכתבים', say: 'למפקד, לבוס, למוסך. כבר ניסחתי.', pose: 'mail', href: 'submit/#letters' },
-    { a: 'deals', icon: 'deals', t: 'הנחות', say: 'מלונות, קניות, סדנאות. הכול בדוק.', pose: 'party', href: 'benefits/' },
+    { a: 'deals', icon: 'deals', t: 'הטבות', say: 'מלונות, קניות, סדנאות. הכול בדוק.', pose: 'party', href: 'benefits/' },
     { a: 'deals', icon: 'state', t: 'מהמדינה', say: 'זכויות שהמדינה נותנת, בלי האותיות הקטנות.', pose: 'peek', href: 'benefits/#state' },
-    { a: 'deals', icon: 'desk', t: 'איך בודקים?', say: 'שני סוכנים בודקים כל הנחה לפני שהיא עולה.', pose: 'think', href: 'benefits/#live' },
+    { a: 'deals', icon: 'desk', t: 'איך בודקים?', say: 'שני סוכנים בודקים כל הטבה לפני שהיא עולה.', pose: 'think', href: 'benefits/#live' },
     { a: 'study', icon: 'semester', t: 'להציל סמסטר', say: 'מבחן נפל על צו? בונים תוכנית.', pose: 'cal', href: 'semester/' },
     { a: 'study', icon: 'study', t: 'תוכנית השלמה', say: 'פספסתם שיעורים? אני בונה לכם לו״ז.', pose: 'form', href: 'study/' },
     { a: 'study', icon: 'tuition', t: 'שכר לימוד', say: 'יש מענק שמחזיר חלק משכר הלימוד.', pose: 'party', href: 'submit/', set: ['magia-file', '{"topic":"tuition"}'] },
