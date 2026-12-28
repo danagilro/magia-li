@@ -13,7 +13,7 @@
   // השורה הקצרה: עובד עכשיו, או מתי חיפש לאחרונה
   const line = desk => { const f = facts(desk); return !f.length ? '' : desk.working ? 'הסוכן עובד עכשיו' : 'הסוכן חיפש ' + f[0][1]; };
   globalThis.AgentLive = {facts, line};
-  DeskSync.load().then(d => {
+  DeskSync.once().then(d => {
     const f = facts(d?.desk); if(!f.length) return;
     const mk = (t, x) => Object.assign(document.createElement(t), {textContent:x}), get = id => document.getElementById(id);
     if(box){ list.replaceChildren(...f.map(([t, x]) => { const w = document.createElement('div'); w.append(mk('dt', t), mk('dd', x)); return w; })); box.hidden = false; }
