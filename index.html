@@ -78,6 +78,9 @@
 #ring{display:block;width:100%;height:auto;overflow:visible}#ring text{font:700 46px var(--h);fill:var(--cream)}#ring path{fill:none;stroke-width:54}#ring .hit{fill:#0000;stroke:none}#ring .off{stroke:#3B2263}#ring .l{stroke:var(--lilac)}#ring .o{stroke:#7C8C48}
 #ring .seg{stroke-dasharray:1 1;stroke-dashoffset:1}#ring a text{opacity:.35}.r360.go .seg{stroke-dashoffset:0!important;transition:stroke-dashoffset .35s calc(var(--i)*.13s) var(--ease)}.r360.go a text{opacity:1!important;transition:opacity .35s calc(var(--i)*.13s)}
 #ring a:is(:hover,:focus-visible) .seg{stroke:#fff}#ring a:is(:hover,:focus-visible) text{text-decoration:underline;text-underline-offset:8px}#ring a:focus-visible{outline:none}#ring a:focus-visible text{fill:#fff;text-decoration-thickness:6px}
+.agent{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px 24px;background:var(--cream);color:var(--ink);border-radius:26px;padding:14px 28px 14px 32px;margin:10px 0 8px}.agent[hidden]{display:none}.agent img{width:112px;height:112px;object-fit:contain}.agent h3{font-weight:900;font-size:clamp(27px,2.8vw,38px);line-height:1.15}
+.r360 .agent p{display:block;background:none;border-radius:0;padding:0;margin-top:4px;font-weight:600;font-size:clamp(18px,1.5vw,20px);line-height:1.4}.agent dl{display:flex;gap:10px}.agent dl div{background:var(--olive);color:var(--cream);border-radius:16px;padding:10px 18px;min-width:150px}.agent dt{font-weight:600;font-size:17px}.agent dd{margin:0;font-weight:800;font-size:21px;line-height:1.25}
+@media(max-width:1100px){.agent{grid-template-columns:auto minmax(0,1fr)}.agent dl{grid-column:1/-1}.agent dl div{flex:1}}@media(max-width:560px){.agent{padding:16px;gap:12px}.agent img{width:76px;height:76px}.agent dl{flex-direction:column}}
 @media(max-width:900px){.r360{grid-template-columns:minmax(0,1fr);padding:24px 12px 20px;border-radius:26px;margin-top:18px}.r360>div{padding-inline:10px}#ring text{font-size:50px}}
 @media(prefers-reduced-motion:reduce){.r360.go :is(.seg,text){transition:none!important}}
 /* סיור */
@@ -96,7 +99,7 @@
 <div class="two"><section class="asks" aria-labelledby="ah"><div class="ah"><h2 id="ah">מחכה שתבקשו</h2><p>קרה לכם אחד מאלה? הכסף לא נכנס לבד.</p></div><ul id="asks"></ul><button type="button" class="more0" id="more0" aria-expanded="false" aria-controls="asks"></button></section>
 <section class="auto" aria-labelledby="oh"><h2 id="oh">נכנס לבד</h2><p class="sum"><span id="sum"></span><small>₪</small></p><p class="free">נכנס לחשבון, בלי לבקש.</p><span class="lv" aria-hidden="true">מדרג היחידה</span><div class="tabs" role="group" aria-label="מדרג היחידה"><button type="button" data-tier="a+" aria-pressed="true">א+</button><button type="button" data-tier="a" aria-pressed="false">א</button><button type="button" data-tier="b" aria-pressed="false">ב</button><button type="button" data-tier="c" aria-pressed="false">ג</button><button type="button" data-tier="d" aria-pressed="false">ד</button></div><p class="note">הערכה. עד 40 ימים המדרג לא משנה את הסכום. <a href="calc/#days">לחישוב המדויק שלי</a></p><details id="why"><summary>ממה זה מורכב?</summary><ul id="parts"></ul><p id="chk"></p></details></section></div></section></div></div>
 <a class="dl" id="dl" href="missed/" hidden><span class="w"><b id="left"></b><span>להגיש בקשות על 2023 עד 2025</span><span class="go">מה פספסתי?</span></span></a>
-<div class="w"><section class="r360" id="r360" aria-labelledby="r360h" hidden><div><h2 id="r360h"><b>360°</b>כל המילואים, במקום אחד.</h2><p id="r360n"></p></div><svg id="ring" viewBox="-490 -410 980 820" direction="rtl"><image href="mili/wave.webp" x="-190" y="-190" width="380" height="380"/></svg></section></div>
+<div class="w"><section class="r360" id="r360" aria-labelledby="r360h" hidden><div><h2 id="r360h"><b>360°</b>כל המילואים, במקום אחד.</h2><p id="r360n"></p></div><svg id="ring" viewBox="-490 -410 980 820" direction="rtl"><image href="mili/wave.webp" x="-190" y="-190" width="380" height="380"/></svg><div class="agent" id="agent" hidden><img src="mili/think.webp" alt="" width="120" height="120"><div><h3>הסוכן שלא ישן</h3><p>מחפש הטבות חדשות כל 3 שעות, סביב השעון. אדם מאשר לפני שהן עולות.</p></div><dl id="agentf"></dl></div></section></div>
 <h2 class="w todo" id="tools">מה עושים היום?</h2>
 <div class="w cols" id="cols"></div>
 <section class="w talk0" id="talk"><button type="button" id="disc" aria-label="מילי. לחצו עליי"><img id="pic" src="mili/wave.webp" alt="מילי, דסקית עם כומתה, מנופפת לשלום"></button><div><p class="say" id="say" aria-live="polite">היי, אני מילי. מה צריך היום?</p></div>
@@ -106,7 +109,7 @@
 <script src="data/rules-2026.js"></script>
 <script src="data/submit-2026.js"></script><script src="calculator/engine.js"></script><script src="calculator/rights.js"></script>
 <script src="ui/app.js" data-up=""></script>
-<script src="data/benefits.js" defer></script><script src="ui/ring360.js" defer></script>
+<script src="data/benefits.js" defer></script><script src="ui/ring360.js" defer></script><script src="data/desk-sync.js" defer></script><script src="ui/agent-live.js" defer></script>
 <script>
 {
 const {el, put, AREAS, TOOLS, calm} = UI, $ = id => document.getElementById(id);
